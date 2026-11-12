@@ -14,7 +14,6 @@
 
 <svelte:head>
 	<title>Mengalihkan undangan | Wedez</title>
-	<meta name="robots" content="noindex" />
 </svelte:head>
 
 <main class="grid min-h-screen place-items-center bg-gray-100 px-5 py-16 text-gray-900">

@@ -1,3 +1,6 @@
-# allow crawling everything by default
+# Crawlers must be able to read noindex on account pages.
+# Search and AI training bot policy is unchanged; do not use robots as access control.
 User-agent: *
 Disallow:
+
+Sitemap: https://wedez.id/sitemap.xml

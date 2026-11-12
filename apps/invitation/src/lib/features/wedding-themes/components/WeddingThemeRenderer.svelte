@@ -5,7 +5,6 @@
 		WeddingThemeKey,
 		WeddingThemeProps
 	} from '../model/wedding-theme.js';
-	import KinetikaTheme from '../themes/kinetika/KinetikaTheme.svelte';
 	import WeddingThemeCanvas from '../themes/shared/WeddingThemeCanvas.svelte';
 
 	type Props = WeddingThemeProps & {
@@ -25,9 +24,7 @@
 	const canvasTheme = $derived(isCanvasTheme(definition.key) ? definition.key : 'nocturne');
 </script>
 
-{#if definition.key === 'kinetika'}
-	<KinetikaTheme {wedding} />
-{:else if !isCanvasTheme(definition.key)}
+{#if !isCanvasTheme(definition.key)}
 	{#await definition.load()}
 		<div class="theme-loading" role="status">Memuat undangan...</div>
 	{:then { default: Theme }}

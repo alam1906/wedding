@@ -1,4 +1,11 @@
 :80 {
+	# Invitation app only: retain the existing policy for ordinary invitations.
+	# Demo and personalized guest URLs should not be indexed.
+	@preview path /preview/*
+	header @preview X-Robots-Tag "noindex, nofollow"
+	@personalized query rsvp=*
+	header @personalized X-Robots-Tag "noindex, nofollow"
+
 	handle /healthz {
 		respond "ok" 200
 	}
@@ -11,9 +18,30 @@
 		header @immutable Cache-Control "public, max-age=31536000, immutable"
 		header /_wedez_revision Cache-Control "no-store"
 
-		try_files {path} {path}.html {path}/ /200.html
-		file_server {
-			precompressed br gzip
+		route {
+			@static file {path} {path}.html {path}/index.html
+			handle @static {
+				rewrite * {file_match.relative}
+				file_server {
+					precompressed br gzip
+				}
+			}
+			@invitation path /
+			handle @invitation {
+				rewrite * /200.html
+				file_server
+			}
+			@demo path_regexp ^/preview/[a-z0-9-]+/?$
+			handle @demo {
+				rewrite * /200.html
+				file_server
+			}
+			error 404
 		}
+	}
+
+	handle_errors {
+		header X-Robots-Tag "noindex, nofollow"
+		respond "Halaman tidak ditemukan." {err.status_code}
 	}
 }

@@ -1,8 +1,10 @@
+import { WEDDING_THEME_CATALOG } from '#lib/features/wedding-themes/model/theme-catalog.js';
+
 export const landingStats = [
-	{ value: '5 menit', label: 'Mulai membuat' },
-	{ value: '50+', label: 'Tema pilihan' },
+	{ value: 'Tanpa kode', label: 'Edit sendiri' },
+	{ value: String(WEDDING_THEME_CATALOG.length), label: 'Tema pilihan' },
 	{ value: '1 link', label: 'Untuk semua tamu' },
-	{ value: '24/7', label: 'Bisa diperbarui' }
+	{ value: '1 dashboard', label: 'Kelola undangan' }
 ] as const;
 
 export const landingReasons = [
@@ -93,20 +95,26 @@ export const landingPlans = [
 	{
 		name: 'Free',
 		price: 'Rp0',
-		description: 'Mulai merancang undangan dan lihat hasilnya sebelum dipublikasikan.',
+		description: 'Buat dan bagikan undangan dengan pilihan tema serta kuota tamu paket Free.',
 		features: ['10 Pilihan Tema', 'Maksimal 30 Tamu', 'Ada Watermark'],
 		featured: false
 	},
 	{
 		name: 'Pro',
-		price: 'Rp50rb',
-		description: 'Semua yang dibutuhkan untuk membagikan dan mengelola undangan kalian.',
+		price: 'Lihat harga',
+		description:
+			'Harga Pro terbaru tersedia di dashboard sebelum pembayaran. Total akhir memperhitungkan kupon yang valid dan biaya metode pembayaran.',
 		features: ['Semua Tema Premium', 'Unlimited Tamu', 'No Watermark'],
 		featured: true
 	}
 ] as const;
 
 export const landingFaqs = [
+	{
+		question: 'Apa itu Wedez?',
+		answer:
+			'Wedez adalah platform undangan pernikahan digital untuk calon pengantin di Indonesia. Kalian dapat memilih tema, mengisi informasi pasangan dan acara, menambahkan foto, membagikan tautan undangan, serta memantau konfirmasi kehadiran tamu dalam satu dashboard.'
+	},
 	{
 		question: 'Apakah Wedez gratis digunakan?',
 		answer:
@@ -115,16 +123,48 @@ export const landingFaqs = [
 	{
 		question: 'Bagaimana cara membuat undangan di Wedez?',
 		answer:
-			'Anda dapat membuat undangan dengan mendaftar di website kami, mengisi form, memilih tema, menyesuaikan konten, dan mengirimkannya kepada tamu melalui link.'
+			'Daftar akun, masuk dan verifikasi email, lalu buat undangan. Pilih tema, lengkapi data pasangan dan acara, periksa preview, kemudian tambahkan tamu dan bagikan tautan personal mereka.'
 	},
 	{
-		question: 'Bagaimana cara upgrade ke Premium?',
+		question: 'Bagaimana cara kerja RSVP di Wedez?',
 		answer:
-			'Anda dapat upgrade langsung di dashboard setelah membuat undangan. Pilih paket Pro, lakukan pembayaran, dan undangan Anda otomatis berubah menjadi Premium.'
+			'Tambahkan tamu di dashboard lalu kirim tautan personal masing-masing tamu. Dari tautan tersebut, tamu dapat memilih hadir atau tidak hadir dan menulis ucapan. Jawaban dapat dipantau di dashboard. Tautan umum tanpa identitas tamu tidak dapat dipakai untuk mengirim RSVP.'
+	},
+	{
+		question: 'Bagaimana cara upgrade ke Pro?',
+		answer:
+			'Buka menu upgrade di dashboard, periksa harga terbaru, lalu pilih metode pembayaran. Paket Pro aktif setelah pembayaran berhasil dikonfirmasi oleh sistem. Jika status masih menunggu, periksa status pembayaran sebelum membuat transaksi baru.'
+	},
+	{
+		question: 'Apakah Wedez memproses transfer kado digital?',
+		answer:
+			'Tidak. Fitur kado menampilkan informasi rekening atau dompet digital yang diisi pengantin jika diaktifkan. Tamu melakukan transfer melalui aplikasi pembayaran mereka sendiri. Wedez tidak memproses atau mengonfirmasi transfer kado tersebut.'
 	},
 	{
 		question: 'Apakah Wedez menyediakan dukungan pelanggan?',
 		answer:
-			'Ya, Wedez menyediakan dukungan pelanggan melalui chat WhatsApp untuk membantu menjawab pertanyaan atau mengatasi masalah dengan cepat dan responsif.'
+			'Kalian dapat menghubungi kontak WhatsApp atau email support@wedez.id yang tercantum di halaman ini untuk meminta bantuan penggunaan Wedez.'
+	}
+] as const;
+
+export const landingSteps = [
+	{
+		title: 'Daftar dan verifikasi email',
+		description:
+			'Buat akun Wedez, masuk, lalu selesaikan verifikasi email untuk mengakses dashboard.'
+	},
+	{
+		title: 'Lengkapi undangan',
+		description:
+			'Pilih tema, isi nama pasangan, jadwal dan lokasi acara, lalu tambahkan foto atau cerita kalian.'
+	},
+	{
+		title: 'Periksa dan bagikan',
+		description:
+			'Buka preview untuk memeriksa detail. Tambahkan tamu dan bagikan tautan personal dari daftar tamu.'
+	},
+	{
+		title: 'Pantau konfirmasi tamu',
+		description: 'Lihat jawaban hadir, tidak hadir, dan tamu yang belum menjawab melalui dashboard.'
 	}
 ] as const;

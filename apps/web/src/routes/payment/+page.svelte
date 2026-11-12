@@ -294,7 +294,6 @@
 		name="description"
 		content="Selesaikan pembayaran Wedez Pro dengan QRIS atau virtual account, langsung di Wedez."
 	/>
-	<meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 
 <div class="checkout">

@@ -46,7 +46,6 @@
 <svelte:head>
 	<title>Upgrade — Wedez</title>
 	<meta name="description" content="Bandingkan paket Free dan Pro untuk undangan pernikahanmu." />
-	<meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 
 {#if loading}

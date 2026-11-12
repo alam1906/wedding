@@ -1,14 +1,7 @@
 <script lang="ts">
 	import ThemeCatalog from '#lib/features/wedding-themes/components/ThemeCatalog.svelte';
+	import MarketingSeo from '#lib/features/landing/components/MarketingSeo.svelte';
 </script>
 
-<svelte:head>
-	<title>Pilihan Tema Undangan | Wedez</title>
-	<meta
-		name="description"
-		content="Lihat semua tema undangan pernikahan Wedez dan buka preview dengan data contoh."
-	/>
-	<meta name="theme-color" content="#fffaf1" />
-</svelte:head>
-
+<MarketingSeo path="/tema" />
 <ThemeCatalog />

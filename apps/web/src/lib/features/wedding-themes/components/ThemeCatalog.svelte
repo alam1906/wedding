@@ -57,6 +57,20 @@
 			</p>
 		</div>
 
+		<p class="mt-6 max-w-3xl text-base leading-8">
+			Pilih template undangan pernikahan digital sesuai suasana acara kalian: minimalis, adat,
+			floral, hingga neobrutalism. Setiap demo memakai data contoh. Paket Free menyediakan 10 tema
+			pilihan; paket Pro membuka semua tema di katalog.
+		</p>
+		<nav
+			aria-label="Informasi sebelum memilih tema"
+			class="mt-4 flex flex-wrap gap-5 text-sm font-bold"
+		>
+			<a href="/#harga" class="underline underline-offset-4">Bandingkan paket Free dan Pro</a>
+			<a href="/panduan/rsvp" class="underline underline-offset-4">Cara menggunakan RSVP</a>
+			<a href="/register" class="underline underline-offset-4">Buat undangan gratis</a>
+		</nav>
+
 		<div class="my-8 flex flex-wrap gap-3 sm:my-10" role="group" aria-label="Filter kategori tema">
 			{#each THEME_CATEGORIES as category (category.key)}
 				<button

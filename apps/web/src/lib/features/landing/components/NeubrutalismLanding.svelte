@@ -5,21 +5,22 @@
 	import { getWeddingThemePreviewUrl } from '#lib/features/wedding-themes/model/theme-preview-url.js';
 	import type { WeddingThemeKey } from '#lib/features/wedding-themes/model/wedding-theme.js';
 	import LandingNavbar from './LandingNavbar.svelte';
+	import MarketingSeo from './MarketingSeo.svelte';
 	import { handleSectionClick } from '../model/section-navigation.js';
 	import {
 		landingStats,
 		landingReasons,
 		landingDashboards,
 		landingPlans,
-		landingFaqs
+		landingFaqs,
+		landingSteps
 	} from '../model/landing-content.js';
 
 	const featuredKeys: WeddingThemeKey[] = ['neubrutalism-1', 'sakura', 'retro', 'kinetika'];
 	const socialLinks = [
 		{ label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61595590375457' },
 		{ label: 'Instagram', href: 'https://www.instagram.com/wedez.id/' },
-		{ label: 'Threads', href: 'https://www.threads.com/@wedez.id' },
-		{ label: 'TikTok', href: 'https://www.tiktok.com/' }
+		{ label: 'Threads', href: 'https://www.threads.com/@wedez.id' }
 	];
 	const themes = featuredKeys.flatMap((key) =>
 		WEDDING_THEME_CATALOG.filter((theme) => theme.key === key)
@@ -65,19 +66,7 @@
 	});
 </script>
 
-<svelte:head>
-	<title>Wedez — Undangan Pernikahan Digital</title>
-	<meta
-		name="description"
-		content="Buat undangan pernikahan digital yang personal, mudah dibagikan, dan praktis dikelola bersama Wedez."
-	/>
-	<meta name="theme-color" content="#fffaf1" />
-	<meta property="og:title" content="Wedez — Undangan Pernikahan Digital" />
-	<meta
-		property="og:description"
-		content="Pilih tema, lengkapi cerita, dan bagikan undangan pernikahan digital kalian."
-	/>
-</svelte:head>
+<MarketingSeo path="/" />
 
 {#snippet arrow()}
 	<svg
@@ -135,14 +124,12 @@
 						data-reveal
 						class="mt-7 max-w-xl text-base leading-7 font-medium text-[#191919] sm:text-lg sm:leading-8"
 					>
-						Buat undangan digital yang estetik, personal, dan gampang dibagikan. Pilih tema,
-						ceritakan momen kalian, lalu pantau RSVP semuanya dalam satu tempat.
+						Wedez adalah platform undangan pernikahan digital untuk calon pengantin di Indonesia.
+						Pilih tema, isi detail acara, bagikan tautan personal, dan pantau RSVP tamu dalam satu
+						dashboard.
 					</p>
-					<div
-						data-reveal
-						class="mt-7 grid grid-cols-[1.25fr_1fr] gap-3 sm:flex sm:flex-wrap sm:gap-4"
-					>
-						<a class="nb-button hero-button bg-[#ff96ca]" href="/login"
+					<div class="mt-7 grid grid-cols-[1.25fr_1fr] gap-3 sm:flex sm:flex-wrap sm:gap-4">
+						<a class="nb-button hero-button bg-[#ff96ca]" href="/register"
 							><span>Buat undangan gratis</span><span class="hidden sm:inline-flex"
 								>{@render arrow()}</span
 							></a
@@ -156,9 +143,11 @@
 					<img
 						class="h-auto w-full object-contain drop-shadow-[0_16px_20px_rgba(25,25,25,0.12)]"
 						src="/images/hero/digital-wedding-invitation.webp"
+						srcset="/images/hero/digital-wedding-invitation-640.webp 640w, /images/hero/digital-wedding-invitation-960.webp 960w, /images/hero/digital-wedding-invitation.webp 1499w"
+						sizes="(min-width: 640px) 576px, calc(100vw - 48px)"
 						alt="Pratinjau website undangan pernikahan digital pada laptop dan ponsel"
-						width="1536"
-						height="1024"
+						width="1499"
+						height="1049"
 						fetchpriority="high"
 					/>
 				</div>
@@ -337,7 +326,14 @@
 							]}
 						>
 							<h3 class="text-2xl font-extrabold">{plan.name}</h3>
-							<p class="mt-5 text-5xl font-black tracking-[-0.06em] sm:text-6xl">{plan.price}</p>
+							<p
+								class={[
+									'mt-5 font-black tracking-[-0.06em]',
+									plan.featured ? 'text-4xl sm:text-5xl' : 'text-5xl sm:text-6xl'
+								]}
+							>
+								{plan.price}
+							</p>
 							<p class="mt-5 text-sm leading-7">{plan.description}</p>
 							<ul class="my-7 space-y-4 border-t-2 border-[#191919] pt-7">
 								{#each plan.features as feature (feature)}<li
@@ -348,13 +344,30 @@
 							</ul>
 							<a
 								class={['nb-button mt-auto', plan.featured ? 'nb-purple' : 'bg-[#fffaf1]']}
-								href="#buat-undangan"
-								onclick={handleSectionClick}
-								>{plan.featured ? 'Pilih Siap Tayang' : 'Mulai mencoba'}{@render arrow()}</a
+								href={plan.featured ? '/user/upgrade' : '/register'}
+								>{plan.featured ? 'Lihat harga Pro' : 'Mulai gratis'}{@render arrow()}</a
 							>
 						</article>
 					{/each}
 				</div>
+			</div>
+		</section>
+
+		<section class="section-space" aria-labelledby="steps-title">
+			<div class="nb-container">
+				<h2 id="steps-title" class="section-title">Cara membuat undangan di Wedez</h2>
+				<ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+					{#each landingSteps as step, index (step.title)}
+						<li class="nb-panel bg-white p-6">
+							<span class="text-sm font-extrabold text-[#8030e4]">Langkah {index + 1}</span>
+							<h3 class="mt-3 text-lg font-extrabold">{step.title}</h3>
+							<p class="mt-3 text-sm leading-7">{step.description}</p>
+						</li>
+					{/each}
+				</ol>
+				<a class="nb-button mt-8 bg-[#e5fa94]" href="/panduan/rsvp"
+					>Pelajari cara menggunakan RSVP {@render arrow()}</a
+				>
 			</div>
 		</section>
 
@@ -403,13 +416,13 @@
 				class="section-anchor nb-panel bg-[#ffd1e6] px-6 py-14 text-center sm:px-10 sm:py-20"
 			>
 				<h2 data-reveal class="section-title mx-auto max-w-3xl">
-					Buat undangan kurang dari 5 Menit
+					Buat undangan pernikahan versi kalian
 				</h2>
 				<p data-reveal class="mx-auto mt-6 max-w-xl text-base leading-8 text-[#47433f] sm:text-lg">
 					Mulai gratis, pilih tema favorit, dan lihat hasilnya secara langsung.
 				</p>
 				<div data-reveal class="mt-8">
-					<a class="nb-button bg-[#e5fa94]" href="/login"
+					<a class="nb-button bg-[#e5fa94]" href="/register"
 						>Buat undangan sekarang {@render arrow()}</a
 					>
 				</div>

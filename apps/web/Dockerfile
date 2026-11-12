@@ -26,7 +26,7 @@ FROM caddy:${CADDY_VERSION}-alpine
 
 ARG GIT_SHA=unknown
 
-COPY deployment/Caddyfile.static /etc/caddy/Caddyfile
+COPY deployment/Caddyfile.web /etc/caddy/Caddyfile
 COPY --from=build /workspace/apps/web/build /srv
 
 RUN printf '%s\n' "$GIT_SHA" > /srv/_wedez_revision

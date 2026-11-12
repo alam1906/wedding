@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { WeddingThemeRenderer } from '#lib/features/wedding-themes/index.js';
 	import { formatPersonName } from '#lib/features/wedding-themes/shared/theme-utils.js';
 	import type { PageProps } from './$types';
@@ -14,6 +15,9 @@
 </script>
 
 <svelte:head>
+	{#if page.url.searchParams.has('rsvp') || !data.wedding}
+		<meta name="robots" content="noindex, nofollow" />
+	{/if}
 	<title>{coupleName} | Wedez</title>
 	<meta
 		name="description"

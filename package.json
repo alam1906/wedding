@@ -35,6 +35,8 @@
 		"test:duitku": "bun scripts/test-duitku.mjs",
 		"test:dates": "bun scripts/test-invitation-dates.mjs",
 		"test:guest-form": "bun scripts/test-guest-form.mjs",
+		"test:seo": "bun run build:web && bun scripts/test-seo.mjs",
+		"test:seo:http": "bun scripts/test-seo-http.mjs",
 		"test": "bun run test:dates && bun run test:guest-form && bun run test:duitku && bun run test:quality && bun run test:quality:upgrade && bun run test:p1 && bun run test:affiliate",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write ."
