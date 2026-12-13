@@ -202,7 +202,9 @@ try {
 			await hydrated.goto(web + '/tema');
 			await hydrated.getByRole('button', { name: 'Minimalist', exact: true }).click();
 			assert.equal(await hydrated.locator('#theme-grid article').count(), 3);
-			await hydrated.getByRole('link', { name: 'Cara menggunakan RSVP', exact: true }).click();
+			// /tema no longer links to the guide; follow the landing page link instead.
+			await hydrated.goto(web);
+			await hydrated.getByRole('link', { name: /Pelajari cara menggunakan RSVP/ }).click();
 			await hydrated
 				.getByRole('heading', { name: 'Cara menggunakan RSVP pada undangan online', exact: true })
 				.waitFor();
