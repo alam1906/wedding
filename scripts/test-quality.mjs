@@ -712,6 +712,19 @@ try {
 			(error) => error.status === 429 && /undangan ini/.test(error.response?.message ?? '')
 		);
 	});
+	await check('rate limits count each Cloudflare client IP separately', async () => {
+		const send = (ip) =>
+			fetch(`${base}/api/wedez/rsvp/messages`, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': ip },
+				body: JSON.stringify({ slug: 'quality-wedding' })
+			});
+		let limited = false;
+		for (let i = 0; i < 61 && !limited; i++) limited = (await send('203.0.113.10')).status === 429;
+		assert.ok(limited, 'one visitor must hit the 60/min RSVP limit');
+		// Another visitor behind the same proxy keeps working.
+		assert.equal((await send('203.0.113.11')).status, 200);
+	});
 	await check('on-demand summaries are owner-only, fresh, and omit private records', async () => {
 		const owner = await user();
 		const id = await provision(owner.client);
