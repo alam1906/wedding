@@ -21,6 +21,23 @@ function paymentHasExpired(payment) {
 	return Number.isFinite(expiresAt) && expiresAt <= Date.now();
 }
 
+// Duitku stops accepting payment once an invoice expires. If the gateway
+// still has no record of an order well past that deadline, nothing can be
+// paid on it and the reservation is final. Without a reference the invoice
+// was never created, so a short grace suffices. With a reference it existed
+// once (e.g. legacy POP invoices the gateway later purged), so wait days.
+// A later paid callback still upgrades a failed payment.
+var NOT_FOUND_GRACE_MS = 30 * 60 * 1000;
+var NOT_FOUND_WITH_REFERENCE_GRACE_MS = 7 * 24 * 60 * 60 * 1000;
+
+function gatewayLostInvoice(payment) {
+	var grace = payment.getString('provider_reference')
+		? NOT_FOUND_WITH_REFERENCE_GRACE_MS
+		: NOT_FOUND_GRACE_MS;
+	var expiresAt = Date.parse(String(payment.get('expires_at') || ''));
+	return Number.isFinite(expiresAt) && expiresAt + grace <= Date.now();
+}
+
 function getConfig() {
 	var environment = String($os.getenv('DUITKU_ENV') || 'sandbox')
 		.trim()
@@ -114,6 +131,16 @@ function sendDuitkuRequest(app, request, action) {
 				'message',
 				statusMessage
 			);
+
+		// A 4xx answer to an inquiry means Duitku refused to create the invoice
+		// (inactive channel, amount limits, credentials). Unlike timeouts and
+		// 5xx errors, no charge can exist, so the caller may release the lock.
+		if (action === 'create-invoice' && response.statusCode >= 400 && response.statusCode < 500) {
+			return {
+				gatewayRejected: true,
+				credentialsRejected: response.statusCode === 401 || response.statusCode === 403
+			};
+		}
 
 		if (response.statusCode === 401 || response.statusCode === 403) {
 			throw new ApiError(502, 'Kredensial Duitku ditolak. Periksa Merchant Code dan API key.');
@@ -237,7 +264,8 @@ function checkTransaction(app, config, merchantOrderId, expectedAmount) {
 			reference: '',
 			amount: expectedAmount,
 			statusCode: '01',
-			statusMessage: 'PENDING'
+			statusMessage: 'PENDING',
+			notFound: true
 		};
 	}
 
@@ -327,6 +355,10 @@ function syncPaymentFromStatus(app, payment, response) {
 	var statusCode = String(response.statusCode || '');
 	var status = statusCode === '00' ? 'paid' : statusCode === '02' ? 'failed' : 'pending';
 
+	if (status === 'pending' && response.notFound === true && gatewayLostInvoice(payment)) {
+		status = 'failed';
+	}
+
 	return applyPaymentStatus(app, payment, status, String(response.reference || ''));
 }
 
@@ -372,8 +404,9 @@ function reconcilePayment(app, config, payment) {
 		});
 		throw error;
 	}
-	// A local deadline (or a gateway "not found"/pending response) cannot
-	// prove non-payment. Only a final gateway result releases the reservation.
+	// A local deadline or a gateway pending response cannot prove non-payment.
+	// Only a final gateway result, or "not found" long after expiry (see
+	// gatewayLostInvoice), releases the reservation.
 	return app.findRecordById('payments', paymentId);
 }
 

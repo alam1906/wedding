@@ -15,9 +15,6 @@ const GUEST_FIELDS = [
 	'rsvp_token',
 	'guest_count'
 ] as const;
-const RSVP_TOKEN_ALPHABET = 'abcdefghijklmnopqrstuvwxyz';
-const RSVP_TOKEN_LENGTH = 6;
-const RSVP_TOKEN_GENERATION_ATTEMPTS = 10;
 
 export class GuestDataError extends Error {
 	constructor(message: string, options?: ErrorOptions) {
@@ -128,51 +125,6 @@ function guestPayload(input: GuestInput): Record<string, unknown> {
 	};
 }
 
-function createRsvpToken(): string {
-	let token = '';
-
-	while (token.length < RSVP_TOKEN_LENGTH) {
-		const bytes = crypto.getRandomValues(new Uint8Array(RSVP_TOKEN_LENGTH));
-
-		for (const byte of bytes) {
-			if (byte >= 234) continue;
-
-			token += RSVP_TOKEN_ALPHABET[byte % RSVP_TOKEN_ALPHABET.length];
-			if (token.length === RSVP_TOKEN_LENGTH) break;
-		}
-	}
-
-	return token;
-}
-
-function containsRsvpTokenConflict(value: unknown): boolean {
-	if (typeof value !== 'object' || value === null) return false;
-
-	for (const [key, nestedValue] of Object.entries(value)) {
-		if (
-			key === 'rsvp_token' &&
-			typeof nestedValue === 'object' &&
-			nestedValue !== null &&
-			'code' in nestedValue &&
-			nestedValue.code === 'validation_not_unique'
-		) {
-			return true;
-		}
-
-		if (containsRsvpTokenConflict(nestedValue)) return true;
-	}
-
-	return false;
-}
-
-function isRsvpTokenConflict(error: unknown): boolean {
-	return (
-		error instanceof ClientResponseError &&
-		error.status === 400 &&
-		containsRsvpTokenConflict(error.response)
-	);
-}
-
 export const GUEST_PAGE_SIZE = 50;
 
 export function getGuestQuota(signal?: AbortSignal): Promise<GuestQuota> {
@@ -269,33 +221,17 @@ export function getExistingGuestNumbers(numbers: string[]): Promise<Set<string>>
 	});
 }
 
+// The server generates every RSVP token; the browser never chooses one.
 export function createGuest(input: GuestInput): Promise<Guest> {
 	return handleGuestRequest(async () => {
-		const payload = guestPayload(input);
-		const weddingId = getCurrentWeddingId();
+		const record = await pocketBase
+			.collection('guests')
+			.create(
+				{ ...guestPayload(input), wedding: getCurrentWeddingId() },
+				{ fields: GUEST_FIELDS.join(','), requestKey: null }
+			);
 
-		for (let attempt = 0; attempt < RSVP_TOKEN_GENERATION_ATTEMPTS; attempt += 1) {
-			const token = createRsvpToken();
-
-			try {
-				const record = await pocketBase.collection('guests').create(
-					{
-						...payload,
-						wedding: weddingId,
-						rsvp_token: token
-					},
-					{ fields: GUEST_FIELDS.join(','), requestKey: null }
-				);
-
-				return toGuest(record);
-			} catch (error) {
-				if (!isRsvpTokenConflict(error)) {
-					throw error;
-				}
-			}
-		}
-
-		throw new GuestDataError('Token RSVP unik gagal dibuat. Silakan coba lagi.');
+		return toGuest(record);
 	});
 }
 
@@ -304,30 +240,16 @@ export function createGuests(inputs: GuestInput[]): Promise<Guest[]> {
 		if (inputs.length === 0) return [];
 
 		const weddingId = getCurrentWeddingId();
+		const batch = pocketBase.createBatch();
 
-		for (let attempt = 0; attempt < RSVP_TOKEN_GENERATION_ATTEMPTS; attempt += 1) {
-			const batch = pocketBase.createBatch();
-
-			for (const input of inputs) {
-				batch.collection('guests').create(
-					{
-						...guestPayload(input),
-						wedding: weddingId,
-						rsvp_token: createRsvpToken()
-					},
-					{ fields: GUEST_FIELDS.join(',') }
-				);
-			}
-
-			try {
-				const results = await batch.send({ requestKey: null });
-				return results.map((result) => toGuest(result.body as RecordModel));
-			} catch (error) {
-				if (!isRsvpTokenConflict(error)) throw error;
-			}
+		for (const input of inputs) {
+			batch
+				.collection('guests')
+				.create({ ...guestPayload(input), wedding: weddingId }, { fields: GUEST_FIELDS.join(',') });
 		}
 
-		throw new GuestDataError('Token RSVP unik gagal dibuat. Silakan coba lagi.');
+		const results = await batch.send({ requestKey: null });
+		return results.map((result) => toGuest(result.body as RecordModel));
 	});
 }
 

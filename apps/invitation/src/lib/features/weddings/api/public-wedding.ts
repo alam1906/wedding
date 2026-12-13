@@ -197,6 +197,8 @@ export async function getWeddingBySlug(slug: string, fetch: Fetch): Promise<Wedd
 			.collection('weddings')
 			.getFirstListItem(client.filter('slug = {:slug}', { slug }), {
 				fields: PUBLIC_WEDDING_FIELDS.join(','),
+				// The list rule only exposes a public wedding whose slug is passed here.
+				query: { slug },
 				fetch
 			});
 		const [storyRecords, music] = await Promise.all([
@@ -204,6 +206,7 @@ export async function getWeddingBySlug(slug: string, fetch: Fetch): Promise<Wedd
 				filter: client.filter('wedding = {:weddingId}', { weddingId: record.id }),
 				fields: WEDDING_STORY_FIELDS.join(','),
 				sort: 'sort_order,date,id',
+				query: { slug },
 				fetch
 			}),
 			getWeddingMusic(client, record.music, fetch)

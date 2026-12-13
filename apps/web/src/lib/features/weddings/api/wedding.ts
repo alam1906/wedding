@@ -301,6 +301,7 @@ export function getWeddingBySlug(slug: string): Promise<WeddingData> {
 				.collection('weddings')
 				.getFirstListItem(pocketBase.filter('slug = {:slug}', { slug }), {
 					fields: PUBLIC_WEDDING_FIELDS.join(','),
+					query: { slug },
 					requestKey: `public-wedding-${slug}`
 				}),
 		true

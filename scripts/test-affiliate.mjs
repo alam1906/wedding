@@ -29,6 +29,7 @@ const apiKey = 'fake-duitku-test-key';
 const merchant = 'TEST';
 let invoices = 0;
 let rejectInvoice = false;
+let refuseInvoice = false;
 let malformedInvoice = false;
 let statusRequests = 0;
 let rejectStatus = false;
@@ -71,6 +72,11 @@ const mock = createServer(async (request, response) => {
 		if (rejectInvoice) {
 			response.writeHead(503);
 			response.end('{}');
+			return;
+		}
+		if (refuseInvoice) {
+			response.writeHead(400);
+			response.end(JSON.stringify({ Message: 'Minimum Payment 10000 IDR' }));
 			return;
 		}
 		transactions.set(data.merchantOrderId, { ...data, statusCode: '01' });
@@ -1293,8 +1299,70 @@ try {
 			const status = (await request('/api/wedez/payments/status', { token: buyer.token })).data;
 			assert.equal(status.payment.amount, 45000);
 			assert.equal(status.payment.status, 'pending');
+			// Duitku never created this invoice. Once it still reports "not found"
+			// well past the expiry, the reservation becomes final and unlocks.
+			const reserved = (await records('payments', `id = '${status.payment.id}'`))[0];
+			await request(`/api/collections/payments/records/${reserved.id}`, {
+				token: admin,
+				method: 'PATCH',
+				body: { expires_at: '2020-01-01 00:00:00.000Z', status_check_after: '' }
+			});
+			assert.equal(
+				(await request('/api/wedez/payments/status', { token: buyer.token })).data.payment.status,
+				'failed'
+			);
+			assert.equal((await records('payments', `id = '${reserved.id}'`))[0].checkout_lock, '');
+			const next = await invoice(buyer, affiliate.code);
+			assert.notEqual(next.id, reserved.id);
 		}
 	);
+	await check('an invoice the gateway lost is released only days after expiry', async () => {
+		const buyer = await createUser('purged-invoice');
+		await provision(buyer);
+		const payment = await invoice(buyer, '');
+		transactions.delete(payment.order_id);
+		const expire = (expires_at) =>
+			request(`/api/collections/payments/records/${payment.id}`, {
+				token: admin,
+				method: 'PATCH',
+				body: { expires_at, status_check_after: '' }
+			});
+		// It had a gateway reference, so a recent "not found" is not trusted yet.
+		await expire(new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString());
+		assert.equal(
+			(await request('/api/wedez/payments/status', { token: buyer.token })).data.payment.status,
+			'pending'
+		);
+		await expire('2020-01-01 00:00:00.000Z');
+		assert.equal(
+			(await request('/api/wedez/payments/status', { token: buyer.token })).data.payment.status,
+			'failed'
+		);
+		const next = await invoice(buyer, '');
+		assert.notEqual(next.id, payment.id);
+	});
+	await check('an invoice Duitku refuses (4xx) releases checkout immediately', async () => {
+		const buyer = await createUser('refused-invoice');
+		const weddingId = await provision(buyer);
+		refuseInvoice = true;
+		try {
+			await request('/api/wedez/payments/session', {
+				token: buyer.token,
+				method: 'POST',
+				body: {},
+				status: 502
+			});
+		} finally {
+			refuseInvoice = false;
+		}
+		const refused = await records('payments', `wedding = '${weddingId}'`);
+		assert.equal(refused.length, 1);
+		assert.equal(refused[0].status, 'failed');
+		assert.equal(refused[0].checkout_lock, '');
+		const next = await invoice(buyer, '');
+		assert.notEqual(next.id, refused[0].id);
+		assert.ok(next.qr_string.startsWith('000201'));
+	});
 	await check(
 		'suspended affiliate cannot receive new attributed checkouts or request payouts',
 		async () => {

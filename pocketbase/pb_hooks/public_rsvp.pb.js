@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
+
 routerAdd(
 	'POST',
 	'/api/wedez/rsvp/guest',
@@ -15,19 +17,7 @@ routerAdd(
 			throw new BadRequestError('Tautan RSVP tidak valid atau tidak lengkap.');
 		}
 
-		var guest;
-		var wedding;
-
-		try {
-			guest = e.app.findFirstRecordByData('guests', 'rsvp_token', token);
-			wedding = e.app.findRecordById('weddings', String(guest.get('wedding') || ''));
-		} catch {
-			throw new NotFoundError('Tautan RSVP tidak ditemukan.');
-		}
-
-		if (String(wedding.get('slug') || '') !== slug) {
-			throw new NotFoundError('Tautan RSVP tidak ditemukan.');
-		}
+		var guest = require(__hooks + '/rsvp_guard.js').findGuest(e.app, slug, token);
 
 		var status = String(guest.get('rsvp_status') || 'pending');
 
@@ -76,19 +66,7 @@ routerAdd(
 			throw new BadRequestError('Pesan maksimal 1000 karakter.');
 		}
 
-		var guest;
-		var wedding;
-
-		try {
-			guest = e.app.findFirstRecordByData('guests', 'rsvp_token', token);
-			wedding = e.app.findRecordById('weddings', String(guest.get('wedding') || ''));
-		} catch {
-			throw new NotFoundError('Tautan RSVP tidak ditemukan.');
-		}
-
-		if (String(wedding.get('slug') || '') !== slug) {
-			throw new NotFoundError('Tautan RSVP tidak ditemukan.');
-		}
+		var guest = require(__hooks + '/rsvp_guard.js').findGuest(e.app, slug, token);
 
 		guest.set('rsvp_status', status);
 		guest.set('message', message);

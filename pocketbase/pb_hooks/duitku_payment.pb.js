@@ -212,6 +212,18 @@ routerAdd(
 			expiryPeriod: config.expiryMinutes
 		});
 
+		if (invoice.gatewayRejected === true) {
+			// Duitku refused to create this invoice, so nothing can be paid.
+			// Close the reservation now; otherwise checkout stays locked forever.
+			helpers.applyPaymentStatus(e.app, payment, 'failed', '');
+			throw new ApiError(
+				502,
+				invoice.credentialsRejected
+					? 'Kredensial Duitku ditolak. Periksa Merchant Code dan API key.'
+					: 'Duitku menolak pembayaran ini. Pilih metode pembayaran lain atau coba lagi.'
+			);
+		}
+
 		var statusCode = String(invoice.statusCode || '');
 		var checkoutUrl = String(invoice.paymentUrl || '');
 		var reference = String(invoice.reference || '');
