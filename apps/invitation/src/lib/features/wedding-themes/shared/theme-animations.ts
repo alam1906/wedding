@@ -134,37 +134,31 @@ function mountAnimations(
 					return;
 				}
 
-				const isBrutalism = variant.startsWith('neubrutalism');
-				const isPlayful = variant.startsWith('playful');
 				gsap.from('[data-hero-content] > *', {
 					autoAlpha: 0,
-					x: isBrutalism ? -45 : 0,
-					y: isBrutalism ? 0 : isPlayful ? 38 : 30,
-					rotate: isBrutalism ? -1.5 : isPlayful ? 2 : 0,
+					y: 30,
 					duration: 0.75,
 					stagger: 0.11,
-					ease: isBrutalism || isPlayful ? 'back.out(1.5)' : 'power3.out'
+					ease: 'power3.out'
 				});
 
-				gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((element, index) => {
+				gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((element) => {
 					gsap.from(element, {
 						autoAlpha: 0,
-						x: isBrutalism ? (index % 2 === 0 ? -45 : 45) : 0,
-						y: isBrutalism ? 0 : 44,
-						scale: isBrutalism ? 1 : isPlayful ? 0.9 : 0.97,
+						y: 44,
+						scale: 0.97,
 						duration: 0.8,
-						ease: isBrutalism || isPlayful ? 'back.out(1.25)' : 'power3.out',
+						ease: 'power3.out',
 						scrollTrigger: { trigger: element, start: 'top 88%', once: true }
 					});
 				});
 
 				const galleryItems = gsap.utils.toArray<HTMLElement>('[data-gallery-item]');
-				galleryItems.forEach((item, index) => {
+				galleryItems.forEach((item) => {
 					gsap.from(item, {
 						autoAlpha: 0,
 						y: 30,
 						scale: 0.88,
-						rotate: isBrutalism || isPlayful ? (index % 2 === 0 ? -3 : 3) : 0,
 						duration: 0.65,
 						ease: 'back.out(1.35)',
 						scrollTrigger: { trigger: item, start: 'top 90%', once: true }

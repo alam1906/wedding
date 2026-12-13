@@ -1,0 +1,22 @@
+/* Neobrutalism Bento — self-hosted OFL fonts (latin subset). Selectors live in BentoTheme.svelte (scoped). */
+@font-face {
+	font-family: 'Bento Bricolage';
+	src: url('/fonts/lantang/bento-bricolage-grotesque.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 800;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Bento Figtree';
+	src: url('/fonts/lantang/bento-figtree.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Bento Space Mono';
+	src: url('/fonts/lantang/bento-space-mono.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+}

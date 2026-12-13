@@ -1,0 +1,498 @@
+@font-face {
+	font-family: 'Dimensi Fraunces';
+	src: url('/fonts/dimensi/fraunces-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 300 600;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Dimensi Parisienne';
+	src: url('/fonts/dimensi/parisienne-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Dimensi Nunito Sans';
+	src: url('/fonts/dimensi/nunito-sans-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+}
+
+/* 3D Origami — paper cards on a pastel paper diorama. */
+.d3-theme[data-d3='origami'] {
+	--o-paper: #fffcf6;
+	--o-paper-2: #f8efe4;
+	--o-blush: #f2c4c4;
+	--o-rose: #d98e8e;
+	--o-sage: #a8bfa0;
+	--o-terracotta: #c9785b;
+	--o-terracotta-ink: #a3553a;
+	--o-ink: #3b3330;
+	--o-halo: 0 1px 0 rgb(255 252 246 / 0.85), 0 0 14px rgb(251 246 238 / 0.95);
+	--o-fold: 22px;
+	--d3-bg: #f6e6df;
+	--d3-ink: var(--o-ink);
+	--d3-muted: color-mix(in srgb, var(--o-ink) 76%, transparent);
+	--d3-faint: color-mix(in srgb, var(--o-ink) 58%, transparent);
+	--d3-accent: var(--o-terracotta-ink);
+	--d3-accent-2: var(--o-rose);
+	--d3-on-accent: #fffaf2;
+	--d3-panel-bg: var(--o-paper);
+	--d3-panel-border: rgb(59 51 48 / 0.08);
+	--d3-panel-shadow: none;
+	--d3-panel-blur: 0px;
+	--d3-radius: 6px;
+	--d3-display: 'Dimensi Fraunces', 'Playfair Display', Georgia, serif;
+	--d3-sans: 'Dimensi Nunito Sans', 'Segoe UI', system-ui, sans-serif;
+	--d3-script: 'Dimensi Parisienne', 'Snell Roundhand', cursive;
+	--d3-title-fill: linear-gradient(var(--o-ink), var(--o-ink));
+	--d3-flash: rgb(255 253 248);
+	--d3-veil: radial-gradient(ellipse at 50% 45%, transparent 58%, rgb(150 96 78 / 0.13) 100%);
+	background:
+		radial-gradient(ellipse 70% 40% at 20% 92%, #c9d8bf 0 60%, transparent 61%),
+		radial-gradient(ellipse 80% 45% at 85% 98%, #efcbc4 0 60%, transparent 61%),
+		radial-gradient(ellipse 90% 50% at 50% 110%, #e6b9b3 0 60%, transparent 61%),
+		linear-gradient(180deg, #f6dcd5 0%, #f9ebe3 55%, #fbf6ee 100%);
+	background-attachment: fixed;
+	font-weight: 400;
+}
+
+/* Text sitting directly on the paper world keeps a soft cream halo. */
+.d3-theme[data-d3='origami'] .d3-eyebrow {
+	color: var(--o-terracotta-ink);
+	font-weight: 700;
+	letter-spacing: 0.26em;
+	text-shadow: var(--o-halo);
+}
+.d3-theme[data-d3='origami'] .d3-heading h2,
+.d3-theme[data-d3='origami'] .d3-cover-names,
+.d3-theme[data-d3='origami'] .d3-footer-names {
+	background: none;
+	color: var(--o-ink);
+	-webkit-text-fill-color: currentColor;
+	font-weight: 450;
+	letter-spacing: -0.01em;
+	text-shadow: var(--o-halo);
+}
+.d3-theme[data-d3='origami'] .d3-amp,
+.d3-theme[data-d3='origami'] .d3-couple-amp {
+	color: var(--o-rose);
+	-webkit-text-fill-color: currentColor;
+	font-family: var(--d3-script);
+	font-weight: 400;
+}
+.d3-theme[data-d3='origami'] .d3-amp {
+	font-size: 0.62em;
+	line-height: 1.05;
+}
+.d3-theme[data-d3='origami'] .d3-cover-date,
+.d3-theme[data-d3='origami'] .d3-hint,
+.d3-theme[data-d3='origami'] .d3-cover-guest p,
+.d3-theme[data-d3='origami'] .d3-gallery-hint,
+.d3-theme[data-d3='origami'] .d3-footer-thanks,
+.d3-theme[data-d3='origami'] .d3-lede {
+	color: var(--d3-muted);
+	text-shadow: var(--o-halo);
+}
+.d3-theme[data-d3='origami'] .d3-cover-date {
+	font-weight: 700;
+}
+.d3-theme[data-d3='origami'] .d3-cover-guest .d3-recipient {
+	color: var(--o-ink);
+}
+
+/* Paper card: fibre grain, folded bottom-right corner, shadow that follows the cut. */
+.d3-theme[data-d3='origami'] .d3-panel,
+.d3-theme[data-d3='origami'] .d3-gift-card {
+	border: 0;
+	background: linear-gradient(315deg, transparent calc(var(--o-fold) * 0.707), var(--o-paper) 0);
+	box-shadow: none;
+	filter: drop-shadow(0 1px 1px rgb(90 60 50 / 0.12)) drop-shadow(0 14px 16px rgb(120 78 62 / 0.16));
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+.d3-theme[data-d3='origami'] .d3-panel::before,
+.d3-theme[data-d3='origami'] .d3-gift-card::before {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	background:
+		repeating-linear-gradient(17deg, rgb(150 120 100 / 0.025) 0 1px, transparent 1px 7px),
+		repeating-linear-gradient(-63deg, rgb(255 255 255 / 0.5) 0 1px, transparent 1px 11px),
+		radial-gradient(ellipse at 20% 10%, rgb(255 255 255 / 0.7), transparent 55%),
+		radial-gradient(ellipse at 90% 100%, rgb(230 210 195 / 0.35), transparent 60%);
+	content: '';
+	pointer-events: none;
+	-webkit-mask: linear-gradient(315deg, transparent calc(var(--o-fold) * 0.707), #000 0);
+	mask: linear-gradient(315deg, transparent calc(var(--o-fold) * 0.707), #000 0);
+}
+.d3-theme[data-d3='origami'] .d3-panel::after,
+.d3-theme[data-d3='origami'] .d3-gift-card::after {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	width: var(--o-fold);
+	height: var(--o-fold);
+	background: linear-gradient(315deg, transparent 50%, #efe1d3 50%, #f8eee4 100%);
+	content: '';
+	filter: drop-shadow(-1px -1px 1.5px rgb(90 60 50 / 0.18));
+	pointer-events: none;
+}
+
+/* Washi tape on cards. */
+.d3-theme[data-d3='origami'] :is(.d3-person, .d3-event-wrap, .d3-story, .d3-gift) {
+	position: relative;
+}
+.d3-theme[data-d3='origami'] :is(.d3-person, .d3-event-wrap, .d3-gift)::before,
+.d3-theme[data-d3='origami'] .d3-story::after {
+	position: absolute;
+	top: -11px;
+	left: 50%;
+	z-index: 3;
+	width: 92px;
+	height: 24px;
+	background: repeating-linear-gradient(
+		-45deg,
+		rgb(217 142 142 / 0.62) 0 7px,
+		rgb(242 196 196 / 0.62) 7px 14px
+	);
+	clip-path: polygon(
+		0 8%,
+		4% 0,
+		8% 10%,
+		12% 0,
+		88% 0,
+		92% 12%,
+		96% 0,
+		100% 10%,
+		100% 92%,
+		96% 100%,
+		92% 88%,
+		88% 100%,
+		12% 100%,
+		8% 90%,
+		4% 100%,
+		0 90%
+	);
+	content: '';
+	pointer-events: none;
+	transform: translateX(-50%) rotate(-3deg);
+}
+.d3-theme[data-d3='origami'] .d3-event-wrap:nth-of-type(even)::before,
+.d3-theme[data-d3='origami'] .d3-gift:nth-of-type(even)::before {
+	background: repeating-linear-gradient(
+		45deg,
+		rgb(168 191 160 / 0.62) 0 7px,
+		rgb(204 218 194 / 0.62) 7px 14px
+	);
+	transform: translateX(-50%) rotate(2.5deg);
+}
+.d3-theme[data-d3='origami'] .d3-story::after {
+	left: 64%;
+}
+
+/* Cover */
+.d3-theme[data-d3='origami'] .d3-cover-names {
+	font-size: clamp(3rem, 6.4vw, 5.8rem);
+}
+.d3-theme[data-d3='origami'] .d3-countdown > div {
+	position: relative;
+	border: 0;
+	border-radius: 4px;
+	background:
+		radial-gradient(ellipse at 30% 0%, rgb(255 255 255 / 0.8), transparent 60%), var(--o-paper);
+	box-shadow:
+		0 1px 1px rgb(90 60 50 / 0.12),
+		0 8px 14px -8px rgb(120 78 62 / 0.35);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+.d3-theme[data-d3='origami'] .d3-countdown > div::after {
+	position: absolute;
+	top: 50%;
+	right: 0;
+	left: 0;
+	height: 1px;
+	background: rgb(59 51 48 / 0.08);
+	content: '';
+}
+.d3-theme[data-d3='origami'] .d3-countdown strong {
+	color: var(--o-ink);
+}
+.d3-theme[data-d3='origami'] .d3-countdown span {
+	color: var(--d3-muted);
+	font-weight: 700;
+}
+.d3-theme[data-d3='origami'] .d3-open {
+	border: 0;
+	border-radius: 6px;
+	background: var(--o-terracotta);
+	box-shadow:
+		0 1px 0 rgb(255 255 255 / 0.35) inset,
+		0 2px 2px rgb(90 50 35 / 0.18),
+		0 14px 22px -12px rgb(140 70 45 / 0.6);
+	color: #fffaf2;
+	font-weight: 700;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+.d3-theme[data-d3='origami'] .d3-open:hover {
+	box-shadow:
+		0 1px 0 rgb(255 255 255 / 0.35) inset,
+		0 4px 4px rgb(90 50 35 / 0.18),
+		0 20px 28px -12px rgb(140 70 45 / 0.65);
+}
+/* The icon becomes a small wax seal with a heart. */
+.d3-theme[data-d3='origami'] .d3-open-icon {
+	width: 38px;
+	height: 38px;
+	border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
+	background:
+		radial-gradient(
+			circle at 50% 50%,
+			transparent 52%,
+			rgb(255 220 205 / 0.35) 54%,
+			transparent 58%
+		),
+		radial-gradient(circle at 35% 30%, #c7685f, #9b3f3a 70%);
+	box-shadow:
+		0 2px 3px rgb(60 20 15 / 0.35),
+		inset 0 -2px 3px rgb(60 15 10 / 0.35);
+	animation: none;
+}
+.d3-theme[data-d3='origami'] .d3-open-icon::before {
+	display: block;
+	margin: 12px auto 0;
+	width: 14px;
+	height: 14px;
+	background: #f6d8cf;
+	clip-path: path(
+		'M7 13 C2 9 0 6.5 0 4 C0 1.8 1.7 0 3.8 0 C5.1 0 6.3 0.7 7 1.8 C7.7 0.7 8.9 0 10.2 0 C12.3 0 14 1.8 14 4 C14 6.5 12 9 7 13 Z'
+	);
+	content: '';
+	opacity: 0.85;
+}
+.d3-theme[data-d3='origami'] .d3-hint {
+	font-weight: 700;
+}
+
+/* Sections */
+.d3-theme[data-d3='origami'] .d3-quote-mark {
+	color: var(--o-terracotta);
+	font-weight: 500;
+}
+.d3-theme[data-d3='origami'] .d3-quote blockquote {
+	color: var(--o-ink);
+	font-weight: 400;
+}
+.d3-theme[data-d3='origami'] .d3-portrait img,
+.d3-theme[data-d3='origami'] .d3-initial {
+	border: 6px solid #fff;
+	background: var(--o-blush);
+	box-shadow:
+		0 0 0 1px rgb(217 142 142 / 0.35),
+		0 10px 18px -10px rgb(120 78 62 / 0.55);
+	color: var(--o-terracotta-ink);
+}
+.d3-theme[data-d3='origami'] .d3-portrait::after {
+	position: absolute;
+	inset: -9px;
+	border: 1.5px dashed rgb(217 142 142 / 0.7);
+	border-radius: 50%;
+	content: '';
+}
+.d3-theme[data-d3='origami'] .d3-role,
+.d3-theme[data-d3='origami'] .d3-story-date,
+.d3-theme[data-d3='origami'] .d3-event-time,
+.d3-theme[data-d3='origami'] .d3-gift h3 {
+	color: var(--o-terracotta-ink);
+	font-weight: 700;
+}
+.d3-theme[data-d3='origami'] .d3-calendar {
+	position: relative;
+	overflow: hidden;
+	padding-top: 1.3rem;
+	border-radius: 4px;
+	background: #fff;
+	box-shadow:
+		0 0 0 1px rgb(59 51 48 / 0.08),
+		0 6px 10px -6px rgb(120 78 62 / 0.4);
+}
+.d3-theme[data-d3='origami'] .d3-calendar::before {
+	position: absolute;
+	top: 0;
+	right: 0;
+	left: 0;
+	height: 0.7rem;
+	background: var(--o-rose);
+	content: '';
+}
+.d3-theme[data-d3='origami'] .d3-calendar span {
+	color: var(--d3-muted);
+	font-weight: 700;
+}
+.d3-theme[data-d3='origami'] .d3-button {
+	border-color: var(--o-terracotta);
+	border-radius: 6px;
+	background: var(--o-terracotta);
+	color: #fffaf2;
+	font-weight: 700;
+	box-shadow: 0 8px 14px -10px rgb(140 70 45 / 0.7);
+}
+.d3-theme[data-d3='origami'] .d3-button.is-ghost {
+	background: transparent;
+	color: var(--o-terracotta-ink);
+	box-shadow: none;
+}
+.d3-theme[data-d3='origami'] .d3-stories::before {
+	width: 0;
+	border-left: 2px dashed rgb(217 142 142 / 0.75);
+	background: none;
+}
+.d3-theme[data-d3='origami'] .d3-story-marker {
+	border-radius: 2px;
+	background: var(--o-rose);
+	box-shadow: 0 0 0 4px rgb(255 252 246 / 0.9);
+	transform: rotate(45deg);
+}
+.d3-theme[data-d3='origami'] .d3-story img {
+	border: 6px solid #fff;
+	border-bottom-width: 18px;
+	border-radius: 2px;
+	box-shadow: 0 6px 12px -8px rgb(120 78 62 / 0.6);
+}
+
+/* Gallery thumbnails as tiny polaroids. */
+.d3-theme[data-d3='origami'] .d3-thumbs button {
+	border: 0;
+	border-radius: 2px;
+	padding: 3px 3px 9px;
+	background: #fff;
+	box-shadow: 0 4px 8px -4px rgb(120 78 62 / 0.55);
+	transform: rotate(-3deg);
+}
+.d3-theme[data-d3='origami'] .d3-thumbs button:nth-child(even) {
+	transform: rotate(3deg);
+}
+.d3-theme[data-d3='origami'] .d3-thumbs button:hover {
+	transform: translateY(-4px) rotate(0deg);
+}
+.d3-theme[data-d3='origami'] .d3-gallery-hint {
+	font-weight: 700;
+}
+
+/* RSVP & wishes */
+.d3-theme[data-d3='origami'] .d3-response :where(label, legend) {
+	color: var(--o-terracotta-ink);
+	font-weight: 700;
+}
+.d3-theme[data-d3='origami'] .d3-response input:not([type='radio']),
+.d3-theme[data-d3='origami'] .d3-response textarea {
+	border: 0;
+	border-bottom: 1.5px solid rgb(217 142 142 / 0.7);
+	border-radius: 3px 3px 0 0;
+	background: repeating-linear-gradient(180deg, #fffdf9 0 27px, rgb(217 142 142 / 0.12) 27px 28px);
+	color: var(--o-ink);
+}
+.d3-theme[data-d3='origami'] .d3-response .d3-attendance label {
+	border-color: rgb(59 51 48 / 0.14);
+	border-radius: 6px;
+	background: #fffdf9;
+	color: var(--o-ink);
+}
+.d3-theme[data-d3='origami'] .d3-response .d3-attendance label.chosen {
+	border-color: var(--o-terracotta);
+	background: rgb(242 196 196 / 0.4);
+}
+.d3-theme[data-d3='origami'] .d3-error {
+	color: #b23b3b;
+}
+.d3-theme[data-d3='origami'] .d3-wish + .d3-wish {
+	border-top: 1px dashed rgb(217 142 142 / 0.5);
+}
+.d3-theme[data-d3='origami'] .d3-wish h3 {
+	font-weight: 500;
+}
+.d3-theme[data-d3='origami'] .d3-attendance-status {
+	color: var(--o-terracotta-ink);
+	font-weight: 700;
+}
+.d3-theme[data-d3='origami'] .d3-wishes {
+	scrollbar-color: var(--o-rose) transparent;
+}
+
+/* Gifts: a ribbon band across the card corner. */
+.d3-theme[data-d3='origami'] .d3-gift-card {
+	overflow: visible;
+	border-radius: 6px;
+}
+.d3-theme[data-d3='origami'] .d3-gift-card h3::after {
+	display: inline-block;
+	margin-left: 0.6rem;
+	width: 0.7rem;
+	height: 0.7rem;
+	border-radius: 2px;
+	background: var(--o-sage);
+	content: '';
+	transform: rotate(45deg);
+}
+.d3-theme[data-d3='origami'] .d3-account {
+	color: var(--o-ink);
+	font-weight: 500;
+}
+.d3-theme[data-d3='origami'] .d3-gift-bottom p {
+	color: var(--d3-muted);
+	font-weight: 700;
+}
+.d3-theme[data-d3='origami'] .d3-gift-bottom button,
+.d3-theme[data-d3='origami'] .d3-lightbox button {
+	border-color: var(--o-terracotta);
+	border-radius: 6px;
+	color: var(--o-terracotta-ink);
+	font-weight: 700;
+}
+.d3-theme[data-d3='origami'] .d3-copy-feedback {
+	color: var(--o-terracotta-ink);
+	text-shadow: var(--o-halo);
+}
+
+/* Lightbox & music */
+.d3-theme[data-d3='origami'] .d3-lightbox {
+	border: 0;
+	border-radius: 4px;
+	padding: 1rem 1rem 1.4rem;
+	background: #fffdf8;
+	box-shadow: 0 30px 60px -20px rgb(60 30 20 / 0.5);
+}
+.d3-theme[data-d3='origami'] .d3-lightbox::backdrop {
+	background: rgb(59 51 48 / 0.6);
+}
+.d3-theme[data-d3='origami'] .d3-lightbox img {
+	border-radius: 2px;
+}
+.d3-theme[data-d3='origami'] .d3-music {
+	border: 0;
+	background: var(--o-paper);
+	box-shadow: 0 8px 16px -8px rgb(120 78 62 / 0.6);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+.d3-theme[data-d3='origami'] .d3-music span {
+	border-color: var(--o-terracotta);
+}
+
+.d3-theme[data-d3='origami'] :focus-visible {
+	outline-color: var(--o-terracotta-ink);
+}
+
+@media (max-width: 899px) {
+	.d3-theme[data-d3='origami'] .d3-cover-names {
+		font-size: clamp(2.8rem, 12.5vw, 4.4rem);
+	}
+	.d3-theme[data-d3='origami'] {
+		--o-fold: 18px;
+	}
+}

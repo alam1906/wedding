@@ -6,73 +6,11 @@
 	font-display: swap;
 }
 @font-face {
-	font-family: 'Concept Bodoni Moda';
-	src: url('/fonts/concepts/bodoni-moda-latin.woff2') format('woff2');
-	font-weight: 400 600;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'Concept Bangers';
-	src: url('/fonts/concepts/bangers-latin.woff2') format('woff2');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'Concept Baloo 2';
-	src: url('/fonts/concepts/baloo-2-latin.woff2') format('woff2');
-	font-weight: 400 600;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'Concept UnifrakturCook';
-	src: url('/fonts/concepts/unifrakturcook-latin.woff2') format('woff2');
-	font-weight: 700;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'Concept Bungee';
-	src: url('/fonts/concepts/bungee-latin.woff2') format('woff2');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'Concept Monoton';
-	src: url('/fonts/concepts/monoton-latin.woff2') format('woff2');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'Concept Cinzel Decorative';
-	src: url('/fonts/concepts/cinzel-decorative-latin.woff2') format('woff2');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'Concept Space';
-	src: url('/fonts/arsir/space-grotesk-latin.woff2') format('woff2');
-	font-weight: 300 700;
-	font-display: swap;
-}
-@font-face {
 	font-family: 'Concept Mono';
 	src: url('/fonts/arsir/jetbrains-mono-latin.woff2') format('woff2');
 	font-weight: 400 700;
 	font-display: swap;
 }
-@font-face {
-	font-family: 'Concept Oswald';
-	src: url('/fonts/arsir/oswald-latin.woff2') format('woff2');
-	font-weight: 300 700;
-	font-display: swap;
-}
-
 /* Only the concepts based on references 16–25 use this layer. Existing themes keep their layout. */
 .edition-theme.edition-narrow.edition-concept {
 	font-size: 14px;
@@ -183,21 +121,6 @@
 .edition-theme.edition-narrow.edition-concept .edition-cover-date {
 	max-width: 100%;
 	text-wrap: balance;
-}
-.edition-theme.edition-narrow.edition-concept .edition-seal {
-	display: grid;
-	place-items: center;
-	width: 86px;
-	height: 86px;
-	border-radius: 50%;
-	font:
-		400 23px/1 'Edition Cinzel',
-		serif;
-	background: radial-gradient(circle at 30% 20%, #fae997, #c4a031 65%, #80621b);
-	color: #3b2411;
-	box-shadow:
-		inset 0 0 0 5px #e6c15770,
-		0 12px 20px #0005;
 }
 @media (max-width: 380px) {
 	.edition-theme.edition-narrow.edition-concept .edition-section {

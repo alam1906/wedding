@@ -1,0 +1,167 @@
+@font-face {
+	font-family: 'Nusantara Baloo 2';
+	src: url('/fonts/nusantara/baloo-2-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Fraunces';
+	src: url('/fonts/nusantara/fraunces-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 300 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Nunito Sans';
+	src: url('/fonts/nusantara/nunito-sans-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+}
+
+.nus-theme[data-region='jakarta'] {
+	--n-bg: #fff2dc;
+	--n-bg-deep: #2b1a1f;
+	--n-surface: #fffaf1;
+	--n-ink: #2b1a1f;
+	--n-accent: #c8102e;
+	--n-accent-2: #00785a;
+	--n-gold: #f2b705;
+	--n-on-deep: #fff6e5;
+	--n-line: color-mix(in srgb, #f07e26 48%, transparent);
+	--n-display: 'Nusantara Fraunces', Georgia, serif;
+	--n-heading: 'Nusantara Baloo 2', system-ui, sans-serif;
+	--n-sans: 'Nusantara Nunito Sans', system-ui, sans-serif;
+	--n-script: 'Nusantara Fraunces', Georgia, serif;
+	--n-radius: 10px;
+	--n-band-height: 34px;
+	--n-cover-card: color-mix(in srgb, var(--n-bg-deep) 68%, transparent);
+}
+.nus-theme[data-region='jakarta'] .nus-greeting {
+	font-size: clamp(1.5rem, 4vw, 1.9rem);
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	line-height: 1.2;
+}
+.nus-theme[data-region='jakarta'] .nus-hero-copy .nus-greeting {
+	font-size: clamp(2.2rem, 6vw, 3.1rem);
+}
+.nus-theme[data-region='jakarta']
+	:is(.nus-eyebrow, .nus-ceremony, .nus-role, .nus-hero-meaning, .nus-closing-meaning) {
+	font-family: var(--n-heading);
+	font-weight: 600;
+	letter-spacing: 0.18em;
+}
+.nus-theme[data-region='jakarta']
+	:is(.nus-cover-names, .nus-hero-names, .nus-heading h2, .nus-person h3, .nus-closing-phrase) {
+	font-weight: 500;
+	letter-spacing: -0.01em;
+}
+.nus-theme[data-region='jakarta'] :is(.nus-amp, .nus-couple-amp) {
+	font-weight: 300;
+}
+.nus-theme[data-region='jakarta'] .nus-couple-amp {
+	color: var(--n-accent);
+}
+.nus-theme[data-region='jakarta'] .nus-intro-text {
+	color: var(--n-ink);
+	font-family: var(--n-display);
+	font-size: clamp(1.15rem, 2.6vw, 1.35rem);
+	line-height: 1.85;
+}
+.nus-theme[data-region='jakarta'] .nus-quote {
+	font-style: normal;
+}
+.nus-theme[data-region='jakarta'] .nus-countdown > div {
+	border: 0;
+	border-top: 4px solid var(--n-gold);
+	background: linear-gradient(180deg, #c8102e, #8f0b22);
+}
+.nus-theme[data-region='jakarta'] .nus-countdown span {
+	color: #ffe7b0;
+	font-family: var(--n-heading);
+	font-weight: 600;
+}
+.nus-theme[data-region='jakarta'] .nus-open {
+	font-family: var(--n-heading);
+	font-size: 0.85rem;
+	letter-spacing: 0.14em;
+}
+.nus-theme[data-region='jakarta'] .nus-button.is-ghost {
+	border-color: var(--n-accent);
+}
+
+/* Frame: an arch crowned with gigi balang teeth; stories in a tumpal border */
+.bt-frame[data-kind='portrait'] {
+	margin-top: 3rem;
+}
+.bt-frame-defs {
+	position: absolute;
+}
+.bt-frame-photo {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background: #00563f;
+}
+.bt-frame-art {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+.bt-edge {
+	position: absolute;
+	display: block;
+}
+.bt-edge.is-top,
+.bt-edge.is-bottom {
+	left: 0;
+	width: 100%;
+	height: 14px;
+}
+.bt-edge.is-top {
+	top: 0;
+}
+.bt-edge.is-bottom {
+	bottom: 0;
+}
+.bt-edge.is-left,
+.bt-edge.is-right {
+	top: 0;
+	width: 14px;
+	height: 100%;
+}
+.bt-edge.is-left {
+	left: 0;
+}
+.bt-edge.is-right {
+	right: 0;
+}
+.bt-frame-photo.is-panel {
+	inset: 14px;
+	outline: 2px solid #00785a;
+}
+.bt-frame-corner {
+	position: absolute;
+	width: 26px;
+	height: 26px;
+}
+.bt-frame-corner.is-tl {
+	top: -6px;
+	left: -6px;
+}
+.bt-frame-corner.is-tr {
+	top: -6px;
+	right: -6px;
+}
+.bt-frame-corner.is-bl {
+	bottom: -6px;
+	left: -6px;
+}
+.bt-frame-corner.is-br {
+	right: -6px;
+	bottom: -6px;
+}

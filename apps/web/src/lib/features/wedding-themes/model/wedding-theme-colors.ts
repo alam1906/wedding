@@ -94,193 +94,172 @@ export const WEDDING_THEME_COLORS = {
 		accent: '#9E664B'
 	},
 	'sumatera-utara': {
-		background: '#F2E4D0',
-		surface: '#FBF2E5',
-		text: '#541D20',
-		primary: '#763039',
-		accent: '#D2AE72'
+		background: '#F2ECE2',
+		surface: '#FBF8F2',
+		text: '#141010',
+		primary: '#A51F1B',
+		accent: '#A51F1B'
 	},
 	'sulawesi-selatan': {
-		background: '#EBF0E5',
-		surface: '#F7F7EE',
-		text: '#173F36',
-		primary: '#245549',
-		accent: '#A7AC62'
+		background: '#F4E6C9',
+		surface: '#FDF6E7',
+		text: '#2A1720',
+		primary: '#7A1F3D',
+		accent: '#D4A94F'
 	},
 	'sumatera-barat': {
-		background: '#F6EDE7',
-		surface: '#FFF8F0',
-		text: '#511F32',
-		primary: '#793348',
-		accent: '#C09A51'
+		background: '#F4E9D6',
+		surface: '#FBF4E6',
+		text: '#1A1311',
+		primary: '#9E1B1B',
+		accent: '#B5822A'
 	},
 	jakarta: {
-		background: '#F5E8DA',
-		surface: '#FFF6E9',
-		text: '#5C2A20',
-		primary: '#963E2F',
-		accent: '#D0A578'
+		background: '#FFF2DC',
+		surface: '#FFFAF1',
+		text: '#2B1A1F',
+		primary: '#C8102E',
+		accent: '#F2B705'
 	},
 	'jawa-barat': {
-		background: '#EEF0E5',
-		surface: '#FBF9EF',
-		text: '#324433',
-		primary: '#52634A',
-		accent: '#A49467'
+		background: '#F1EEE6',
+		surface: '#FBFAF6',
+		text: '#15224A',
+		primary: '#2F4F9F',
+		accent: '#D3A84E'
 	},
 	'jawa-tengah': {
-		background: '#EFE5D6',
-		surface: '#FAF2E4',
-		text: '#503322',
-		primary: '#765039',
-		accent: '#B89B62'
+		background: '#F3E7CF',
+		surface: '#FBF4E4',
+		text: '#2A1A0E',
+		primary: '#8A5A2B',
+		accent: '#C9A04E'
 	},
 	'jawa-timur': {
-		background: '#F9F4EF',
-		surface: '#FFFCF7',
-		text: '#490E1C',
-		primary: '#791E35',
-		accent: '#CBA274'
+		background: '#F4E4D2',
+		surface: '#FCF3E8',
+		text: '#2B150E',
+		primary: '#A64B2A',
+		accent: '#D9A441'
 	},
 	bali: {
-		background: '#E4EFF5',
-		surface: '#FDFAF2',
-		text: '#27354C',
-		primary: '#8A692F',
-		accent: '#C49B54'
+		background: '#F7EFE2',
+		surface: '#FFFAF2',
+		text: '#2E1F19',
+		primary: '#8E1B1B',
+		accent: '#C9A13B'
 	},
 	sunda: {
-		background: '#E1EDF2',
-		surface: '#F7F9F8',
-		text: '#285873',
-		primary: '#477F9B',
-		accent: '#D45E82'
+		background: '#F6F1E4',
+		surface: '#FDFAF1',
+		text: '#1F2E22',
+		primary: '#4F7A3A',
+		accent: '#D8B25A'
 	},
 	dayak: {
-		background: '#3F0D14',
-		surface: '#541720',
-		text: '#F9E7C4',
-		primary: '#E1BD78',
-		accent: '#BA8583'
+		background: '#F1E8DA',
+		surface: '#FBF7F0',
+		text: '#1A1412',
+		primary: '#B3261E',
+		accent: '#E8B41C'
 	},
 	banjar: {
-		background: '#EEE5D4',
-		surface: '#FCF5E7',
-		text: '#443322',
-		primary: '#80683D',
-		accent: '#BEA66D'
+		background: '#F8EEDD',
+		surface: '#FFFAF0',
+		text: '#2B1A2A',
+		primary: '#6B2D6B',
+		accent: '#E2B007'
 	},
 	'minimalist-1': {
-		background: '#FFFFFF',
+		background: '#EFEDE8',
 		surface: '#FFFFFF',
-		text: '#272927',
-		primary: '#5B7783',
-		accent: '#CCD9DE'
+		text: '#1F1F1D',
+		primary: '#4A5560',
+		accent: '#D8CFC2'
 	},
 	'minimalist-2': {
-		background: '#F8F8F1',
-		surface: '#FDFDF8',
-		text: '#3C4E3C',
-		primary: '#52654A',
-		accent: '#CBD2C1'
+		background: '#EFE8DC',
+		surface: '#F7F2EA',
+		text: '#2B2622',
+		primary: '#9C5B3C',
+		accent: '#C9BBA5'
 	},
 	'minimalist-3': {
-		background: '#FFFFFF',
-		surface: '#FFFFFF',
-		text: '#222323',
-		primary: '#AA5029',
-		accent: '#FA9156'
-	},
-	'minimalist-4': {
-		background: '#FFFFFF',
-		surface: '#FFFFFF',
-		text: '#252623',
-		primary: '#5D625D',
-		accent: '#DDD9CF'
-	},
-	'minimalist-5': {
-		background: '#121313',
-		surface: '#1D1E1E',
-		text: '#F5F4EE',
-		primary: '#E5C7A0',
-		accent: '#BCBEB8'
-	},
-	'minimalist-6': {
-		background: '#F0F0ED',
-		surface: '#FFFFFF',
-		text: '#242625',
-		primary: '#4D514A',
-		accent: '#CCCEC5'
-	},
-	'minimalist-7': {
-		background: '#F5F6F5',
-		surface: '#FFFFFF',
-		text: '#161817',
-		primary: '#363C37',
-		accent: '#C6CDC6'
+		background: '#121614',
+		surface: '#1A1F1C',
+		text: '#ECE7DD',
+		primary: '#E8E1D3',
+		accent: '#8FA89A'
 	},
 	'neubrutalism-1': {
-		background: '#FFF1E6',
-		surface: '#FFFFFF',
-		text: '#181818',
-		primary: '#FF6B6B',
-		accent: '#FFD166'
-	},
-	'neubrutalism-2': {
-		background: '#FFF8CC',
+		background: '#FFF4D6',
 		surface: '#FFFFFF',
 		text: '#111111',
-		primary: '#5B5FEF',
-		accent: '#FF8FAB'
+		primary: '#3A5BFF',
+		accent: '#FFC53D'
+	},
+	'neubrutalism-2': {
+		background: '#C9B8FF',
+		surface: '#FFFDF5',
+		text: '#111111',
+		primary: '#FF5C8A',
+		accent: '#2DD4BF'
 	},
 	'neubrutalism-3': {
-		background: '#DFF7FF',
+		background: '#D4EBFF',
 		surface: '#FFFFFF',
-		text: '#151515',
-		primary: '#00B894',
-		accent: '#FF9F1C'
+		text: '#111111',
+		primary: '#FF5A36',
+		accent: '#B9F24A'
 	},
 	'playful-1': {
-		background: '#FFF0F5',
+		background: '#FFF7EE',
 		surface: '#FFFFFF',
-		text: '#4A3041',
-		primary: '#F472B6',
-		accent: '#FBBF24'
+		text: '#3A2340',
+		primary: '#C8306F',
+		accent: '#FFE066'
 	},
 	'playful-2': {
-		background: '#F2ECFF',
+		background: '#FFFBF0',
 		surface: '#FFFFFF',
-		text: '#352B4A',
-		primary: '#8B5CF6',
-		accent: '#22D3EE'
+		text: '#26324F',
+		primary: '#E8505B',
+		accent: '#FFC93C'
 	},
 	'playful-3': {
-		background: '#E9FFF6',
-		surface: '#FFFFFF',
-		text: '#234037',
-		primary: '#34D399',
-		accent: '#FB7185'
+		background: '#FBEBD0',
+		surface: '#FFF8EC',
+		text: '#5A3A22',
+		primary: '#E8743B',
+		accent: '#F2B33D'
 	},
 	'3d-design-1': {
-		background: '#FFF1F4',
+		background: '#FBF6EE',
 		surface: '#FFFFFF',
-		text: '#382B36',
-		primary: '#E879A9',
-		accent: '#FFB86B'
+		text: '#3B3330',
+		primary: '#D98E8E',
+		accent: '#A8BFA0'
 	},
 	'3d-design-2': {
-		background: '#141225',
-		surface: '#24203D',
-		text: '#F8F7FF',
-		primary: '#8B5CF6',
-		accent: '#38BDF8'
+		background: '#06324A',
+		surface: '#0E7C86',
+		text: '#F5F1EA',
+		primary: '#5FD3C8',
+		accent: '#FF8A80'
 	},
 	'3d-design-3': {
-		background: '#EAF7FF',
+		background: '#FFF8F2',
 		surface: '#FFFFFF',
-		text: '#24344A',
-		primary: '#4C8DFF',
-		accent: '#43D3B5'
+		text: '#4A2B45',
+		primary: '#FF8C7A',
+		accent: '#FFD27A'
+	},
+	semesta: {
+		background: '#05060F',
+		surface: '#1A1738',
+		text: '#F7F0E6',
+		primary: '#F1C879',
+		accent: '#F2A7B8'
 	},
 	nocturne: {
 		background: '#101D23',
@@ -290,11 +269,11 @@ export const WEDDING_THEME_COLORS = {
 		accent: '#8EADAA'
 	},
 	kinetika: {
-		background: '#EEE6D8',
-		surface: '#FFFDF7',
-		text: '#382E28',
-		primary: '#81634E',
-		accent: '#C7AB88'
+		background: '#E7DFD0',
+		surface: '#FBF7EE',
+		text: '#2B2622',
+		primary: '#1F3B33',
+		accent: '#9E2F2A'
 	},
 	anomali: {
 		background: '#F7F4EE',
@@ -408,83 +387,6 @@ export const WEDDING_THEME_COLORS = {
 		primary: '#FF591C',
 		accent: '#D1AE56'
 	},
-	jelajah: {
-		background: '#F6F1E2',
-		surface: '#FFF9EC',
-		text: '#15213A',
-		primary: '#BD932A',
-		accent: '#BF2634'
-	},
-	folio: {
-		background: '#F7F7F3',
-		surface: '#F0EFE7',
-		text: '#101010',
-		primary: '#272727',
-		accent: '#91999E'
-	},
-	pusaka: {
-		background: '#F1E9D5',
-		surface: '#E3CC96',
-		text: '#2B2117',
-		primary: '#886720',
-		accent: '#B38A43'
-	},
-	sinema: {
-		background: '#09090B',
-		surface: '#19191E',
-		text: '#F2EEE4',
-		primary: '#E2162A',
-		accent: '#CEAA59'
-	},
-	adikara: {
-		background: '#FAF3DD',
-		surface: '#EFE2BE',
-		text: '#4F1020',
-		primary: '#9E7925',
-		accent: '#68152A'
-	},
-	komika: {
-		background: '#FDF6E8',
-		surface: '#FFFAEE',
-		text: '#1B1B1F',
-		primary: '#FF477E',
-		accent: '#FFD83D'
-	},
-	warta: {
-		background: '#EADDB9',
-		surface: '#F7EDCF',
-		text: '#241A0F',
-		primary: '#671D24',
-		accent: '#9C7D37'
-	},
-	retro: {
-		background: '#FFF8EA',
-		surface: '#FFFDF4',
-		text: '#3A2418',
-		primary: '#CF1234',
-		accent: '#F7C650'
-	},
-	kristal: {
-		background: '#181722',
-		surface: '#272330',
-		text: '#F3FBFF',
-		primary: '#D8BB84',
-		accent: '#A6D8E6'
-	},
-	amerta: {
-		background: '#16130F',
-		surface: '#29251E',
-		text: '#F6F1E8',
-		primary: '#C7B183',
-		accent: '#E9DED0'
-	},
-	niskala: {
-		background: '#1D1B16',
-		surface: '#292720',
-		text: '#F4F0E5',
-		primary: '#B8B09C',
-		accent: '#DED7C8'
-	},
 	sakura: {
 		background: '#FCF4F7',
 		surface: '#FFFFFF',
@@ -533,6 +435,111 @@ export const WEDDING_THEME_COLORS = {
 		text: '#4C483C',
 		primary: '#98694D',
 		accent: '#D5A27F'
+	},
+	'elegan-1': {
+		background: '#F5EFE6',
+		surface: '#FBF8F2',
+		text: '#3A2F2A',
+		primary: '#A8875A',
+		accent: '#D8B7AE'
+	},
+	'elegan-2': {
+		background: '#F4EEEC',
+		surface: '#FFFDFB',
+		text: '#3D2B33',
+		primary: '#7E5A6B',
+		accent: '#D9C7C2'
+	},
+	'elegan-3': {
+		background: '#F6F7F9',
+		surface: '#FFFFFF',
+		text: '#1C2A4A',
+		primary: '#1F3F8C',
+		accent: '#C9A96A'
+	},
+	'islami-1': {
+		background: '#F4F1EA',
+		surface: '#FBF9F4',
+		text: '#2F3A33',
+		primary: '#5F7A63',
+		accent: '#C9A27A'
+	},
+	'islami-2': {
+		background: '#F3EBDD',
+		surface: '#FBF6EC',
+		text: '#1E2E2A',
+		primary: '#0F5C4D',
+		accent: '#B5573A'
+	},
+	'islami-3': {
+		background: '#0E1430',
+		surface: '#172046',
+		text: '#EDE6D3',
+		primary: '#D4B06A',
+		accent: '#8FA3D9'
+	},
+	'floral-1': {
+		background: '#F3EEE3',
+		surface: '#FBF8F1',
+		text: '#33302A',
+		primary: '#7A5C3E',
+		accent: '#B46A55'
+	},
+	'floral-2': {
+		background: '#FFF4E6',
+		surface: '#FFFFFF',
+		text: '#1F3B2D',
+		primary: '#D9472B',
+		accent: '#F2B33D'
+	},
+	'floral-3': {
+		background: '#14110F',
+		surface: '#1E1915',
+		text: '#EFE6D8',
+		primary: '#C9A35B',
+		accent: '#9C2F3B'
+	},
+	'luxury-3': {
+		background: '#0D0D0D',
+		surface: '#171614',
+		text: '#F1E9D6',
+		primary: '#C9A24A',
+		accent: '#2E5E55'
+	},
+	'luxury-4': {
+		background: '#2A0E18',
+		surface: '#3A1522',
+		text: '#F6EDE4',
+		primary: '#E3C79A',
+		accent: '#BFD7E0'
+	},
+	'luxury-5': {
+		background: '#F2F0EC',
+		surface: '#FFFFFF',
+		text: '#1C1C1C',
+		primary: '#A98B5D',
+		accent: '#3A3A3A'
+	},
+	'kreatif-1': {
+		background: '#EEF1F7',
+		surface: '#FFFFFF',
+		text: '#1C2333',
+		primary: '#5B5BD6',
+		accent: '#FF8A65'
+	},
+	'kreatif-2': {
+		background: '#F1E8D4',
+		surface: '#FAF4E6',
+		text: '#2B3A40',
+		primary: '#2F6F7E',
+		accent: '#D9583B'
+	},
+	'kreatif-3': {
+		background: '#123C6B',
+		surface: '#174A82',
+		text: '#EAF2FF',
+		primary: '#9CCBFF',
+		accent: '#FFC857'
 	},
 	aster: {
 		background: '#FCFAF5',

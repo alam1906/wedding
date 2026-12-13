@@ -1,0 +1,159 @@
+@font-face {
+	font-family: 'Nusantara Playfair Display';
+	src: url('/fonts/nusantara/playfair-display-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Playfair Display';
+	src: url('/fonts/nusantara/playfair-display-latin-italic.woff2') format('woff2');
+	font-style: italic;
+	font-weight: 400 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Cinzel';
+	src: url('/fonts/nusantara/cinzel-latin.woff2') format('woff2');
+	font-weight: 400 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Nunito Sans';
+	src: url('/fonts/nusantara/nunito-sans-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 600;
+	font-display: swap;
+}
+
+/* Minangkabau: the marawa colours, crimson and gold songket on black, cream paper */
+.nus-theme[data-region='sumatera-barat'] {
+	--n-bg: #f4e9d6;
+	--n-bg-deep: #3a0b0b;
+	--n-surface: #fbf4e6;
+	--n-ink: #1a1311;
+	--n-muted: color-mix(in srgb, #1a1311 70%, transparent);
+	--n-accent: #9e1b1b;
+	--n-accent-2: #3e5b3a;
+	--n-gold: #b5822a;
+	--n-on-deep: #f8ecd2;
+	--n-line: color-mix(in srgb, #b5822a 55%, transparent);
+	--n-display: 'Nusantara Playfair Display', Georgia, serif;
+	--n-heading: 'Nusantara Cinzel', Georgia, serif;
+	--n-sans: 'Nusantara Nunito Sans', system-ui, sans-serif;
+	--n-script: 'Nusantara Playfair Display', Georgia, serif;
+	--n-radius: 3px;
+	--n-band-height: 34px;
+	--n-cover-card: color-mix(in srgb, #2c0808 72%, transparent);
+}
+.nus-theme[data-region='sumatera-barat'] :is(.nus-cover, .nus-hero, .nus-closing, .nus-countdown) {
+	--n-gold: #e0b450;
+	--n-line: color-mix(in srgb, #e0b450 55%, transparent);
+}
+.nus-theme[data-region='sumatera-barat'] :is(.nus-amp, .nus-couple-amp, .nus-closing-phrase) {
+	font-style: italic;
+}
+.nus-theme[data-region='sumatera-barat'] .nus-greeting {
+	letter-spacing: 0.14em;
+}
+.nus-theme[data-region='sumatera-barat']
+	:is(.nus-cover-names, .nus-hero-names, .nus-heading h2, .nus-person h3, .nus-closing-names) {
+	font-weight: 500;
+}
+.nus-theme[data-region='sumatera-barat'] .nus-eyebrow {
+	font-family: var(--n-heading);
+	font-weight: 600;
+	letter-spacing: 0.24em;
+}
+.nus-theme[data-region='sumatera-barat'] .nus-cover-card {
+	border-color: color-mix(in srgb, #e0b450 70%, transparent);
+	box-shadow:
+		0 0 0 5px color-mix(in srgb, #2c0808 55%, transparent),
+		0 0 0 6px color-mix(in srgb, #e0b450 70%, transparent),
+		0 0 0 9px color-mix(in srgb, #2c0808 40%, transparent),
+		0 0 0 10px color-mix(in srgb, #e0b450 40%, transparent),
+		0 40px 90px -30px rgb(0 0 0 / 0.6);
+}
+.nus-theme[data-region='sumatera-barat'] :is(.nus-open, .nus-button:not(.is-ghost)) {
+	border-color: #e0b450;
+	background: linear-gradient(180deg, #f1cf74, #c9952f);
+	color: #3a0b0b;
+	font-weight: 700;
+}
+.nus-theme[data-region='sumatera-barat'] .nus-button.is-ghost {
+	border-color: #b5822a;
+	color: #9e1b1b;
+	font-weight: 700;
+}
+.nus-theme[data-region='sumatera-barat'] .nus-countdown > div {
+	border-color: color-mix(in srgb, #e0b450 70%, transparent);
+	box-shadow:
+		inset 0 0 0 3px #3a0b0b,
+		inset 0 0 0 4px color-mix(in srgb, #e0b450 40%, transparent);
+}
+.nus-theme[data-region='sumatera-barat'] .nus-gate > svg {
+	overflow: hidden;
+}
+/* On portrait screens only the centre of the scene shows: keep the whole Rumah Gadang in view. */
+.nus-theme[data-region='sumatera-barat'] .minang-house {
+	transform-box: view-box;
+	transform-origin: 720px 872px;
+}
+@media (max-aspect-ratio: 3/4) {
+	.nus-theme[data-region='sumatera-barat'] :is(.nus-cover-scene, .nus-hero-scene) .minang-house {
+		transform: scale(0.5);
+	}
+}
+/* Keep the greeting legible where the sun rises behind it. */
+.nus-theme[data-region='sumatera-barat'] .nus-hero-shade {
+	background:
+		radial-gradient(
+			ellipse 60% 46% at 50% 47%,
+			color-mix(in srgb, #2c0808 74%, transparent),
+			color-mix(in srgb, #2c0808 30%, transparent) 62%,
+			transparent 82%
+		),
+		linear-gradient(180deg, transparent 60%, color-mix(in srgb, #2c0808 60%, transparent));
+}
+.nus-theme[data-region='sumatera-barat'] .nus-hero-copy .nus-greeting {
+	text-shadow: 0 1px 14px rgb(44 8 8 / 0.7);
+}
+
+/* Frame: a gonjong roofline with horn finials, edged in songket gold */
+.minang-frame-defs {
+	position: absolute;
+}
+.minang-frame-photo {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background: #3a0b0b;
+}
+.minang-frame-border {
+	position: absolute;
+	top: -12.5%;
+	left: -13.333%;
+	width: 126.667%;
+	height: 122.5%;
+	pointer-events: none;
+}
+.minang-frame[data-kind='portrait'] {
+	margin-top: 1.4rem;
+}
+.minang-frame[data-kind='story'] {
+	box-shadow:
+		0 0 0 2px #e0b450,
+		0 0 0 4px #1a1311,
+		0 24px 50px -24px rgb(58 11 11 / 0.55);
+}
+.minang-frame-songket {
+	position: absolute;
+	inset: 0;
+	display: block;
+}
+.minang-frame-photo.is-panel {
+	inset: 14px;
+	box-shadow:
+		0 0 0 2px #e0b450,
+		0 0 0 4px #1a1311;
+}

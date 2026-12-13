@@ -1,0 +1,166 @@
+@font-face {
+	font-family: 'Nusantara EB Garamond';
+	src: url('/fonts/nusantara/eb-garamond-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 600;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara EB Garamond';
+	src: url('/fonts/nusantara/eb-garamond-italic-latin.woff2') format('woff2');
+	font-style: italic;
+	font-weight: 400 600;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Mrs Saint Delafield';
+	src: url('/fonts/nusantara/mrs-saint-delafield-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Plus Jakarta Sans';
+	src: url('/fonts/nusantara/plus-jakarta-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 600;
+	font-display: swap;
+}
+
+.nus-theme[data-region='bali'] {
+	--n-bg: #f7efe2;
+	--n-bg-deep: #34120f;
+	--n-surface: #fffaf2;
+	--n-ink: #2e1f19;
+	--n-accent: #8e1b1b;
+	--n-accent-2: #2f5d3a;
+	--n-gold: #c9a13b;
+	--n-on-deep: #fcf0da;
+	--n-line: color-mix(in srgb, #c9a13b 60%, transparent);
+	--n-display: 'Nusantara EB Garamond', Garamond, Georgia, serif;
+	--n-heading: 'Nusantara EB Garamond', Garamond, Georgia, serif;
+	--n-sans: 'Nusantara Plus Jakarta Sans', system-ui, sans-serif;
+	--n-script: 'Nusantara Mrs Saint Delafield', 'Nusantara EB Garamond', cursive;
+	--n-radius: 3px;
+	--n-band-height: 34px;
+	--n-cover-card: color-mix(in srgb, #34120f 60%, transparent);
+	font-size: 15.5px;
+}
+.nus-theme[data-region='bali'] .nus-greeting {
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
+}
+.nus-theme[data-region='bali'] :is(.nus-amp, .nus-couple-amp) {
+	font-weight: 400;
+	line-height: 0.9;
+}
+.nus-theme[data-region='bali'] .nus-amp {
+	font-size: 1.15em;
+}
+.nus-theme[data-region='bali'] .nus-couple-amp {
+	font-size: clamp(5rem, 11vw, 7.5rem);
+}
+.nus-theme[data-region='bali'] .nus-heading h2 {
+	font-style: italic;
+}
+.nus-theme[data-region='bali'] .nus-frame[data-kind='portrait'] {
+	margin-bottom: 2rem;
+}
+
+.nus-theme[data-region='bali']
+	.nus-hero-copy
+	:is(.nus-greeting, .nus-hero-meaning, .nus-cover-date) {
+	text-shadow: 0 1px 14px rgb(40 12 8 / 0.8);
+}
+
+/* Frame: kori agung doorway in prada with a kamboja crest */
+.bl-frame-defs {
+	position: absolute;
+}
+.bl-frame-photo {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background: #4a3a30;
+}
+.bl-frame-line {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+.bl-frame-line :is(path, rect) {
+	fill: none;
+	stroke: var(--n-gold);
+	stroke-width: 2;
+	vector-effect: non-scaling-stroke;
+}
+.bl-frame-line.is-prada {
+	inset: -11px;
+	width: calc(100% + 22px);
+	height: calc(100% + 22px);
+}
+.bl-frame-line.is-prada :is(path, rect) {
+	stroke: #8e1b1b;
+	stroke-width: 10;
+}
+.bl-frame-line.is-prada .is-dots {
+	stroke: #e2bd55;
+	stroke-width: 3.2;
+	stroke-dasharray: 0.1 7;
+	stroke-linecap: round;
+}
+.bl-frame-line.is-outer {
+	inset: -18px;
+	width: calc(100% + 36px);
+	height: calc(100% + 36px);
+}
+.bl-frame-line.is-outer path {
+	stroke-width: 1.2;
+}
+.bl-frame-crest {
+	position: absolute;
+	top: -46px;
+	left: 50%;
+	width: 92px;
+	transform: translateX(-50%);
+}
+.bl-frame[data-kind='portrait']::after {
+	position: absolute;
+	right: -18px;
+	bottom: -24px;
+	left: -18px;
+	height: 9px;
+	border-top: 1.5px solid var(--n-gold);
+	border-bottom: 1.5px solid var(--n-gold);
+	background: repeating-conic-gradient(#1d1a18 0 25%, #f4efe6 0 50%) 0 0 / 12px 12px;
+	content: '';
+}
+.bl-frame-photo.is-panel {
+	border: 1px solid var(--n-gold);
+}
+.bl-frame-corner {
+	position: absolute;
+	width: 38px;
+	height: 38px;
+}
+.bl-frame-corner.is-tl {
+	top: -24px;
+	left: -24px;
+}
+.bl-frame-corner.is-tr {
+	top: -24px;
+	right: -24px;
+	transform: scaleX(-1);
+}
+.bl-frame-corner.is-bl {
+	bottom: -24px;
+	left: -24px;
+	transform: scaleY(-1);
+}
+.bl-frame-corner.is-br {
+	right: -24px;
+	bottom: -24px;
+	transform: scale(-1);
+}

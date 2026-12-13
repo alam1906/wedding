@@ -16,7 +16,7 @@
 		landingSteps
 	} from '../model/landing-content.js';
 
-	const featuredKeys: WeddingThemeKey[] = ['neubrutalism-1', 'sakura', 'retro', 'kinetika'];
+	const featuredKeys: WeddingThemeKey[] = ['neubrutalism-1', 'sakura', 'playful-3', 'kinetika'];
 	const socialLinks = [
 		{ label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61595590375457' },
 		{ label: 'Instagram', href: 'https://www.instagram.com/wedez.id/' },

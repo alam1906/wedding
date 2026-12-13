@@ -1,0 +1,160 @@
+@font-face {
+	font-family: 'Nusantara Playfair Display';
+	src: url('/fonts/nusantara/playfair-display-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Playfair Display';
+	src: url('/fonts/nusantara/playfair-display-latin-italic.woff2') format('woff2');
+	font-style: italic;
+	font-weight: 400 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Parisienne';
+	src: url('/fonts/nusantara/parisienne-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Jost';
+	src: url('/fonts/nusantara/jost-latin.woff2') format('woff2');
+	font-weight: 400 600;
+	font-display: swap;
+}
+
+.nus-theme[data-region='banjar'] {
+	--n-bg: #f8eedd;
+	--n-bg-deep: #34163a;
+	--n-surface: #fffaf0;
+	--n-ink: #2b1a2a;
+	--n-accent: #6b2d6b;
+	--n-accent-2: #1f6b4a;
+	--n-gold: #e2b007;
+	--n-on-deep: #fcf0dc;
+	--n-line: color-mix(in srgb, #c49306 55%, transparent);
+	--n-cover-card: color-mix(in srgb, #34163a 66%, transparent);
+	--n-display: 'Nusantara Playfair Display', Georgia, serif;
+	--n-heading: 'Nusantara Playfair Display', Georgia, serif;
+	--n-sans: 'Nusantara Jost', system-ui, sans-serif;
+	--n-script: 'Nusantara Parisienne', cursive;
+	--n-radius: 4px;
+	--n-band-height: 34px;
+}
+.nus-theme[data-region='banjar']
+	:is(.nus-cover-names, .nus-hero-names, .nus-heading h2, .nus-person h3, .nus-closing-names) {
+	font-style: italic;
+	font-weight: 500;
+}
+.nus-theme[data-region='banjar'] :is(.nus-amp, .nus-couple-amp) {
+	font-size: 0.8em;
+	font-style: normal;
+	line-height: 1.15;
+}
+.nus-theme[data-region='banjar'] .nus-couple-amp {
+	font-size: clamp(3.8rem, 9vw, 6rem);
+}
+.nus-theme[data-region='banjar'] .nus-greeting {
+	font-style: italic;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+}
+.nus-theme[data-region='banjar'] .nus-cover-shade {
+	background:
+		radial-gradient(
+			ellipse 55% 65% at 50% 50%,
+			color-mix(in srgb, var(--n-bg-deep) 40%, transparent),
+			transparent 72%
+		),
+		linear-gradient(
+			180deg,
+			color-mix(in srgb, var(--n-bg-deep) 18%, transparent),
+			transparent 26%,
+			transparent 74%,
+			color-mix(in srgb, var(--n-bg-deep) 22%, transparent)
+		);
+}
+.nus-theme[data-region='banjar'] .nus-hero {
+	color: #34163a;
+}
+.nus-theme[data-region='banjar'] .nus-hero-shade {
+	background:
+		radial-gradient(
+			ellipse 50% 40% at 50% 50%,
+			rgb(255 247 232 / 0.72),
+			rgb(255 247 232 / 0.3) 55%,
+			transparent 80%
+		),
+		linear-gradient(180deg, transparent 74%, color-mix(in srgb, var(--n-bg-deep) 30%, transparent));
+}
+.nus-theme[data-region='banjar'] .nus-hero-copy .nus-greeting {
+	color: var(--n-accent);
+}
+.nus-theme[data-region='banjar'] .nus-hero-names {
+	color: #2b1230;
+	text-shadow: 0 2px 26px rgb(255 247 232 / 0.95);
+}
+.nus-theme[data-region='banjar'] .nus-hero-names .nus-amp {
+	color: #b98806;
+}
+.nus-theme[data-region='banjar'] .nus-countdown > div {
+	background: linear-gradient(180deg, #4a1f4c, var(--n-bg-deep));
+	border-color: var(--n-gold);
+}
+.nus-theme[data-region='banjar'] .nus-button.is-ghost {
+	border-color: var(--n-accent);
+}
+
+/* Frame: the steep gable of a Rumah Bubungan Tinggi over the portrait */
+.bj-frame-defs {
+	position: absolute;
+}
+.bj-frame-photo {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background: #4a2e18;
+}
+.bj-frame-roof {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	pointer-events: none;
+}
+.bj-frame-crest {
+	position: absolute;
+	top: -40px;
+	left: 50%;
+	width: 64px;
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+.bj-frame[data-kind='portrait'] {
+	margin-top: 1.4rem;
+	filter: drop-shadow(0 22px 24px rgb(52 22 58 / 0.22));
+}
+.bj-frame[data-kind='portrait']::after {
+	position: absolute;
+	right: 2%;
+	bottom: -14px;
+	left: 2%;
+	height: 12px;
+	border: 1px solid #6b4423;
+	background: repeating-linear-gradient(135deg, #e2b007 0 5px, #8a5a2b 5px 8px);
+	content: '';
+}
+.bj-frame-cloth {
+	position: absolute;
+	inset: 0;
+	display: block;
+}
+.bj-frame-photo.is-panel {
+	inset: 12px;
+	border: 2px solid var(--n-gold);
+	box-shadow: 0 0 0 1px #34163a;
+}

@@ -14,12 +14,7 @@
 	let { wedding, theme }: Props = $props();
 	let definition = $derived(getWeddingTheme(theme));
 	function isCanvasTheme(key: WeddingThemeKey): key is CanvasWeddingThemeKey {
-		return (
-			key === 'nocturne' ||
-			key.startsWith('neubrutalism-') ||
-			key.startsWith('playful-') ||
-			key.startsWith('3d-design-')
-		);
+		return key === 'nocturne';
 	}
 	const canvasTheme = $derived(isCanvasTheme(definition.key) ? definition.key : 'nocturne');
 </script>

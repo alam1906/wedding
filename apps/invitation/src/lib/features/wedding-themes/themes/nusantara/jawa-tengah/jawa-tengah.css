@@ -1,0 +1,137 @@
+@font-face {
+	font-family: 'Nusantara Cormorant Garamond';
+	src: url('/fonts/nusantara/cormorant-garamond-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 600;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Cormorant Garamond';
+	src: url('/fonts/nusantara/cormorant-garamond-latin-italic.woff2') format('woff2');
+	font-style: italic;
+	font-weight: 400 600;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Cinzel';
+	src: url('/fonts/nusantara/cinzel-latin.woff2') format('woff2');
+	font-weight: 400 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Jost';
+	src: url('/fonts/nusantara/jost-latin.woff2') format('woff2');
+	font-weight: 400 600;
+	font-display: swap;
+}
+
+.nus-theme[data-region='jawa-tengah'] {
+	--n-bg: #f3e7cf;
+	--n-bg-deep: #24150b;
+	--n-surface: #fbf4e4;
+	--n-ink: #2a1a0e;
+	--n-accent: #8a5a2b;
+	--n-accent-2: #3e2a1a;
+	--n-gold: #c9a04e;
+	--n-on-deep: #f5e6c8;
+	--n-display: 'Nusantara Cormorant Garamond', Georgia, serif;
+	--n-heading: 'Nusantara Cinzel', Georgia, serif;
+	--n-sans: 'Nusantara Jost', system-ui, sans-serif;
+	--n-script: 'Nusantara Cormorant Garamond', Georgia, serif;
+	--n-radius: 2px;
+	--n-band-height: 34px;
+}
+.nus-theme[data-region='jawa-tengah']
+	:is(.nus-cover-names, .nus-hero-names, .nus-heading h2, .nus-person h3, .nus-closing-names) {
+	font-style: italic;
+}
+.nus-theme[data-region='jawa-tengah'] .nus-amp,
+.nus-theme[data-region='jawa-tengah'] .nus-couple-amp {
+	font-style: italic;
+}
+.nus-theme[data-region='jawa-tengah'] .nus-greeting {
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+/* Frame: pointed kluwung arch with a double gold line and a gunungan crest */
+.jt-frame-defs {
+	position: absolute;
+}
+.jt-frame-photo {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background: #3a2414;
+}
+.jt-frame-line {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+.jt-frame-line path {
+	fill: none;
+	stroke: var(--n-gold);
+	stroke-width: 2;
+	vector-effect: non-scaling-stroke;
+}
+.jt-frame-line.is-outer {
+	inset: -12px;
+	width: calc(100% + 24px);
+	height: calc(100% + 24px);
+}
+.jt-frame-line.is-outer path {
+	stroke-width: 1;
+}
+.jt-frame-crest {
+	position: absolute;
+	top: -46px;
+	left: 50%;
+	width: 54px;
+	transform: translateX(-50%);
+}
+.jt-frame[data-kind='portrait']::after {
+	position: absolute;
+	right: -18px;
+	bottom: -14px;
+	left: -18px;
+	height: 10px;
+	background: linear-gradient(90deg, transparent, var(--n-gold), transparent);
+	content: '';
+}
+.jt-frame-photo.is-panel {
+	border: 1px solid var(--n-gold);
+}
+.jt-frame-photo.is-panel::after {
+	position: absolute;
+	inset: 7px;
+	border: 1px solid color-mix(in srgb, #fff 70%, var(--n-gold));
+	content: '';
+	pointer-events: none;
+}
+.jt-frame-corner {
+	position: absolute;
+	width: 34px;
+	height: 34px;
+}
+.jt-frame-corner.is-tl {
+	top: -10px;
+	left: -10px;
+}
+.jt-frame-corner.is-tr {
+	top: -10px;
+	right: -10px;
+	transform: scaleX(-1);
+}
+.jt-frame-corner.is-bl {
+	bottom: -10px;
+	left: -10px;
+	transform: scaleY(-1);
+}
+.jt-frame-corner.is-br {
+	right: -10px;
+	bottom: -10px;
+	transform: scale(-1);
+}

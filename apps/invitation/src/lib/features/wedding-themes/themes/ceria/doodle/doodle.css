@@ -1,0 +1,940 @@
+@font-face {
+	font-family: 'Ceria Baloo 2';
+	src: url('/fonts/ceria/baloo-2-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 800;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Ceria Nunito Sans';
+	src: url('/fonts/ceria/nunito-sans-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 800;
+	font-display: swap;
+}
+
+/* Playful Doodle: a hand-drawn sketchbook on graph paper */
+.cr-theme[data-ceria='doodle'] {
+	--dd-paper: #fffbf0;
+	--dd-page: #fffefa;
+	--dd-grid: #c9ddf2;
+	--dd-ink: #26324f;
+	--dd-red: #e8505b;
+	--dd-red-text: #c93441;
+	--dd-yellow: #ffc93c;
+	--dd-sky: #4fa3e0;
+	--dd-leaf: #5bbf7a;
+	--dd-pink: #ff9eb5;
+	--dd-wobble: 255px 15px 225px 15px / 15px 225px 15px 255px;
+	--dd-wobble-2: 15px 225px 15px 255px / 255px 15px 225px 15px;
+	--dd-lined:
+		linear-gradient(
+			90deg,
+			transparent 2.1rem,
+			rgb(232 80 91 / 0.5) 2.1rem calc(2.1rem + 1.5px),
+			transparent calc(2.1rem + 1.5px)
+		),
+		repeating-linear-gradient(
+			180deg,
+			transparent 0 calc(1.75rem - 1px),
+			rgb(79 163 224 / 0.22) calc(1.75rem - 1px) 1.75rem
+		);
+	--dd-tape-pink: repeating-linear-gradient(
+		-45deg,
+		rgb(255 158 181 / 0.82) 0 7px,
+		rgb(255 255 255 / 0.6) 7px 12px
+	);
+	--dd-tape-sky:
+		radial-gradient(circle, rgb(255 255 255 / 0.85) 0 2.2px, transparent 2.8px) 0 0 / 10px 10px,
+		rgb(79 163 224 / 0.62);
+	--dd-tape-yellow:
+		repeating-linear-gradient(90deg, transparent 0 9px, rgb(255 255 255 / 0.45) 9px 11px),
+		rgb(255 201 60 / 0.75);
+	--dd-tape-cut: polygon(
+		0 0,
+		100% 0,
+		97% 22%,
+		100% 44%,
+		97% 66%,
+		100% 88%,
+		98% 100%,
+		0 100%,
+		3% 80%,
+		0 58%,
+		3% 36%,
+		0 14%
+	);
+	--dd-underline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 10C40 3 72 13 102 8S162 4 197 9' fill='none' stroke='%23E8505B' stroke-width='4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M16 13.5C62 9 122 14.5 184 11' fill='none' stroke='%23E8505B' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke' opacity='.7'/%3E%3C/svg%3E");
+	--dd-circle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M34 11C84 1 168 3 191 21C206 38 152 56 98 56C42 57 5 47 8 29C11 14 42 6 74 5' fill='none' stroke='%23E8505B' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+	--dd-highlight: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M1 5L99 1.5L97.5 17L3 19.5Z' fill='%23FFC93C' fill-opacity='.75'/%3E%3C/svg%3E");
+
+	--c-bg: var(--dd-paper);
+	--c-bg-deep: var(--dd-paper);
+	--c-surface: var(--dd-page);
+	--c-ink: var(--dd-ink);
+	--c-muted: #4a5470;
+	--c-accent: var(--dd-red-text);
+	--c-accent-2: var(--dd-sky);
+	--c-gold: var(--dd-red);
+	--c-on-deep: var(--dd-ink);
+	--c-on-deep-muted: #4a5470;
+	--c-line: var(--dd-ink);
+	--c-display: 'Ceria Baloo 2', 'Trebuchet MS', system-ui, sans-serif;
+	--c-heading: var(--c-display);
+	--c-sans: 'Ceria Nunito Sans', system-ui, sans-serif;
+	--c-script: var(--c-display);
+	--c-eyebrow: var(--c-display);
+	--c-quote-style: normal;
+	--c-radius: 14px;
+	--c-band-height: 34px;
+	--c-cover-card: var(--dd-page);
+	background-color: var(--dd-paper);
+	background-image:
+		linear-gradient(rgb(201 221 242 / 0.55) 1px, transparent 1px),
+		linear-gradient(90deg, rgb(201 221 242 / 0.55) 1px, transparent 1px);
+	background-size: 30px 30px;
+	font-size: 17px;
+}
+.cr-theme[data-ceria='doodle'] .cr-paper {
+	opacity: 0.22;
+}
+.cr-theme[data-ceria='doodle'] :focus-visible {
+	outline: 2.5px dashed var(--dd-ink);
+	outline-offset: 4px;
+}
+
+/* Hand-drawn motion: lines draw themselves, small doodles boil like stop-motion */
+.cr-theme[data-ceria='doodle'] .dd-draw {
+	animation: dd-draw 1.2s var(--delay, 0s) cubic-bezier(0.45, 0, 0.25, 1) backwards;
+}
+.cr-theme[data-ceria='doodle'] .dd-fill {
+	animation: dd-fill 0.7s var(--delay, 0s) ease-out backwards;
+}
+.cr-theme[data-ceria='doodle'] .dd-boil {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: dd-boil var(--t, 1.6s) steps(1) infinite;
+}
+@keyframes dd-draw {
+	from {
+		stroke-dasharray: 1 1;
+		stroke-dashoffset: 1;
+	}
+	to {
+		stroke-dasharray: 1 1;
+		stroke-dashoffset: 0;
+	}
+}
+@keyframes dd-fill {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes dd-boil {
+	0% {
+		rotate: -3deg;
+	}
+	33% {
+		rotate: 2deg;
+		scale: 1.04;
+	}
+	66% {
+		rotate: 0deg;
+		scale: 0.97;
+	}
+}
+@keyframes dd-wiggle {
+	0%,
+	100% {
+		rotate: -2deg;
+	}
+	50% {
+		rotate: 2deg;
+	}
+}
+
+/* Shared type */
+.cr-theme[data-ceria='doodle']
+	:is(.cr-cover-names, .cr-hero-names, .cr-heading h2, .cr-person h3, .cr-closing-phrase) {
+	font-weight: 800;
+	letter-spacing: -0.01em;
+}
+.cr-theme[data-ceria='doodle'] .cr-greeting {
+	color: var(--dd-red-text);
+	font-size: clamp(1.5rem, 4vw, 1.9rem);
+	font-weight: 800;
+	letter-spacing: 0.01em;
+	line-height: 1.2;
+	rotate: -2deg;
+}
+.cr-theme[data-ceria='doodle'] :is(.cr-amp, .cr-couple-amp) {
+	display: inline-block;
+	color: var(--dd-red);
+	font-weight: 700;
+	rotate: -10deg;
+}
+.cr-theme[data-ceria='doodle']
+	:is(.cr-eyebrow, .cr-ceremony, .cr-role, .cr-story-date, .cr-hero-meaning) {
+	justify-self: center;
+	width: fit-content;
+	padding: 0.1em 0.75em;
+	background: var(--dd-highlight) center / 100% 100% no-repeat;
+	color: var(--dd-ink);
+	font-family: var(--c-display);
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	line-height: 1.6;
+	opacity: 1;
+	text-transform: uppercase;
+}
+.cr-theme[data-ceria='doodle'] :is(.cr-cover-date, .cr-hero-copy .cr-cover-date) {
+	position: relative;
+	padding: 0.55em 1.4em;
+	color: var(--dd-ink);
+	font-family: var(--c-display);
+	font-size: 0.92rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+}
+.cr-theme[data-ceria='doodle'] .cr-cover-date::after {
+	position: absolute;
+	inset: -0.15em -0.35em;
+	background: var(--dd-circle) center / 100% 100% no-repeat;
+	content: '';
+	pointer-events: none;
+}
+
+/* Buttons: wobbly marker outline over an offset crayon fill */
+.cr-theme[data-ceria='doodle'] :is(.cr-open, .cr-button) {
+	position: relative;
+	isolation: isolate;
+	min-height: 50px;
+	padding: 0.65rem 1.8rem;
+	border: 2.5px solid var(--dd-ink);
+	border-radius: var(--dd-wobble);
+	background: transparent;
+	box-shadow: none;
+	color: var(--dd-ink);
+	font-family: var(--c-display);
+	font-size: 1rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: none;
+}
+.cr-theme[data-ceria='doodle'] :is(.cr-open, .cr-button)::before {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: var(--dd-wobble-2);
+	background: var(--dd-yellow);
+	content: '';
+	transform: translate(5px, 5px);
+	transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.cr-theme[data-ceria='doodle'] .cr-button.is-ghost::before {
+	background:
+		repeating-linear-gradient(-38deg, rgb(79 163 224 / 0.55) 0 3px, transparent 3px 7px),
+		rgb(79 163 224 / 0.15);
+}
+.cr-theme[data-ceria='doodle'] :is(.cr-open, .cr-button):hover {
+	box-shadow: none;
+	transform: rotate(-1.5deg) translateY(-2px);
+}
+.cr-theme[data-ceria='doodle'] :is(.cr-open, .cr-button):hover::before {
+	transform: translate(1px, 1px);
+}
+.cr-theme[data-ceria='doodle'] .cr-button.is-ghost:hover {
+	background: transparent;
+}
+
+/* Cover: a torn-out notebook page taped over the drawing */
+.cr-theme[data-ceria='doodle'] .cr-cover {
+	background: var(--dd-paper);
+	color: var(--dd-ink);
+}
+.cr-theme[data-ceria='doodle'] .cr-cover-shade {
+	background: radial-gradient(
+		ellipse 40% 55% at 50% 50%,
+		rgb(255 251 240 / 0.75),
+		rgb(255 251 240 / 0) 80%
+	);
+}
+.cr-theme[data-ceria='doodle'] .cr-cover-band.is-bottom {
+	transform: none;
+}
+.cr-theme[data-ceria='doodle'] .cr-cover-card {
+	gap: 0.5rem;
+	width: min(29rem, 100%);
+	padding: clamp(2.4rem, 6vw, 3rem) clamp(1.4rem, 5vw, 2.4rem) clamp(1.8rem, 5vw, 2.4rem);
+	border: 2.5px solid var(--dd-ink);
+	border-radius: 6px 6px 18px 4px / 6px 6px 12px 22px;
+	background: var(--dd-lined), var(--dd-page);
+	box-shadow:
+		7px 9px 0 -1px rgb(38 50 79 / 0.1),
+		0 34px 60px -30px rgb(38 50 79 / 0.5);
+	rotate: -1deg;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+/* punched holes along the torn top edge */
+.cr-theme[data-ceria='doodle'] .cr-cover-card::before {
+	position: absolute;
+	top: 0.7rem;
+	right: 4.4rem;
+	left: 4.4rem;
+	height: 14px;
+	background: radial-gradient(
+			circle,
+			#e7dcc2 0 5.5px,
+			rgb(38 50 79 / 0.55) 6px 7px,
+			transparent 7.5px
+		)
+		center / 26px 14px space no-repeat;
+	content: '';
+	pointer-events: none;
+}
+.cr-theme[data-ceria='doodle'] .cr-corner {
+	width: 6.4rem;
+	height: 1.7rem;
+	border: 0;
+	background: var(--dd-tape-pink);
+	clip-path: var(--dd-tape-cut);
+	box-shadow: none;
+}
+.cr-theme[data-ceria='doodle'] .cr-corner.is-tl {
+	top: -0.5rem;
+	left: -2.2rem;
+	rotate: -38deg;
+}
+.cr-theme[data-ceria='doodle'] .cr-corner.is-br {
+	right: -2.2rem;
+	bottom: -0.4rem;
+	background: var(--dd-tape-sky);
+	rotate: -36deg;
+}
+.cr-theme[data-ceria='doodle'] :is(.cr-corner.is-tr, .cr-corner.is-bl) {
+	display: none;
+}
+.cr-theme[data-ceria='doodle'] .cr-cover-card .cr-greeting {
+	margin-top: 0.2rem;
+}
+.cr-theme[data-ceria='doodle'] .cr-emblem {
+	width: min(10.5rem, 54%);
+	margin: 0.1rem 0 0;
+}
+.cr-theme[data-ceria='doodle'] .cr-cover-names {
+	color: var(--dd-ink);
+	font-size: clamp(2.8rem, 9.5vw, 4rem);
+	line-height: 0.98;
+	text-shadow: none;
+}
+.cr-theme[data-ceria='doodle'] .cr-cover-names .cr-amp {
+	justify-self: center;
+	margin: 0.05em 0;
+	font-size: 0.7em;
+	line-height: 1;
+}
+.cr-theme[data-ceria='doodle'] .cr-recipient {
+	margin-top: 0.5rem;
+	color: var(--c-muted);
+	font-size: 0.9rem;
+	opacity: 1;
+}
+.cr-theme[data-ceria='doodle'] .cr-recipient-name {
+	padding-bottom: 0.2em;
+	background: var(--dd-underline) center bottom / 100% 0.45em no-repeat;
+	color: var(--dd-ink);
+	font-weight: 800;
+}
+.cr-theme[data-ceria='doodle'] .cr-open {
+	margin-top: 0.9rem;
+}
+.cr-theme[data-ceria='doodle'] .cr-cover-label {
+	color: var(--c-muted);
+	font-family: var(--c-display);
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.2em;
+	opacity: 1;
+}
+
+/* Hero */
+.cr-theme[data-ceria='doodle'] .cr-hero {
+	background: var(--dd-paper);
+	color: var(--dd-ink);
+}
+.cr-theme[data-ceria='doodle'] .cr-hero-shade {
+	background: radial-gradient(
+		ellipse 38% 34% at 50% 48%,
+		rgb(255 251 240 / 0.92),
+		rgb(255 251 240 / 0.6) 55%,
+		rgb(255 251 240 / 0) 100%
+	);
+}
+.cr-theme[data-ceria='doodle'] .cr-hero-copy {
+	gap: 0.6rem;
+	transform: translateY(-6vh);
+}
+.cr-theme[data-ceria='doodle'] .cr-hero-copy .cr-greeting {
+	font-size: clamp(2rem, 6vw, 2.8rem);
+}
+.cr-theme[data-ceria='doodle'] .cr-hero-names {
+	margin: 0.6rem 0 0.4rem;
+	color: var(--dd-ink);
+	font-size: clamp(3rem, 9vw, 5.6rem);
+	text-shadow:
+		0 0 18px var(--dd-paper),
+		0 0 6px var(--dd-paper);
+}
+.cr-theme[data-ceria='doodle'] .cr-hero-copy .cr-cover-date {
+	background-color: rgb(255 251 240 / 0.85);
+}
+.cr-theme[data-ceria='doodle'] .cr-scroll-hint {
+	display: none;
+}
+
+/* Sections */
+.cr-theme[data-ceria='doodle'] .cr-heading h2 {
+	padding: 0 0.15em 0.3em;
+	background: var(--dd-underline) center bottom / 100% 0.42em no-repeat;
+	color: var(--dd-ink);
+	font-size: clamp(2.3rem, 6.5vw, 3.5rem);
+	line-height: 1.05;
+}
+.cr-theme[data-ceria='doodle'] .cr-heading-ornament {
+	width: min(11rem, 56vw);
+	margin-top: 0.3rem;
+}
+.cr-theme[data-ceria='doodle'] .cr-band {
+	border-block: 2px solid var(--dd-ink);
+}
+
+/* Notebook-page cards with washi tape */
+.cr-theme[data-ceria='doodle'] .cr-card {
+	border: 2.5px solid var(--dd-ink);
+	border-radius: var(--dd-wobble-2);
+	background: var(--dd-lined), var(--dd-page);
+	box-shadow:
+		6px 8px 0 -1px rgb(38 50 79 / 0.1),
+		0 26px 50px -34px rgb(38 50 79 / 0.6);
+}
+.cr-theme[data-ceria='doodle'] .cr-card::before {
+	position: absolute;
+	top: -0.85rem;
+	left: 50%;
+	width: 6.5rem;
+	height: 1.6rem;
+	background: var(--dd-tape-yellow);
+	clip-path: var(--dd-tape-cut);
+	content: '';
+	pointer-events: none;
+	translate: -50% 0;
+	rotate: -3deg;
+}
+.cr-theme[data-ceria='doodle'] .cr-card:has(.cr-card-band)::before,
+.cr-theme[data-ceria='doodle'] .cr-wishes-card::before {
+	display: none;
+}
+.cr-theme[data-ceria='doodle'] .cr-story:nth-child(even) .cr-card::before {
+	background: var(--dd-tape-pink);
+	rotate: 4deg;
+}
+/* the pattern band becomes a strip of washi tape across the card top */
+.cr-theme[data-ceria='doodle'] .cr-card-band {
+	position: relative;
+	margin: calc(clamp(1.5rem, 4vw, 2.3rem) * -1 - 0.7rem)
+		calc(clamp(1.5rem, 4vw, 2.3rem) * -1 - 0.8rem) 1.3rem;
+	border-radius: 0;
+	box-shadow: 0 3px 6px -3px rgb(38 50 79 / 0.35);
+	clip-path: var(--dd-tape-cut);
+	opacity: 0.94;
+	rotate: -1.2deg;
+}
+.cr-theme[data-ceria='doodle'] .cr-intro-text {
+	color: var(--dd-ink);
+	font-size: 1.12rem;
+	line-height: 1.85;
+}
+.cr-theme[data-ceria='doodle'] .cr-intro .cr-ceremony {
+	color: var(--dd-ink);
+}
+.cr-theme[data-ceria='doodle'] .cr-quote {
+	font-family: var(--c-sans);
+	font-size: clamp(1.05rem, 2.4vw, 1.2rem);
+	font-weight: 600;
+	line-height: 1.75rem;
+}
+
+/* Couple */
+.cr-theme[data-ceria='doodle'] .cr-person h3 {
+	color: var(--dd-ink);
+}
+.cr-theme[data-ceria='doodle'] .cr-parents {
+	color: var(--c-muted);
+}
+.cr-theme[data-ceria='doodle'] .cr-couple-amp {
+	font-size: clamp(4rem, 9vw, 6rem);
+	animation: dd-wiggle 2.4s ease-in-out infinite;
+}
+
+/* Frame: taped polaroid / taped print */
+.cr-theme[data-ceria='doodle'] .dd-frame-defs {
+	position: absolute;
+}
+.cr-theme[data-ceria='doodle'] .dd-print {
+	position: absolute;
+	inset: 0;
+	background: #fff;
+	box-shadow:
+		0 1px 0 rgb(38 50 79 / 0.08),
+		0 18px 30px -16px rgb(38 50 79 / 0.55);
+	rotate: -2.5deg;
+}
+.cr-theme[data-ceria='doodle'] .cr-person:last-child .dd-print {
+	rotate: 2.5deg;
+}
+.cr-theme[data-ceria='doodle'] .dd-photo,
+.cr-theme[data-ceria='doodle'] .dd-scribble {
+	position: absolute;
+	inset: 6% 7% 21%;
+}
+.cr-theme[data-ceria='doodle'] .dd-photo {
+	overflow: hidden;
+	background: color-mix(in srgb, var(--dd-pink) 22%, var(--dd-page));
+}
+.cr-theme[data-ceria='doodle'] .dd-scribble {
+	width: 86%;
+	height: 73%;
+	overflow: visible;
+	pointer-events: none;
+}
+.cr-theme[data-ceria='doodle'] .dd-scribble path {
+	fill: none;
+	stroke: var(--dd-ink);
+	stroke-width: 2.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+}
+.cr-theme[data-ceria='doodle'] .dd-scribble path.is-thin {
+	stroke-width: 1.4;
+	opacity: 0.7;
+}
+.cr-theme[data-ceria='doodle'] .dd-caption {
+	position: absolute;
+	right: 18%;
+	bottom: 5%;
+	left: 18%;
+	height: 12%;
+}
+.cr-theme[data-ceria='doodle'] .dd-tape {
+	position: absolute;
+	width: 42%;
+	height: 1.7rem;
+	background: var(--dd-tape-pink);
+	clip-path: var(--dd-tape-cut);
+	pointer-events: none;
+}
+.cr-theme[data-ceria='doodle'] .dd-tape.is-a {
+	top: -0.9rem;
+	left: 50%;
+	translate: -50% 0;
+	rotate: -4deg;
+}
+.cr-theme[data-ceria='doodle'] .dd-tape.is-b {
+	display: none;
+}
+.cr-theme[data-ceria='doodle'] .cr-person:last-child .dd-tape.is-a {
+	background: var(--dd-tape-sky);
+	rotate: 5deg;
+}
+.cr-theme[data-ceria='doodle'] .dd-doodle {
+	position: absolute;
+	width: 2.6rem;
+	height: 2.6rem;
+	pointer-events: none;
+}
+.cr-theme[data-ceria='doodle'] .dd-doodle.is-star {
+	top: -1.1rem;
+	right: -1.3rem;
+}
+.cr-theme[data-ceria='doodle'] .dd-doodle.is-heart {
+	bottom: -0.8rem;
+	left: -1.4rem;
+}
+.cr-theme[data-ceria='doodle'] .cr-frame[data-kind='portrait'] {
+	margin: 1rem 0 1.6rem;
+}
+.cr-theme[data-ceria='doodle'] .cr-frame .cr-initial {
+	background: var(--dd-lined), color-mix(in srgb, var(--dd-pink) 18%, var(--dd-page));
+	color: var(--dd-red);
+	font-family: var(--c-display);
+	font-size: 5rem;
+	font-weight: 800;
+}
+/* story: a print taped by two corners, with a doodled caption underneath */
+.cr-theme[data-ceria='doodle'] .dd-frame[data-kind='story'] {
+	margin-bottom: 1.6rem;
+}
+.cr-theme[data-ceria='doodle'] .dd-frame[data-kind='story'] .dd-print {
+	rotate: 1.5deg;
+}
+.cr-theme[data-ceria='doodle'] .cr-story:nth-child(even) .dd-frame[data-kind='story'] .dd-print {
+	rotate: -1.5deg;
+}
+.cr-theme[data-ceria='doodle'] .dd-frame[data-kind='story'] :is(.dd-photo, .dd-scribble) {
+	inset: 4%;
+	width: auto;
+	height: auto;
+}
+.cr-theme[data-ceria='doodle'] .dd-frame[data-kind='story'] .dd-scribble {
+	width: 92%;
+	height: 92%;
+}
+.cr-theme[data-ceria='doodle'] .dd-frame[data-kind='story'] .dd-caption {
+	top: calc(100% + 0.2rem);
+	bottom: auto;
+	left: 22%;
+	height: 1.9rem;
+}
+.cr-theme[data-ceria='doodle'] .dd-frame[data-kind='story'] .dd-tape {
+	width: 6.5rem;
+	height: 1.6rem;
+}
+.cr-theme[data-ceria='doodle'] .dd-frame[data-kind='story'] .dd-tape.is-a {
+	top: -0.2rem;
+	left: -1.6rem;
+	translate: none;
+	rotate: -35deg;
+	background: var(--dd-tape-yellow);
+}
+.cr-theme[data-ceria='doodle'] .dd-frame[data-kind='story'] .dd-tape.is-b {
+	display: block;
+	top: -0.2rem;
+	right: -1.6rem;
+	rotate: 35deg;
+	background: var(--dd-tape-sky);
+}
+.cr-theme[data-ceria='doodle'] .dd-frame[data-kind='story'] .dd-doodle.is-star {
+	top: auto;
+	right: -1rem;
+	bottom: -1rem;
+}
+.cr-theme[data-ceria='doodle'] .dd-frame[data-kind='story'] .dd-doodle.is-heart {
+	display: none;
+}
+
+/* Countdown: sticky notes */
+.cr-theme[data-ceria='doodle'] .cr-countdown {
+	gap: 1rem;
+	margin-bottom: 3rem;
+}
+.cr-theme[data-ceria='doodle'] .cr-countdown > div {
+	position: relative;
+	padding: 1.15rem 0.3rem 0.9rem;
+	border: 0;
+	border-radius: 2px 2px 18px 2px / 2px 2px 26px 2px;
+	background: linear-gradient(180deg, rgb(255 255 255 / 0.25), transparent 30%), var(--dd-yellow);
+	box-shadow:
+		0 2px 0 rgb(38 50 79 / 0.06),
+		4px 12px 14px -9px rgb(38 50 79 / 0.55);
+	color: var(--dd-ink);
+	rotate: -3deg;
+}
+.cr-theme[data-ceria='doodle'] .cr-countdown > div:nth-child(2) {
+	background: linear-gradient(180deg, rgb(255 255 255 / 0.25), transparent 30%), var(--dd-pink);
+	rotate: 2deg;
+}
+.cr-theme[data-ceria='doodle'] .cr-countdown > div:nth-child(3) {
+	background:
+		linear-gradient(180deg, rgb(255 255 255 / 0.25), transparent 30%),
+		color-mix(in srgb, var(--dd-sky) 55%, #fff);
+	rotate: -1.5deg;
+}
+.cr-theme[data-ceria='doodle'] .cr-countdown > div:nth-child(4) {
+	background:
+		linear-gradient(180deg, rgb(255 255 255 / 0.25), transparent 30%),
+		color-mix(in srgb, var(--dd-leaf) 60%, #fff);
+	rotate: 3deg;
+}
+.cr-theme[data-ceria='doodle'] .cr-countdown > div::before {
+	position: absolute;
+	top: -0.55rem;
+	left: 50%;
+	width: 2.8rem;
+	height: 1.05rem;
+	background: rgb(255 255 255 / 0.62);
+	box-shadow: 0 0 0 1px rgb(38 50 79 / 0.08);
+	clip-path: var(--dd-tape-cut);
+	content: '';
+	translate: -50% 0;
+	rotate: 4deg;
+}
+.cr-theme[data-ceria='doodle'] .cr-countdown strong {
+	font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+	font-weight: 800;
+}
+.cr-theme[data-ceria='doodle'] .cr-countdown span {
+	margin-top: 0.2rem;
+	color: var(--dd-ink);
+	font-family: var(--c-display);
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+}
+
+/* Events */
+.cr-theme[data-ceria='doodle'] .cr-event h3 {
+	font-size: 2.2rem;
+	font-weight: 800;
+}
+.cr-theme[data-ceria='doodle'] .cr-calendar {
+	color: var(--dd-ink);
+	font-family: var(--c-display);
+	font-size: 0.8rem;
+	font-weight: 700;
+}
+.cr-theme[data-ceria='doodle'] .cr-calendar span:first-child {
+	border-right: 2px dashed var(--dd-ink);
+}
+.cr-theme[data-ceria='doodle'] .cr-calendar span:last-child {
+	border-left: 2px dashed var(--dd-ink);
+}
+.cr-theme[data-ceria='doodle'] .cr-calendar strong {
+	position: relative;
+	padding: 0.1em 0.3em;
+	color: var(--dd-red-text);
+	font-size: 3.4rem;
+	font-weight: 800;
+}
+.cr-theme[data-ceria='doodle'] .cr-calendar strong::after {
+	position: absolute;
+	inset: -0.05em -0.2em;
+	background: var(--dd-circle) center / 100% 100% no-repeat;
+	content: '';
+	rotate: -6deg;
+}
+.cr-theme[data-ceria='doodle'] .cr-event-date {
+	font-weight: 700;
+}
+.cr-theme[data-ceria='doodle'] .cr-event-time {
+	color: var(--dd-ink);
+	font-family: var(--c-display);
+	font-weight: 700;
+	letter-spacing: 0.06em;
+}
+.cr-theme[data-ceria='doodle'] .cr-address {
+	color: var(--c-muted);
+}
+
+/* Story */
+.cr-theme[data-ceria='doodle'] .cr-story h3 {
+	font-weight: 800;
+}
+.cr-theme[data-ceria='doodle'] .cr-story-date {
+	justify-self: start;
+	margin-left: -0.4em;
+}
+
+/* Gallery: taped snapshots */
+.cr-theme[data-ceria='doodle'] .cr-gallery {
+	gap: 1.4rem;
+	padding: 0.6rem;
+}
+.cr-theme[data-ceria='doodle'] .cr-gallery button {
+	overflow: visible;
+	padding: 0.5rem 0.5rem 1.6rem;
+	border: 0;
+	border-radius: 2px;
+	background: #fff;
+	box-shadow: 0 16px 26px -16px rgb(38 50 79 / 0.6);
+	rotate: -2deg;
+	transition:
+		rotate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+		translate 0.35s ease;
+}
+.cr-theme[data-ceria='doodle'] .cr-gallery button:nth-child(even) {
+	rotate: 2deg;
+}
+.cr-theme[data-ceria='doodle'] .cr-gallery button:nth-child(3n) {
+	rotate: -0.8deg;
+}
+.cr-theme[data-ceria='doodle'] .cr-gallery button:hover {
+	translate: 0 -4px;
+	rotate: 0deg;
+}
+.cr-theme[data-ceria='doodle'] .cr-gallery button::after {
+	inset: -0.7rem auto auto 50%;
+	width: 4.6rem;
+	height: 1.4rem;
+	border: 0;
+	border-radius: 0;
+	background: var(--dd-tape-yellow);
+	clip-path: var(--dd-tape-cut);
+	translate: -50% 0;
+	rotate: -4deg;
+}
+.cr-theme[data-ceria='doodle'] .cr-gallery button:nth-child(even)::after {
+	background: var(--dd-tape-pink);
+	rotate: 5deg;
+}
+.cr-theme[data-ceria='doodle'] .cr-gallery button:nth-child(3n)::after {
+	background: var(--dd-tape-sky);
+}
+.cr-theme[data-ceria='doodle'] .cr-gallery button:hover img {
+	transform: none;
+}
+
+/* RSVP & wishes */
+.cr-theme[data-ceria='doodle'] .cr-response :where(label, legend) {
+	color: var(--dd-ink);
+	font-family: var(--c-display);
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+}
+.cr-theme[data-ceria='doodle'] .cr-response input:not([type='radio']),
+.cr-theme[data-ceria='doodle'] .cr-response textarea {
+	border: 2px solid var(--dd-ink);
+	border-radius: var(--dd-wobble);
+	background: #fff;
+}
+.cr-theme[data-ceria='doodle'] .cr-response textarea {
+	border-radius: 14px 6px 18px 8px / 8px 16px 6px 14px;
+}
+.cr-theme[data-ceria='doodle'] .cr-response input:not([type='radio']):focus,
+.cr-theme[data-ceria='doodle'] .cr-response textarea:focus {
+	border-color: var(--dd-ink);
+	box-shadow: 4px 4px 0 var(--dd-yellow);
+	outline: none;
+}
+.cr-theme[data-ceria='doodle'] .cr-response .cr-attendance label {
+	border: 2px solid var(--dd-ink);
+	border-radius: var(--dd-wobble-2);
+	background: #fff;
+	font-family: var(--c-sans);
+	font-size: 0.95rem;
+	font-weight: 600;
+	letter-spacing: 0;
+}
+.cr-theme[data-ceria='doodle'] .cr-response .cr-attendance label.chosen {
+	border-color: var(--dd-ink);
+	background:
+		var(--dd-highlight) center / 100% 100% no-repeat,
+		#fff;
+}
+.cr-theme[data-ceria='doodle'] .cr-field-label span {
+	font-family: var(--c-sans);
+	letter-spacing: 0;
+}
+.cr-theme[data-ceria='doodle'] .cr-wishes {
+	scrollbar-color: var(--dd-ink) transparent;
+}
+.cr-theme[data-ceria='doodle'] .cr-wish + .cr-wish {
+	border-top: 2px dashed rgb(38 50 79 / 0.35);
+}
+.cr-theme[data-ceria='doodle'] .cr-wish h3 {
+	font-weight: 800;
+}
+.cr-theme[data-ceria='doodle'] .cr-attendance-status {
+	padding: 0 0.5em;
+	background: var(--dd-highlight) center / 100% 100% no-repeat;
+	color: var(--dd-ink);
+	font-family: var(--c-display);
+	font-size: 0.7rem;
+	font-weight: 700;
+}
+.cr-theme[data-ceria='doodle'] .cr-error {
+	color: #b3202c;
+}
+
+/* Gift */
+.cr-theme[data-ceria='doodle'] .cr-gift h3 {
+	color: var(--dd-ink);
+	font-family: var(--c-display);
+	font-size: 0.95rem;
+	font-weight: 800;
+	letter-spacing: 0.14em;
+}
+.cr-theme[data-ceria='doodle'] .cr-account {
+	font-weight: 800;
+}
+.cr-theme[data-ceria='doodle'] .cr-copy-feedback {
+	color: var(--dd-ink);
+	font-weight: 600;
+}
+
+/* Closing */
+.cr-theme[data-ceria='doodle'] .cr-closing {
+	background: var(--dd-paper);
+	background-image:
+		linear-gradient(rgb(201 221 242 / 0.55) 1px, transparent 1px),
+		linear-gradient(90deg, rgb(201 221 242 / 0.55) 1px, transparent 1px);
+	background-size: 30px 30px;
+	color: var(--dd-ink);
+}
+.cr-theme[data-ceria='doodle'] .cr-closing-band {
+	border-bottom: 2px solid var(--dd-ink);
+}
+.cr-theme[data-ceria='doodle'] .cr-closing .cr-eyebrow {
+	color: var(--dd-ink);
+}
+.cr-theme[data-ceria='doodle'] .cr-closing-phrase {
+	color: var(--dd-ink);
+	font-size: clamp(2.4rem, 7vw, 4rem);
+}
+.cr-theme[data-ceria='doodle'] .cr-closing-meaning {
+	color: var(--dd-red-text);
+	font-family: var(--c-display);
+	font-size: 1rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: none;
+}
+.cr-theme[data-ceria='doodle'] .cr-closing-thanks {
+	color: var(--c-muted);
+}
+.cr-theme[data-ceria='doodle'] .cr-closing-names {
+	padding-bottom: 0.25em;
+	background: var(--dd-underline) center bottom / 90% 0.32em no-repeat;
+	color: var(--dd-ink);
+	font-weight: 800;
+}
+
+/* Lightbox & music */
+.cr-theme[data-ceria='doodle'] .cr-lightbox {
+	border: 2.5px solid var(--dd-ink);
+	border-radius: var(--dd-wobble-2);
+	background: var(--dd-page);
+	color: var(--dd-ink);
+}
+.cr-theme[data-ceria='doodle'] .cr-lightbox button {
+	border: 2px solid var(--dd-ink);
+	border-radius: var(--dd-wobble);
+	background: var(--dd-yellow);
+	color: var(--dd-ink);
+	font-family: var(--c-display);
+	font-weight: 700;
+	letter-spacing: 0.06em;
+}
+.cr-theme[data-ceria='doodle'] .cr-music {
+	border: 2.5px solid var(--dd-ink);
+	border-radius: 48% 52% 46% 54% / 54% 46% 52% 48%;
+	background: var(--dd-yellow);
+	box-shadow: 4px 5px 0 -1px rgb(38 50 79 / 0.25);
+}
+.cr-theme[data-ceria='doodle'] .cr-music span {
+	border-color: var(--dd-ink);
+	background: var(--dd-red);
+	box-shadow: inset 0 0 0 4px var(--dd-yellow);
+}
+
+@media (max-width: 760px) {
+	.cr-theme[data-ceria='doodle'] .cr-countdown {
+		gap: 0.55rem;
+	}
+	.cr-theme[data-ceria='doodle'] .cr-couple-amp {
+		margin: -0.5rem 0;
+	}
+}

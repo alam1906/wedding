@@ -12,6 +12,7 @@ export const WEDDING_THEME_KEYS = [
 	'3d-design-1',
 	'3d-design-2',
 	'3d-design-3',
+	'semesta',
 	'nocturne',
 	'kinetika',
 	'anomali',
@@ -30,17 +31,6 @@ export const WEDDING_THEME_KEYS = [
 	'monokrom',
 	'swarna',
 	'sonata',
-	'jelajah',
-	'folio',
-	'pusaka',
-	'sinema',
-	'adikara',
-	'komika',
-	'warta',
-	'retro',
-	'kristal',
-	'amerta',
-	'niskala',
 	'sakura',
 	'lazuardi',
 	'melati',
@@ -49,13 +39,24 @@ export const WEDDING_THEME_KEYS = [
 	'peony',
 	'gardenia',
 	'aster',
+	'elegan-1',
+	'elegan-2',
+	'elegan-3',
+	'islami-1',
+	'islami-2',
+	'islami-3',
+	'floral-1',
+	'floral-2',
+	'floral-3',
+	'luxury-3',
+	'luxury-4',
+	'luxury-5',
+	'kreatif-1',
+	'kreatif-2',
+	'kreatif-3',
 	'minimalist-1',
 	'minimalist-2',
 	'minimalist-3',
-	'minimalist-4',
-	'minimalist-5',
-	'minimalist-6',
-	'minimalist-7',
 	'sumatera-utara',
 	'sulawesi-selatan',
 	'sumatera-barat',
@@ -83,10 +84,7 @@ export const WEDDING_THEME_KEYS = [
 
 export type WeddingThemeKey = (typeof WEDDING_THEME_KEYS)[number];
 
-export type CanvasWeddingThemeKey = Extract<
-	WeddingThemeKey,
-	'nocturne' | `neubrutalism-${number}` | `playful-${number}` | `3d-design-${number}`
->;
+export type CanvasWeddingThemeKey = Extract<WeddingThemeKey, 'nocturne'>;
 
 export type WeddingThemeProps = {
 	wedding: WeddingData;

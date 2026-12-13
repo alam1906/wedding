@@ -78,164 +78,156 @@ export const weddingThemes = [
 	{
 		key: 'sumatera-utara',
 		name: 'Sumatera Utara',
-		description: 'Rumah Bolon, tenun ulos, dan nuansa merah marun dengan aksen emas.',
-		load: () => import('../themes/adat/SumateraUtaraTheme.svelte')
+		description:
+			'Batak Toba: ukiran gorga merah-hitam-putih, Rumah Bolon, dan tirai ulos di tepi Danau Toba.',
+		load: () => import('../themes/nusantara/sumatera-utara/SumateraUtaraTheme.svelte')
 	},
 	{
 		key: 'sulawesi-selatan',
 		name: 'Sulawesi Selatan',
-		description: 'Rumah panggung Bugis, bingkai oval, dan warna hijau zamrud.',
-		load: () => import('../themes/adat/SulawesiSelatanTheme.svelte')
+		description:
+			'Bugis-Makassar: kapal Pinisi saat senja, sarung lipa sabbe, dan motif bunga parenreng.',
+		load: () => import('../themes/nusantara/sulawesi-selatan/SulawesiSelatanTheme.svelte')
 	},
 	{
 		key: 'sumatera-barat',
 		name: 'Sumatera Barat',
-		description: 'Rumah Gadang dan bingkai lengkung dalam nuansa burgundy dan emas.',
-		load: () => import('../themes/adat/SumateraBaratTheme.svelte')
+		description: 'Minangkabau: Rumah Gadang bergonjong, songket emas, dan mahkota suntiang.',
+		load: () => import('../themes/nusantara/sumatera-barat/SumateraBaratTheme.svelte')
 	},
 	{
 		key: 'jakarta',
 		name: 'Jakarta',
-		description: 'Monas, ukiran klasik, dan palet terakota yang hangat.',
-		load: () => import('../themes/adat/JakartaTheme.svelte')
+		description:
+			'Betawi: ondel-ondel, lisplang gigi balang, kembang kelapa, dan pantun palang pintu.',
+		load: () => import('../themes/nusantara/jakarta/JakartaTheme.svelte')
 	},
 	{
 		key: 'jawa-barat',
 		name: 'Jawa Barat',
-		description: 'Rumah Julang Ngapak dan lanskap hijau dengan bingkai gading.',
-		load: () => import('../themes/adat/JawaBaratTheme.svelte')
+		description:
+			'Cirebon: awan Mega Mendung dan gapura bata merah berhias piring porselen keraton.',
+		load: () => import('../themes/nusantara/jawa-barat/JawaBaratTheme.svelte')
 	},
 	{
 		key: 'jawa-tengah',
 		name: 'Jawa Tengah',
-		description: 'Gunungan wayang, lanskap sepia, dan bingkai emas klasik.',
-		load: () => import('../themes/adat/JawaTengahTheme.svelte')
+		description:
+			'Keraton Jawa: gunungan wayang, batik truntum, gebyok kayu jati, dan ronce melati.',
+		load: () => import('../themes/nusantara/jawa-tengah/JawaTengahTheme.svelte')
 	},
 	{
 		key: 'jawa-timur',
 		name: 'Jawa Timur',
-		description: 'Foto penuh dengan gunungan di sisi dan nuansa merah marun.',
-		load: () => import('../themes/adat/JawaTimurTheme.svelte')
+		description: 'Majapahit: gapura bata merah, Surya Majapahit, dan kipas bulu merak Reog.',
+		load: () => import('../themes/nusantara/jawa-timur/JawaTimurTheme.svelte')
 	},
 	{
 		key: 'bali',
 		name: 'Bali',
-		description: 'Meru, penjor, dan bingkai emas dalam nuansa biru porselen.',
-		load: () => import('../themes/adat/BaliTheme.svelte')
+		description: 'Bali: candi bentar, penjor melengkung, bunga kamboja, dan kain poleng.',
+		load: () => import('../themes/nusantara/bali/BaliTheme.svelte')
 	},
 	{
 		key: 'sunda',
 		name: 'Sunda',
-		description: 'Rumah Sunda, bingkai perak, dan gradasi biru dengan aksen merah muda.',
-		load: () => import('../themes/adat/SundaTheme.svelte')
+		description: 'Sunda Priangan: siger emas, kujang, anyaman bilik bambu, dan sawah berundak.',
+		load: () => import('../themes/nusantara/sunda/SundaTheme.svelte')
 	},
 	{
 		key: 'dayak',
 		name: 'Dayak',
-		description: 'Talawang berornamen, potret oval, dan merah anggur dengan emas.',
-		load: () => import('../themes/adat/DayakTheme.svelte')
+		description: 'Dayak: burung enggang, batang garing, perisai talawang, dan warna manik-manik.',
+		load: () => import('../themes/nusantara/dayak/DayakTheme.svelte')
 	},
 	{
 		key: 'banjar',
 		name: 'Banjar',
-		description: 'Rumah Bubungan Tinggi, tekstur hangat, dan warna emas kecokelatan.',
-		load: () => import('../themes/adat/BanjarTheme.svelte')
+		description: 'Banjar: Rumah Bubungan Tinggi, jukung pasar terapung, dan kain sasirangan.',
+		load: () => import('../themes/nusantara/banjar/BanjarTheme.svelte')
 	},
 	{
 		key: 'minimalist-1',
-		name: 'minimalist-1',
-		description: 'Foto bersudut potong, nuansa biru lembut, dan tipografi kaligrafi.',
-		load: () => import('../themes/minimalist/Minimalist1Theme.svelte')
+		name: 'Minimalist Galeri',
+		description: 'Pameran seni yang tenang: dinding putih, foto berbingkai, dan label karya.',
+		load: () => import('../themes/hening/galeri/GaleriTheme.svelte')
 	},
 	{
 		key: 'minimalist-2',
-		name: 'minimalist-2',
-		description: 'Kertas ivory, dedaunan monstera, dan tipografi serif hijau sage.',
-		load: () => import('../themes/minimalist/Minimalist2Theme.svelte')
+		name: 'Minimalist Ma',
+		description:
+			'Ketenangan Japandi: kertas washi, lingkaran tinta ensō, dan ruang kosong yang lapang.',
+		load: () => import('../themes/hening/ma/MaTheme.svelte')
 	},
 	{
 		key: 'minimalist-3',
-		name: 'minimalist-3',
-		description: 'Komposisi editorial putih, huruf tegas, dan aksen aprikot.',
-		load: () => import('../themes/minimalist/Minimalist3Theme.svelte')
-	},
-	{
-		key: 'minimalist-4',
-		name: 'minimalist-4',
-		description: 'Bingkai lengkung asimetris, serif klasik, dan susunan tanggal vertikal.',
-		load: () => import('../themes/minimalist/Minimalist4Theme.svelte')
-	},
-	{
-		key: 'minimalist-5',
-		name: 'minimalist-5',
-		description: 'Fotografi monokrom gelap, tipografi ringan, dan garis minimal.',
-		load: () => import('../themes/minimalist/Minimalist5Theme.svelte')
-	},
-	{
-		key: 'minimalist-6',
-		name: 'minimalist-6',
-		description: 'Sampul foto hangat dengan potret besar yang disusun berselang.',
-		load: () => import('../themes/minimalist/Minimalist6Theme.svelte')
-	},
-	{
-		key: 'minimalist-7',
-		name: 'minimalist-7',
-		description: 'Judul vertikal, foto asimetris, dan bidang hitam putih.',
-		load: () => import('../themes/minimalist/Minimalist7Theme.svelte')
+		name: 'Minimalist Garis',
+		description:
+			'Satu goresan garis yang menggambar kisah kalian, putih kapur di atas latar gelap.',
+		load: () => import('../themes/hening/garis/GarisTheme.svelte')
 	},
 	{
 		key: 'neubrutalism-1',
-		name: 'Neobrutalism Romantic',
-		description: 'Coral dan kuning hangat dengan border serta hard shadow.',
-		load: () => import('../themes/neubrutalism/Neubrutalism1Theme.svelte')
+		name: 'Neobrutalism Bento',
+		description: 'Kotak bento warna primer, border tebal, dan tombol yang terasa bisa ditekan.',
+		load: () => import('../themes/lantang/bento/BentoTheme.svelte')
 	},
 	{
 		key: 'neubrutalism-2',
-		name: 'Neobrutalism Elegant',
-		description: 'Ungu formal dan pink dalam komposisi grafis berkelas.',
-		load: () => import('../themes/neubrutalism/Neubrutalism2Theme.svelte')
+		name: 'Neobrutalism Desktop',
+		description: 'Undangan berwujud desktop retro: jendela, ikon folder, dan pop-up yang seru.',
+		load: () => import('../themes/lantang/desktop/DesktopTheme.svelte')
 	},
 	{
 		key: 'neubrutalism-3',
-		name: 'Neobrutalism Fresh',
-		description: 'Toska dan orange yang segar dengan kontras tinggi.',
-		load: () => import('../themes/neubrutalism/Neubrutalism3Theme.svelte')
+		name: 'Neobrutalism Poster',
+		description: 'Poster konser dan tiket masuk: biru langit, merah tomat, dan stiker hijau limau.',
+		load: () => import('../themes/lantang/poster/PosterTheme.svelte')
 	},
 	{
 		key: 'playful-1',
-		name: 'Playful Romantic',
-		description: 'Pink romantis dan kuning hangat dengan bentuk organik.',
-		load: () => import('../themes/playful/Playful1Theme.svelte')
+		name: 'Playful Pop',
+		description: 'Pastel permen yang memantul: blob kenyal, stiker lucu, dan ledakan confetti.',
+		load: () => import('../themes/ceria/pop/PopTheme.svelte')
 	},
 	{
 		key: 'playful-2',
-		name: 'Playful Elegant',
-		description: 'Lavender elegan dan cyan dalam tampilan dreamy yang matang.',
-		load: () => import('../themes/playful/Playful2Theme.svelte')
+		name: 'Playful Doodle',
+		description: 'Coretan tangan di buku gambar: krayon, selotip washi, dan doodle yang bergerak.',
+		load: () => import('../themes/ceria/doodle/DoodleTheme.svelte')
 	},
 	{
 		key: 'playful-3',
-		name: 'Playful Fresh',
-		description: 'Hijau mint dan coral dengan suasana segar yang ceria.',
-		load: () => import('../themes/playful/Playful3Theme.svelte')
+		name: 'Playful Groovy',
+		description: 'Retro 70-an yang ceria: garis bergelombang, bunga daisy, dan pelangi hangat.',
+		load: () => import('../themes/ceria/groovy/GroovyTheme.svelte')
 	},
 	{
 		key: '3d-design-1',
-		name: '3D Romantic',
-		description: 'Pink hangat dan orange lembut dengan kedalaman tiga dimensi.',
-		load: () => import('../themes/3d-design/ThreeD1Theme.svelte')
+		name: '3D Origami',
+		description:
+			'Amplop kertas yang terbuka dalam 3D, bangau origami, dan polaroid di tali jemuran.',
+		load: () => import('../themes/dimensi/origami/OrigamiTheme.svelte')
 	},
 	{
 		key: '3d-design-2',
-		name: '3D Elegant',
-		description: 'Ungu gelap dan biru bercahaya dalam komposisi mewah yang berkelas.',
-		load: () => import('../themes/3d-design/ThreeD2Theme.svelte')
+		name: '3D Samudra',
+		description:
+			'Dunia bawah laut 3D: kerang mutiara terbuka, ubur-ubur bercahaya, dan foto dalam gelembung.',
+		load: () => import('../themes/dimensi/samudra/SamudraTheme.svelte')
 	},
 	{
 		key: '3d-design-3',
-		name: '3D Fresh',
-		description: 'Biru cerah dan mint dengan kedalaman modern yang ringan.',
-		load: () => import('../themes/3d-design/ThreeD3Theme.svelte')
+		name: '3D Fajar',
+		description: 'Balon udara di atas lautan awan saat fajar, terbang naik mengikuti gulir.',
+		load: () => import('../themes/dimensi/fajar/FajarTheme.svelte')
+	},
+	{
+		key: 'semesta',
+		name: 'Semesta 3D',
+		description:
+			'Cincin emas bertaut di galaksi Three.js, kelopak melayang, dan galeri foto 3D yang berputar.',
+		load: () => import('../themes/semesta/SemestaTheme.svelte')
 	},
 	{
 		key: 'nocturne',
@@ -246,7 +238,8 @@ export const weddingThemes = [
 	{
 		key: 'kinetika',
 		name: 'Buku Kita',
-		description: 'Undangan bergaya buku dengan sampul dan halaman yang dapat dibalik.',
+		description:
+			'Novel bersampul kain: sampul yang terbuka, bab demi bab, pita pembatas, dan kartu pinjam perpustakaan.',
 		load: () => import('../themes/kinetika/KinetikaTheme.svelte')
 	},
 	{
@@ -350,72 +343,6 @@ export const weddingThemes = [
 		load: () => import('../themes/sonata/SonataTheme.svelte')
 	},
 	{
-		key: 'jelajah',
-		name: 'Jelajah',
-		description: 'Tiket perjalanan dengan biru navy dan detail airmail.',
-		load: () => import('../themes/jelajah/JelajahTheme.svelte')
-	},
-	{
-		key: 'folio',
-		name: 'Folio',
-		description: 'Editorial hitam putih dengan tipografi kontras.',
-		load: () => import('../themes/folio/FolioTheme.svelte')
-	},
-	{
-		key: 'pusaka',
-		name: 'Pusaka',
-		description: 'Galeri klasik dengan bingkai antik dan kuningan.',
-		load: () => import('../themes/pusaka/PusakaTheme.svelte')
-	},
-	{
-		key: 'sinema',
-		name: 'Sinema',
-		description: 'Nuansa sinematik dengan bingkai film dan aksen merah.',
-		load: () => import('../themes/sinema/SinemaTheme.svelte')
-	},
-	{
-		key: 'adikara',
-		name: 'Adikara',
-		description: 'Undangan kerajaan burgundy dengan segel emas.',
-		load: () => import('../themes/adikara/AdikaraTheme.svelte')
-	},
-	{
-		key: 'komika',
-		name: 'Komika',
-		description: 'Panel komik, halftone, dan warna pop yang ekspresif.',
-		load: () => import('../themes/komika/KomikaTheme.svelte')
-	},
-	{
-		key: 'warta',
-		name: 'Warta',
-		description: 'Surat kabar klasik, tekstur perkamen, dan foto sepia.',
-		load: () => import('../themes/warta/WartaTheme.svelte')
-	},
-	{
-		key: 'retro',
-		name: 'Retro',
-		description: 'Polaroid retro, merah diner, dan pola kotak klasik.',
-		load: () => import('../themes/retro/RetroTheme.svelte')
-	},
-	{
-		key: 'kristal',
-		name: 'Kristal',
-		description: 'Bingkai kristal, lapisan kaca, dan kilau lembut.',
-		load: () => import('../themes/kristal/KristalTheme.svelte')
-	},
-	{
-		key: 'amerta',
-		name: 'Amerta',
-		description: 'Potret sinematik hangat, detail tipis, dan cerita dalam album.',
-		load: () => import('../themes/amerta/AmertaTheme.svelte')
-	},
-	{
-		key: 'niskala',
-		name: 'Niskala',
-		description: 'Editorial gelap dengan potret penuh dan tipografi romantis.',
-		load: () => import('../themes/niskala/NiskalaTheme.svelte')
-	},
-	{
 		key: 'sakura',
 		name: 'Sakura',
 		description: 'Lanskap cat air, bunga sakura, dan warna merah muda lembut.',
@@ -462,6 +389,101 @@ export const weddingThemes = [
 		name: 'Floral Aster',
 		description: 'Dedaunan rustic, bunga kapas, dan tekstur linen bernuansa hangat.',
 		load: () => import('../themes/floral/AsterTheme.svelte')
+	},
+	{
+		key: 'elegan-1',
+		name: 'Elegan Anggun',
+		description: 'Suite alat tulis mewah: kertas linen, foil emas, monogram, dan kartu berlapis.',
+		load: () => import('../themes/elegan/anggun/AnggunTheme.svelte')
+	},
+	{
+		key: 'elegan-2',
+		name: 'Elegan Sutra',
+		description: 'Kain satin yang mengalir, untaian mutiara, dan nuansa mauve yang lembut.',
+		load: () => import('../themes/elegan/sutra/SutraTheme.svelte')
+	},
+	{
+		key: 'elegan-3',
+		name: 'Elegan Porselen',
+		description: 'Lukisan porselen biru-putih, lingkar piring bertepi emas, dan sulur halus.',
+		load: () => import('../themes/elegan/porselen/PorselenTheme.svelte')
+	},
+	{
+		key: 'islami-1',
+		name: 'Islami Sakinah',
+		description: 'Lengkung jendela berlapis kertas, hijau sage dan pasir yang tenang.',
+		load: () => import('../themes/islami/sakinah/SakinahTheme.svelte')
+	},
+	{
+		key: 'islami-2',
+		name: 'Islami Andalusia',
+		description: 'Gerbang lengkung tapal kuda, ubin zellige, dan pintu masyrabiyah.',
+		load: () => import('../themes/islami/andalusia/AndalusiaTheme.svelte')
+	},
+	{
+		key: 'islami-3',
+		name: 'Islami Hilal',
+		description: 'Langit malam, bulan sabit yang tumbuh, dan cahaya keemasan.',
+		load: () => import('../themes/islami/hilal/HilalTheme.svelte')
+	},
+	{
+		key: 'floral-1',
+		name: 'Floral Herbarium',
+		description:
+			'Herbarium bunga kering: lembar spesimen, selotip kertas, dan label tulisan tangan.',
+		load: () => import('../themes/puspa/herbarium/HerbariumTheme.svelte')
+	},
+	{
+		key: 'floral-2',
+		name: 'Floral Mekar',
+		description:
+			'Bunga potongan kertas berukuran besar dalam koral, kuning marigold, dan hijau tua.',
+		load: () => import('../themes/puspa/mekar/MekarTheme.svelte')
+	},
+	{
+		key: 'floral-3',
+		name: 'Floral Noir',
+		description:
+			'Lukisan still-life klasik: buket di kegelapan, cahaya dramatis, dan bingkai emas.',
+		load: () => import('../themes/puspa/noir/NoirTheme.svelte')
+	},
+	{
+		key: 'luxury-3',
+		name: 'Luxury Deco',
+		description:
+			'Art Deco hitam-emas: kipas sunburst, bingkai bertingkat, dan gerbang yang bergeser.',
+		load: () => import('../themes/mewah/deco/DecoTheme.svelte')
+	},
+	{
+		key: 'luxury-4',
+		name: 'Luxury Permata',
+		description: 'Kotak perhiasan beludru burgundy, permata berfaset, dan kilau champagne.',
+		load: () => import('../themes/mewah/permata/PermataTheme.svelte')
+	},
+	{
+		key: 'luxury-5',
+		name: 'Luxury Marmer',
+		description: 'Lempeng marmer putih dan hitam, huruf berukir, dan urat emas yang mengalir.',
+		load: () => import('../themes/mewah/marmer/MarmerTheme.svelte')
+	},
+	{
+		key: 'kreatif-1',
+		name: 'Kreatif Obrolan',
+		description: 'Undangan berupa obrolan: gelembung pesan, catatan suara, dan balasan RSVP.',
+		load: () => import('../themes/kreatif/obrolan/ObrolanTheme.svelte')
+	},
+	{
+		key: 'kreatif-2',
+		name: 'Kreatif Peta',
+		description:
+			'Peta ilustrasi: rute perjalanan berdua, pin kenangan, dan kompas menuju lokasi acara.',
+		load: () => import('../themes/kreatif/peta/PetaTheme.svelte')
+	},
+	{
+		key: 'kreatif-3',
+		name: 'Kreatif Cetak Biru',
+		description: 'Cetak biru arsitek: denah rumah kita, garis ukur, dan stempel pengesahan.',
+		load: () => import('../themes/kreatif/cetakbiru/CetakBiruTheme.svelte')
 	}
 ] satisfies WeddingThemeDefinition[];
 

@@ -1,0 +1,186 @@
+@font-face {
+	font-family: 'Nusantara Fraunces';
+	src: url('/fonts/nusantara/fraunces-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 300 600;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Oswald';
+	src: url('/fonts/nusantara/oswald-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Space Grotesk';
+	src: url('/fonts/nusantara/space-grotesk-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+}
+
+.nus-theme[data-region='dayak'] {
+	--n-bg: #f1e8da;
+	--n-bg-deep: #121010;
+	--n-surface: #fbf7f0;
+	--n-ink: #1a1412;
+	--n-accent: #b3261e;
+	--n-accent-2: #1e8a86;
+	--n-gold: #e8b41c;
+	--n-on-deep: #f2eadf;
+	--n-line: color-mix(in srgb, #121010 26%, transparent);
+	--n-cover-card: color-mix(in srgb, #121010 72%, transparent);
+	--n-display: 'Nusantara Fraunces', Georgia, serif;
+	--n-heading: 'Nusantara Oswald', 'Arial Narrow', sans-serif;
+	--n-sans: 'Nusantara Space Grotesk', system-ui, sans-serif;
+	--n-script: 'Nusantara Fraunces', Georgia, serif;
+	--n-radius: 0px;
+	--n-band-height: 34px;
+}
+.nus-theme[data-region='dayak']
+	:is(
+		.nus-eyebrow,
+		.nus-ceremony,
+		.nus-role,
+		.nus-cover-label,
+		.nus-hero-meaning,
+		.nus-story-date
+	) {
+	font-family: var(--n-heading);
+	font-weight: 500;
+}
+.nus-theme[data-region='dayak'] .nus-greeting {
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+.nus-theme[data-region='dayak']
+	:is(
+		.nus-cover-names,
+		.nus-hero-names,
+		.nus-heading h2,
+		.nus-person h3,
+		.nus-closing-names,
+		.nus-closing-phrase
+	) {
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+.nus-theme[data-region='dayak'] :is(.nus-amp, .nus-couple-amp) {
+	color: var(--n-gold);
+	font-weight: 300;
+}
+.nus-theme[data-region='dayak'] .nus-cover-card {
+	border-color: color-mix(in srgb, var(--n-gold) 70%, transparent);
+	box-shadow:
+		0 0 0 6px color-mix(in srgb, #121010 55%, transparent),
+		0 0 0 7px color-mix(in srgb, var(--n-gold) 55%, transparent),
+		0 40px 90px -30px rgb(0 0 0 / 0.7);
+}
+.nus-theme[data-region='dayak'] .nus-corner {
+	border-color: var(--n-gold);
+	border-width: 3px;
+}
+.nus-theme[data-region='dayak'] .nus-open {
+	color: #121010;
+}
+.nus-theme[data-region='dayak'] .nus-button.is-ghost {
+	border-color: #121010;
+	color: #121010;
+}
+.nus-theme[data-region='dayak'] .nus-button.is-ghost:hover {
+	background: var(--n-gold);
+}
+.nus-theme[data-region='dayak'] .nus-countdown > div {
+	border-color: var(--n-gold);
+	box-shadow: inset 0 -3px 0 var(--n-accent);
+}
+.nus-theme[data-region='dayak'] .nus-card {
+	box-shadow:
+		0 0 0 5px var(--n-surface),
+		0 0 0 6px var(--n-line),
+		0 28px 60px -36px rgb(18 16 16 / 0.7);
+}
+
+/* Frame: talawang shield crowned with hornbill feathers */
+.dy-frame-defs {
+	position: absolute;
+}
+.dy-frame-photo {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background: #2a1e18;
+}
+.dy-frame-rim {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+.dy-frame-crest {
+	position: absolute;
+	top: -50px;
+	left: 50%;
+	width: 84px;
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+.dy-frame-tassel {
+	position: absolute;
+	bottom: -40px;
+	left: 50%;
+	width: 18px;
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+.dy-frame[data-kind='portrait'] {
+	margin-top: 1.6rem;
+	margin-bottom: 2.6rem;
+	filter: drop-shadow(0 22px 26px rgb(18 16 16 / 0.28));
+}
+.dy-frame-photo.is-panel {
+	inset: 0;
+	border: 14px solid #121010;
+	outline: 2px solid var(--n-gold);
+	outline-offset: -8px;
+	background-color: #121010;
+}
+.dy-frame[data-kind='story'] {
+	padding: 0;
+	background:
+		radial-gradient(circle, #e8b41c 2px, transparent 2.6px) 0 0 / 11px 11px,
+		#121010;
+}
+.dy-frame[data-kind='story'] .dy-frame-photo.is-panel {
+	inset: 11px;
+	border: 2px solid #b3261e;
+	outline: 1px solid #f2eadf;
+	outline-offset: 3px;
+}
+.dy-frame-corner {
+	position: absolute;
+	width: 38px;
+	height: 38px;
+}
+.dy-frame-corner.is-tl {
+	top: -12px;
+	left: -12px;
+}
+.dy-frame-corner.is-tr {
+	top: -12px;
+	right: -12px;
+	transform: scaleX(-1);
+}
+.dy-frame-corner.is-bl {
+	bottom: -12px;
+	left: -12px;
+	transform: scaleY(-1);
+}
+.dy-frame-corner.is-br {
+	right: -12px;
+	bottom: -12px;
+	transform: scale(-1);
+}

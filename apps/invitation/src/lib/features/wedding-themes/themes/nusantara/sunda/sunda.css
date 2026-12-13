@@ -1,0 +1,216 @@
+@font-face {
+	font-family: 'Nusantara Playfair Display';
+	src: url('/fonts/nusantara/playfair-display-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Playfair Display';
+	src: url('/fonts/nusantara/playfair-display-latin-italic.woff2') format('woff2');
+	font-style: italic;
+	font-weight: 400 600;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Alex Brush';
+	src: url('/fonts/nusantara/alex-brush-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Poppins';
+	src: url('/fonts/nusantara/poppins-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Poppins';
+	src: url('/fonts/nusantara/poppins-latin-semibold.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 500 600;
+	font-display: swap;
+}
+
+.nus-theme[data-region='sunda'] {
+	--n-bg: #f6f1e4;
+	--n-bg-deep: #1f3a26;
+	--n-surface: #fdfaf1;
+	--n-ink: #1f2e22;
+	--n-accent: #4f7a3a;
+	--n-accent-2: #c9a35a;
+	--n-gold: #d8b25a;
+	--n-on-deep: #f6f1e4;
+	--n-line: color-mix(in srgb, #c9a35a 55%, transparent);
+	--n-display: 'Nusantara Playfair Display', Georgia, serif;
+	--n-heading: 'Nusantara Playfair Display', Georgia, serif;
+	--n-sans: 'Nusantara Poppins', system-ui, sans-serif;
+	--n-script: 'Nusantara Alex Brush', cursive;
+	--n-radius: 10px;
+	--n-band-height: 34px;
+	--n-hero-lift: 20svh;
+	--n-cover-card: color-mix(in srgb, #16301e 64%, transparent);
+	font-size: 15px;
+}
+.nus-theme[data-region='sunda'] .nus-greeting {
+	font-style: italic;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+}
+.nus-theme[data-region='sunda'] .nus-cover .nus-greeting {
+	font-size: clamp(1.5rem, 4vw, 1.9rem);
+}
+.nus-theme[data-region='sunda']
+	:is(.nus-cover-names, .nus-hero-names, .nus-heading h2, .nus-person h3, .nus-closing-names) {
+	font-weight: 500;
+}
+.nus-theme[data-region='sunda'] .nus-amp {
+	font-size: 0.9em;
+	line-height: 1.1;
+}
+.nus-theme[data-region='sunda'] .nus-couple-amp {
+	font-size: clamp(4.4rem, 10vw, 6.6rem);
+}
+.nus-theme[data-region='sunda'] .nus-cover-names {
+	gap: 0.1em;
+}
+.nus-theme[data-region='sunda'] .nus-heading h2 {
+	font-style: italic;
+}
+.nus-theme[data-region='sunda'] .nus-open {
+	border-radius: 999px;
+}
+
+/* Frame: round arch with a siger crest; stories in a lashed bamboo frame */
+.sd-frame-defs {
+	position: absolute;
+}
+.sd-frame-photo {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background: #2a4a32;
+}
+.sd-frame-line {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+.sd-frame-line path {
+	fill: none;
+	stroke: var(--n-gold);
+	stroke-width: 2.5;
+	vector-effect: non-scaling-stroke;
+}
+.sd-frame-line.is-outer {
+	inset: -11px;
+	width: calc(100% + 22px);
+	height: calc(100% + 22px);
+}
+.sd-frame-line.is-outer path {
+	stroke: var(--n-accent);
+	stroke-width: 1.2;
+}
+.sd-frame-crest {
+	position: absolute;
+	top: -58px;
+	left: 50%;
+	width: 92px;
+	transform: translateX(-50%);
+}
+.sd-frame[data-kind='portrait']::after {
+	position: absolute;
+	right: -16px;
+	bottom: -16px;
+	left: -16px;
+	height: 6px;
+	border-radius: 3px;
+	background: repeating-linear-gradient(
+		90deg,
+		#c9a35a 0 22px,
+		#7a5a26 22px 24px,
+		#e9d39a 24px 25px,
+		#c9a35a 25px 46px
+	);
+	box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.2);
+	content: '';
+}
+.sd-frame-photo.is-panel {
+	inset: 10px;
+	border-radius: 2px;
+}
+.sd-pole {
+	position: absolute;
+	border-radius: 7px;
+	box-shadow: 0 4px 10px -4px rgb(31 58 38 / 0.5);
+}
+.sd-pole.is-top,
+.sd-pole.is-bottom {
+	right: -14px;
+	left: -14px;
+	height: 13px;
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 64px,
+			#6e5222 64px 66px,
+			#f1dca6 66px 67px,
+			transparent 67px 110px
+		),
+		linear-gradient(180deg, #7a5a26, #e6c983 32%, #c9a35a 58%, #7a5a26);
+}
+.sd-pole.is-top {
+	top: -2px;
+}
+.sd-pole.is-bottom {
+	bottom: -2px;
+	background-position: 40px 0;
+}
+.sd-pole.is-left,
+.sd-pole.is-right {
+	top: -14px;
+	bottom: -14px;
+	width: 13px;
+	background:
+		repeating-linear-gradient(
+			180deg,
+			transparent 0 70px,
+			#6e5222 70px 72px,
+			#f1dca6 72px 73px,
+			transparent 73px 118px
+		),
+		linear-gradient(90deg, #7a5a26, #e6c983 32%, #c9a35a 58%, #7a5a26);
+}
+.sd-pole.is-left {
+	left: -2px;
+}
+.sd-pole.is-right {
+	right: -2px;
+	background-position: 0 30px;
+}
+.sd-lashing {
+	position: absolute;
+	z-index: 1;
+	width: 22px;
+	height: 22px;
+}
+.sd-lashing.is-tl {
+	top: -6px;
+	left: -6px;
+}
+.sd-lashing.is-tr {
+	top: -6px;
+	right: -6px;
+}
+.sd-lashing.is-bl {
+	bottom: -6px;
+	left: -6px;
+}
+.sd-lashing.is-br {
+	right: -6px;
+	bottom: -6px;
+}

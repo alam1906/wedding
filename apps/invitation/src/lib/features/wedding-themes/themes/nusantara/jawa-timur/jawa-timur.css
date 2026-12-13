@@ -1,0 +1,169 @@
+@font-face {
+	font-family: 'Nusantara Cinzel Decorative';
+	src: url('/fonts/nusantara/cinzel-decorative-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Cinzel';
+	src: url('/fonts/nusantara/cinzel-latin.woff2') format('woff2');
+	font-weight: 400 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Cormorant Garamond';
+	src: url('/fonts/nusantara/cormorant-garamond-latin-italic.woff2') format('woff2');
+	font-style: italic;
+	font-weight: 400 600;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Jost';
+	src: url('/fonts/nusantara/jost-latin.woff2') format('woff2');
+	font-weight: 400 600;
+	font-display: swap;
+}
+
+.nus-theme[data-region='jawa-timur'] {
+	--n-bg: #f4e4d2;
+	--n-bg-deep: #1f1210;
+	--n-surface: #fcf3e8;
+	--n-ink: #2b150e;
+	--n-accent: #a64b2a;
+	--n-accent-2: #12504f;
+	--n-gold: #d9a441;
+	--n-on-deep: #f8e6cf;
+	--n-line: color-mix(in srgb, #a64b2a 45%, transparent);
+	--n-display: 'Nusantara Cinzel', 'Trajan Pro', Georgia, serif;
+	--n-heading: 'Nusantara Cinzel Decorative', 'Nusantara Cinzel', Georgia, serif;
+	--n-sans: 'Nusantara Jost', system-ui, sans-serif;
+	--n-script: 'Nusantara Cinzel Decorative', Georgia, serif;
+	--n-radius: 0;
+	--n-band-height: 34px;
+	--n-cover-card: color-mix(in srgb, #1f1210 66%, transparent);
+}
+.nus-theme[data-region='jawa-timur']
+	:is(.nus-cover-names, .nus-hero-names, .nus-closing-names, .nus-person h3) {
+	letter-spacing: 0.04em;
+}
+.nus-theme[data-region='jawa-timur'] .nus-cover-names {
+	font-size: clamp(2.4rem, 8vw, 3.9rem);
+}
+.nus-theme[data-region='jawa-timur'] .nus-hero-names {
+	font-size: clamp(2.6rem, 8.6vw, 5.2rem);
+}
+.nus-theme[data-region='jawa-timur'] .nus-heading h2 {
+	font-size: clamp(2.1rem, 5.6vw, 3.3rem);
+	letter-spacing: 0.03em;
+}
+.nus-theme[data-region='jawa-timur'] .nus-greeting {
+	letter-spacing: 0.08em;
+}
+.nus-theme[data-region='jawa-timur'] .nus-quote {
+	font-family: 'Nusantara Cormorant Garamond', Georgia, serif;
+	font-size: clamp(1.2rem, 2.7vw, 1.45rem);
+}
+.nus-theme[data-region='jawa-timur'] .nus-frame[data-kind='portrait'] {
+	margin-bottom: 2.1rem;
+}
+
+.nus-theme[data-region='jawa-timur']
+	.nus-hero-copy
+	:is(.nus-greeting, .nus-hero-meaning, .nus-cover-date) {
+	text-shadow:
+		0 0 3px rgb(30 8 4 / 0.9),
+		0 1px 18px rgb(30 8 4 / 0.9);
+}
+/* The Surya blazes behind the hero copy: deepen the shade at its centre. */
+.nus-theme[data-region='jawa-timur'] .nus-hero-shade {
+	background:
+		radial-gradient(ellipse 46% 34% at 50% 50%, rgb(31 18 16 / 0.72), transparent 80%),
+		linear-gradient(180deg, transparent 60%, rgb(31 18 16 / 0.65));
+}
+
+/* Frame: stepped paduraksa outline in brick with a Surya crest */
+.jtm-frame-defs {
+	position: absolute;
+}
+.jtm-frame-photo {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background: #5e2715;
+}
+.jtm-frame-line {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+.jtm-frame-line :is(path, rect) {
+	fill: none;
+	stroke: var(--n-gold);
+	stroke-width: 2;
+	vector-effect: non-scaling-stroke;
+}
+.jtm-frame-line.is-brick {
+	inset: -11px;
+	width: calc(100% + 22px);
+	height: calc(100% + 22px);
+}
+.jtm-frame-line.is-brick :is(path, rect) {
+	stroke: #5e2715;
+	stroke-width: 9;
+}
+.jtm-frame-line.is-brick .is-course {
+	stroke: #a64b2a;
+	stroke-dasharray: 14 2.5;
+}
+.jtm-frame-line.is-outer {
+	inset: -18px;
+	width: calc(100% + 36px);
+	height: calc(100% + 36px);
+}
+.jtm-frame-line.is-outer path {
+	stroke-width: 1.2;
+}
+.jtm-frame-crest {
+	position: absolute;
+	top: -52px;
+	left: 50%;
+	width: 58px;
+	transform: translateX(-50%);
+}
+.jtm-frame[data-kind='portrait']::after {
+	position: absolute;
+	right: -26px;
+	bottom: -22px;
+	left: -26px;
+	height: 9px;
+	border-top: 2px solid var(--n-gold);
+	background: #7a3420;
+	content: '';
+}
+.jtm-frame-photo.is-panel {
+	border: 1px solid var(--n-gold);
+}
+.jtm-frame-corner {
+	position: absolute;
+	width: 30px;
+	height: 30px;
+}
+.jtm-frame-corner.is-tl {
+	top: -26px;
+	left: -26px;
+}
+.jtm-frame-corner.is-tr {
+	top: -26px;
+	right: -26px;
+}
+.jtm-frame-corner.is-bl {
+	bottom: -26px;
+	left: -26px;
+}
+.jtm-frame-corner.is-br {
+	right: -26px;
+	bottom: -26px;
+}

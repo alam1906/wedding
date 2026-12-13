@@ -96,48 +96,57 @@
 	const themes = [
 		{
 			key: 'neubrutalism-1',
-			name: 'Neobrutalism Romantic',
-			description: 'Coral dan kuning hangat dengan hard shadow.'
+			name: 'Neobrutalism Bento',
+			description: 'Kotak bento warna primer, border tebal, dan tombol yang terasa bisa ditekan.'
 		},
 		{
 			key: 'neubrutalism-2',
-			name: 'Neobrutalism Elegant',
-			description: 'Ungu formal dan pink dalam komposisi grafis berkelas.'
+			name: 'Neobrutalism Desktop',
+			description: 'Undangan berwujud desktop retro: jendela, ikon folder, dan pop-up yang seru.'
 		},
 		{
 			key: 'neubrutalism-3',
-			name: 'Neobrutalism Fresh',
-			description: 'Toska dan orange segar dengan kontras tinggi.'
+			name: 'Neobrutalism Poster',
+			description:
+				'Poster konser dan tiket masuk: biru langit, merah tomat, dan stiker hijau limau.'
 		},
 		{
 			key: 'playful-1',
-			name: 'Playful Romantic',
-			description: 'Pink romantis dan kuning hangat dengan bentuk organik.'
+			name: 'Playful Pop',
+			description: 'Pastel permen yang memantul: blob kenyal, stiker lucu, dan ledakan confetti.'
 		},
 		{
 			key: 'playful-2',
-			name: 'Playful Elegant',
-			description: 'Lavender elegan dan cyan dalam suasana dreamy.'
+			name: 'Playful Doodle',
+			description: 'Coretan tangan di buku gambar: krayon, selotip washi, dan doodle yang bergerak.'
 		},
 		{
 			key: 'playful-3',
-			name: 'Playful Fresh',
-			description: 'Hijau mint dan coral dengan suasana segar yang ceria.'
+			name: 'Playful Groovy',
+			description: 'Retro 70-an yang ceria: garis bergelombang, bunga daisy, dan pelangi hangat.'
 		},
 		{
 			key: '3d-design-1',
-			name: '3D Romantic',
-			description: 'Pink hangat dan orange lembut dengan kedalaman tiga dimensi.'
+			name: '3D Origami',
+			description:
+				'Amplop kertas yang terbuka dalam 3D, bangau origami, dan polaroid di tali jemuran.'
 		},
 		{
 			key: '3d-design-2',
-			name: '3D Elegant',
-			description: 'Ungu gelap dan biru bercahaya dalam komposisi mewah.'
+			name: '3D Samudra',
+			description:
+				'Dunia bawah laut 3D: kerang mutiara terbuka, ubur-ubur bercahaya, dan foto dalam gelembung.'
 		},
 		{
 			key: '3d-design-3',
-			name: '3D Fresh',
-			description: 'Biru cerah dan mint dengan kedalaman modern yang ringan.'
+			name: '3D Fajar',
+			description: 'Balon udara di atas lautan awan saat fajar, terbang naik mengikuti gulir.'
+		},
+		{
+			key: 'semesta',
+			name: 'Semesta 3D',
+			description:
+				'Cincin emas bertaut di galaksi Three.js, kelopak melayang, dan galeri foto 3D yang berputar.'
 		},
 		{
 			key: 'nocturne',
@@ -147,7 +156,8 @@
 		{
 			key: 'kinetika',
 			name: 'Buku Kita',
-			description: 'Sampul buku yang terbuka dan halaman undangan yang dapat dibalik.'
+			description:
+				'Novel bersampul kain: sampul yang terbuka, bab demi bab, pita pembatas, dan kartu pinjam perpustakaan.'
 		},
 		{
 			key: 'anomali',
@@ -233,61 +243,6 @@
 			description: 'Album vinil, tipografi tegas, dan aksen jingga.'
 		},
 		{
-			key: 'jelajah',
-			name: 'Jelajah',
-			description: 'Tiket perjalanan dengan biru navy dan detail airmail.'
-		},
-		{
-			key: 'folio',
-			name: 'Folio',
-			description: 'Editorial hitam putih dengan tipografi kontras.'
-		},
-		{
-			key: 'pusaka',
-			name: 'Pusaka',
-			description: 'Galeri klasik dengan bingkai antik dan kuningan.'
-		},
-		{
-			key: 'sinema',
-			name: 'Sinema',
-			description: 'Nuansa sinematik dengan bingkai film dan aksen merah.'
-		},
-		{
-			key: 'adikara',
-			name: 'Adikara',
-			description: 'Undangan kerajaan burgundy dengan segel emas.'
-		},
-		{
-			key: 'komika',
-			name: 'Komika',
-			description: 'Panel komik, halftone, dan warna pop yang ekspresif.'
-		},
-		{
-			key: 'warta',
-			name: 'Warta',
-			description: 'Surat kabar klasik, tekstur perkamen, dan foto sepia.'
-		},
-		{
-			key: 'retro',
-			name: 'Retro',
-			description: 'Polaroid retro, merah diner, dan pola kotak klasik.'
-		},
-		{
-			key: 'kristal',
-			name: 'Kristal',
-			description: 'Bingkai kristal, lapisan kaca, dan kilau lembut.'
-		},
-		{
-			key: 'amerta',
-			name: 'Amerta',
-			description: 'Potret sinematik hangat, detail tipis, dan cerita dalam album.'
-		},
-		{
-			key: 'niskala',
-			name: 'Niskala',
-			description: 'Editorial gelap dengan potret penuh dan tipografi romantis.'
-		},
-		{
 			key: 'sakura',
 			name: 'Sakura',
 			description: 'Lanskap cat air, bunga sakura, dan warna merah muda lembut.'
@@ -328,94 +283,161 @@
 			description: 'Dedaunan rustic, bunga kapas, dan tekstur linen bernuansa hangat.'
 		},
 		{
+			key: 'elegan-1',
+			name: 'Elegan Anggun',
+			description: 'Suite alat tulis mewah: kertas linen, foil emas, monogram, dan kartu berlapis.'
+		},
+		{
+			key: 'elegan-2',
+			name: 'Elegan Sutra',
+			description: 'Kain satin yang mengalir, untaian mutiara, dan nuansa mauve yang lembut.'
+		},
+		{
+			key: 'elegan-3',
+			name: 'Elegan Porselen',
+			description: 'Lukisan porselen biru-putih, lingkar piring bertepi emas, dan sulur halus.'
+		},
+		{
+			key: 'islami-1',
+			name: 'Islami Sakinah',
+			description: 'Lengkung jendela berlapis kertas, hijau sage dan pasir yang tenang.'
+		},
+		{
+			key: 'islami-2',
+			name: 'Islami Andalusia',
+			description: 'Gerbang lengkung tapal kuda, ubin zellige, dan pintu masyrabiyah.'
+		},
+		{
+			key: 'islami-3',
+			name: 'Islami Hilal',
+			description: 'Langit malam, bulan sabit yang tumbuh, dan cahaya keemasan.'
+		},
+		{
+			key: 'floral-1',
+			name: 'Floral Herbarium',
+			description:
+				'Herbarium bunga kering: lembar spesimen, selotip kertas, dan label tulisan tangan.'
+		},
+		{
+			key: 'floral-2',
+			name: 'Floral Mekar',
+			description:
+				'Bunga potongan kertas berukuran besar dalam koral, kuning marigold, dan hijau tua.'
+		},
+		{
+			key: 'floral-3',
+			name: 'Floral Noir',
+			description:
+				'Lukisan still-life klasik: buket di kegelapan, cahaya dramatis, dan bingkai emas.'
+		},
+		{
+			key: 'luxury-3',
+			name: 'Luxury Deco',
+			description:
+				'Art Deco hitam-emas: kipas sunburst, bingkai bertingkat, dan gerbang yang bergeser.'
+		},
+		{
+			key: 'luxury-4',
+			name: 'Luxury Permata',
+			description: 'Kotak perhiasan beludru burgundy, permata berfaset, dan kilau champagne.'
+		},
+		{
+			key: 'luxury-5',
+			name: 'Luxury Marmer',
+			description: 'Lempeng marmer putih dan hitam, huruf berukir, dan urat emas yang mengalir.'
+		},
+		{
+			key: 'kreatif-1',
+			name: 'Kreatif Obrolan',
+			description: 'Undangan berupa obrolan: gelembung pesan, catatan suara, dan balasan RSVP.'
+		},
+		{
+			key: 'kreatif-2',
+			name: 'Kreatif Peta',
+			description:
+				'Peta ilustrasi: rute perjalanan berdua, pin kenangan, dan kompas menuju lokasi acara.'
+		},
+		{
+			key: 'kreatif-3',
+			name: 'Kreatif Cetak Biru',
+			description: 'Cetak biru arsitek: denah rumah kita, garis ukur, dan stempel pengesahan.'
+		},
+		{
 			key: 'minimalist-1',
-			name: 'minimalist-1',
-			description: 'Foto bersudut potong, nuansa biru lembut, dan tipografi kaligrafi.'
+			name: 'Minimalist Galeri',
+			description: 'Pameran seni yang tenang: dinding putih, foto berbingkai, dan label karya.'
 		},
 		{
 			key: 'minimalist-2',
-			name: 'minimalist-2',
-			description: 'Kertas ivory, dedaunan monstera, dan tipografi serif hijau sage.'
+			name: 'Minimalist Ma',
+			description:
+				'Ketenangan Japandi: kertas washi, lingkaran tinta ensō, dan ruang kosong yang lapang.'
 		},
 		{
 			key: 'minimalist-3',
-			name: 'minimalist-3',
-			description: 'Komposisi editorial putih, huruf tegas, dan aksen aprikot.'
-		},
-		{
-			key: 'minimalist-4',
-			name: 'minimalist-4',
-			description: 'Bingkai lengkung asimetris, serif klasik, dan susunan tanggal vertikal.'
-		},
-		{
-			key: 'minimalist-5',
-			name: 'minimalist-5',
-			description: 'Fotografi monokrom gelap, tipografi ringan, dan garis minimal.'
-		},
-		{
-			key: 'minimalist-6',
-			name: 'minimalist-6',
-			description: 'Sampul foto hangat dengan potret besar yang disusun berselang.'
-		},
-		{
-			key: 'minimalist-7',
-			name: 'minimalist-7',
-			description: 'Judul vertikal, foto asimetris, dan bidang hitam putih.'
+			name: 'Minimalist Garis',
+			description:
+				'Satu goresan garis yang menggambar kisah kalian, putih kapur di atas latar gelap.'
 		},
 		{
 			key: 'sumatera-utara',
 			name: 'Sumatera Utara',
-			description: 'Rumah Bolon, tenun ulos, dan nuansa merah marun dengan aksen emas.'
+			description:
+				'Batak Toba: ukiran gorga merah-hitam-putih, Rumah Bolon, dan tirai ulos di tepi Danau Toba.'
 		},
 		{
 			key: 'sulawesi-selatan',
 			name: 'Sulawesi Selatan',
-			description: 'Rumah panggung Bugis, bingkai oval, dan warna hijau zamrud.'
+			description:
+				'Bugis-Makassar: kapal Pinisi saat senja, sarung lipa sabbe, dan motif bunga parenreng.'
 		},
 		{
 			key: 'sumatera-barat',
 			name: 'Sumatera Barat',
-			description: 'Rumah Gadang dan bingkai lengkung dalam nuansa burgundy dan emas.'
+			description: 'Minangkabau: Rumah Gadang bergonjong, songket emas, dan mahkota suntiang.'
 		},
 		{
 			key: 'jakarta',
 			name: 'Jakarta',
-			description: 'Monas, ukiran klasik, dan palet terakota yang hangat.'
+			description:
+				'Betawi: ondel-ondel, lisplang gigi balang, kembang kelapa, dan pantun palang pintu.'
 		},
 		{
 			key: 'jawa-barat',
 			name: 'Jawa Barat',
-			description: 'Rumah Julang Ngapak dan lanskap hijau dengan bingkai gading.'
+			description:
+				'Cirebon: awan Mega Mendung dan gapura bata merah berhias piring porselen keraton.'
 		},
 		{
 			key: 'jawa-tengah',
 			name: 'Jawa Tengah',
-			description: 'Gunungan wayang, lanskap sepia, dan bingkai emas klasik.'
+			description:
+				'Keraton Jawa: gunungan wayang, batik truntum, gebyok kayu jati, dan ronce melati.'
 		},
 		{
 			key: 'jawa-timur',
 			name: 'Jawa Timur',
-			description: 'Foto penuh dengan gunungan di sisi dan nuansa merah marun.'
+			description: 'Majapahit: gapura bata merah, Surya Majapahit, dan kipas bulu merak Reog.'
 		},
 		{
 			key: 'bali',
 			name: 'Bali',
-			description: 'Meru, penjor, dan bingkai emas dalam nuansa biru porselen.'
+			description: 'Bali: candi bentar, penjor melengkung, bunga kamboja, dan kain poleng.'
 		},
 		{
 			key: 'sunda',
 			name: 'Sunda',
-			description: 'Rumah Sunda, bingkai perak, dan gradasi biru dengan aksen merah muda.'
+			description: 'Sunda Priangan: siger emas, kujang, anyaman bilik bambu, dan sawah berundak.'
 		},
 		{
 			key: 'dayak',
 			name: 'Dayak',
-			description: 'Talawang berornamen, potret oval, dan merah anggur dengan emas.'
+			description: 'Dayak: burung enggang, batang garing, perisai talawang, dan warna manik-manik.'
 		},
 		{
 			key: 'banjar',
 			name: 'Banjar',
-			description: 'Rumah Bubungan Tinggi, tekstur hangat, dan warna emas kecokelatan.'
+			description: 'Banjar: Rumah Bubungan Tinggi, jukung pasar terapung, dan kain sasirangan.'
 		},
 		{
 			key: 'overlay-shadow-1',

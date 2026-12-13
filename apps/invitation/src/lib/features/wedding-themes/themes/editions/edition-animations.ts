@@ -17,8 +17,6 @@ export type EditionMotion = {
 
 export function mountEditionAnimations(root: HTMLElement, theme: EditionKey): EditionMotion {
 	const floral = root.classList.contains('edition-floral');
-	const minimalist = root.classList.contains('edition-minimalist');
-	const adat = root.classList.contains('edition-adat');
 	const overlayShadow = root.classList.contains('edition-overlay-shadow');
 	const occasion = root.classList.contains('edition-occasion');
 	let disposed = false;
@@ -112,14 +110,6 @@ export function mountEditionAnimations(root: HTMLElement, theme: EditionKey): Ed
 								ease: 'sine.inOut'
 							})
 						);
-						const leaf = root.querySelector('.minimal-cover-leaf');
-						const leafBreeze = leaf
-							? gsap.fromTo(
-									leaf,
-									{ rotation: -1 },
-									{ rotation: 1.2, duration: 6, repeat: -1, yoyo: true, ease: 'sine.inOut' }
-								)
-							: undefined;
 						const floralBreeze = floral
 							? Array.from(
 									root.querySelectorAll<HTMLElement>('.edition-cover [data-floral-spray]')
@@ -167,7 +157,6 @@ export function mountEditionAnimations(root: HTMLElement, theme: EditionKey): Ed
 							});
 						pauseAmbient = () => {
 							ambient?.paused(document.hidden);
-							leafBreeze?.paused(document.hidden || opened);
 							petalDrift.forEach((animation) => animation.paused(document.hidden));
 							floralBreeze.forEach((animation) => animation.paused(document.hidden || opened));
 							shadowBreeze.forEach((animation) => animation.paused(document.hidden || opened));
@@ -200,66 +189,6 @@ export function mountEditionAnimations(root: HTMLElement, theme: EditionKey): Ed
 												0.2
 											)
 								: undefined;
-						if (minimalist && intro) {
-							const art = root.querySelector('.minimal-cover-art img');
-							if (art)
-								intro.from(
-									art,
-									{ scale: 1.06, duration: 2, ease: 'power2.out', clearProps: 'transform' },
-									0
-								);
-							if (leaf)
-								intro.from(
-									leaf,
-									{
-										autoAlpha: 0,
-										xPercent: 8,
-										duration: 1.8,
-										ease: 'power2.out',
-										clearProps: 'opacity,visibility'
-									},
-									0
-								);
-						}
-						if (adat && intro) {
-							const emblem = root.querySelector('.adat-cover-emblem img');
-							if (emblem)
-								intro.from(
-									emblem,
-									{
-										y: 12,
-										scale: 0.94,
-										duration: 1.7,
-										ease: 'power2.out',
-										clearProps: 'transform'
-									},
-									0.1
-								);
-							intro.from(
-								'.adat-cover-scenery img',
-								{
-									scale: 1.045,
-									duration: 2.4,
-									ease: 'sine.out',
-									clearProps: 'transform'
-								},
-								0
-							);
-							const sides = root.querySelectorAll('.adat-cover-sides img');
-							if (sides.length)
-								intro.from(
-									sides,
-									{
-										y: 32,
-										autoAlpha: 0,
-										duration: 1.8,
-										stagger: 0.12,
-										ease: 'power2.out',
-										clearProps: 'transform,opacity,visibility'
-									},
-									0.1
-								);
-						}
 						if (overlayShadow && intro) {
 							const print = root.querySelector('.edition-cover .overlay-scene-photo');
 							if (print)
@@ -331,69 +260,6 @@ export function mountEditionAnimations(root: HTMLElement, theme: EditionKey): Ed
 										});
 									});
 							}
-							if (adat) {
-								root.querySelectorAll<HTMLElement>('[data-adat-ornament]').forEach((ornament) => {
-									gsap.fromTo(
-										ornament,
-										{ y: -12 },
-										{
-											y: 12,
-											ease: 'none',
-											scrollTrigger: {
-												trigger: ornament.parentElement,
-												start: 'top bottom',
-												end: 'bottom top',
-												scrub: 1
-											}
-										}
-									);
-								});
-								root.querySelectorAll<HTMLElement>('.adat-frame-ornament').forEach((frame) => {
-									gsap.from(frame, {
-										autoAlpha: 0,
-										duration: 1.5,
-										ease: 'sine.out',
-										clearProps: 'opacity,visibility',
-										scrollTrigger: { trigger: frame, start: 'top 94%', once: true }
-									});
-								});
-							}
-							if (minimalist) {
-								root
-									.querySelectorAll<HTMLElement>(
-										'.edition-portrait img, .edition-stories-cards .edition-story-photo img'
-									)
-									.forEach((frame) => {
-										gsap.fromTo(
-											frame,
-											{ clipPath: 'inset(0 0 100% 0)' },
-											{
-												clipPath: 'inset(0 0 0% 0)',
-												duration: 1.35,
-												ease: 'power3.inOut',
-												clearProps: 'clipPath',
-												scrollTrigger: { trigger: frame, start: 'top 92%', once: true }
-											}
-										);
-									});
-								const botanical = root.querySelector('.minimal-section-leaf');
-								if (botanical)
-									gsap.fromTo(
-										botanical,
-										{ yPercent: -8, rotation: -3 },
-										{
-											yPercent: 8,
-											rotation: 3,
-											ease: 'none',
-											scrollTrigger: {
-												trigger: botanical.closest('section'),
-												start: 'top bottom',
-												end: 'bottom top',
-												scrub: 1
-											}
-										}
-									);
-							}
 							if (floral) {
 								root
 									.querySelectorAll<HTMLElement>('.edition-content [data-floral-spray]')
@@ -420,7 +286,6 @@ export function mountEditionAnimations(root: HTMLElement, theme: EditionKey): Ed
 									? '.edition-section > .edition-container, .edition-quote, .edition-response, .edition-wishes-card, .edition-footer-card'
 									: '[data-edition-reveal]';
 							root.querySelectorAll<HTMLElement>(revealSelector).forEach((element, index) => {
-								const playful = theme === 'komika' || theme === 'retro';
 								gsap.from(element, {
 									y: theme === 'swarna' ? 18 : 28,
 									x:
@@ -430,17 +295,17 @@ export function mountEditionAnimations(root: HTMLElement, theme: EditionKey): Ed
 												: -18
 											: 0,
 									rotation:
-										(theme === 'cendana' || playful) && element.classList.contains('edition-person')
+										theme === 'cendana' && element.classList.contains('edition-person')
 											? index % 2
 												? 4
 												: -4
 											: 0,
 									rotationX: theme === 'lentera' ? 5 : 0,
 									transformPerspective: theme === 'lentera' ? 900 : 0,
-									scale: playful ? 0.96 : theme === 'zamrud' ? 0.97 : 1,
+									scale: theme === 'zamrud' ? 0.97 : 1,
 									autoAlpha: 0,
 									duration: 1,
-									ease: playful ? 'back.out(1.1)' : 'power2.out',
+									ease: 'power2.out',
 									clearProps: 'transform,opacity,visibility',
 									scrollTrigger: { trigger: element, start: 'top 93%', once: true }
 								});
@@ -457,22 +322,6 @@ export function mountEditionAnimations(root: HTMLElement, theme: EditionKey): Ed
 										scrub: 0.8
 									}
 								});
-							if (
-								theme === 'folio' ||
-								theme === 'sinema' ||
-								theme === 'pusaka' ||
-								theme === 'kristal'
-							) {
-								const heroPhoto = root.querySelector('.edition-hero-media img');
-								if (heroPhoto)
-									gsap.from(heroPhoto, {
-										scale: 1.09,
-										duration: 1.8,
-										ease: 'power2.out',
-										clearProps: 'transform',
-										scrollTrigger: { trigger: heroPhoto, start: 'top 90%', once: true }
-									});
-							}
 							root.querySelectorAll<HTMLElement>('.edition-portrait img').forEach((portrait) => {
 								gsap.from(portrait, {
 									scale: 1.08,
@@ -482,9 +331,7 @@ export function mountEditionAnimations(root: HTMLElement, theme: EditionKey): Ed
 									scrollTrigger: { trigger: portrait, start: 'top 90%', once: true }
 								});
 							});
-							const hero = root.querySelector(
-								'.edition-hero-landscape .edition-hero-media img, .edition-hero-vignette .edition-hero-media img, .edition-hero-portrait .edition-hero-media img'
-							);
+							const hero = root.querySelector('.edition-hero-landscape .edition-hero-media img');
 							if (hero)
 								gsap.fromTo(
 									hero,
@@ -585,89 +432,6 @@ export function mountEditionAnimations(root: HTMLElement, theme: EditionKey): Ed
 											0.3
 										);
 									}
-								} else if (adat) {
-									opening.to('.edition-cover-card', {
-										y: -22,
-										autoAlpha: 0,
-										duration: 0.55,
-										ease: 'power2.inOut'
-									});
-									if (theme === 'sumatera-utara') {
-										opening
-											.to(
-												'.adat-envelope span:first-child',
-												{ xPercent: -105, duration: 1.2, ease: 'power3.inOut' },
-												0.1
-											)
-											.to(
-												'.adat-envelope span:last-child',
-												{ xPercent: 105, duration: 1.2, ease: 'power3.inOut' },
-												0.1
-											)
-											.to(
-												'.adat-ulos',
-												{ yPercent: -100, duration: 1.1, ease: 'power3.inOut' },
-												0.1
-											);
-									} else if (theme === 'jawa-timur') {
-										opening
-											.to(
-												'.adat-side-left',
-												{ xPercent: -65, duration: 1.25, ease: 'power3.inOut' },
-												0
-											)
-											.to(
-												'.adat-side-right',
-												{ xPercent: 65, duration: 1.25, ease: 'power3.inOut' },
-												0
-											);
-									} else {
-										opening.to(
-											'.adat-cover-panel',
-											{ yPercent: -8, autoAlpha: 0, duration: 1.1, ease: 'power2.inOut' },
-											0.15
-										);
-									}
-									opening
-										.to(
-											'.adat-cover-scenery img',
-											{ scale: 1.05, duration: 1.3, ease: 'sine.inOut' },
-											0
-										)
-										.to(
-											'.edition-cover',
-											{ autoAlpha: 0, duration: 0.85, ease: 'sine.inOut' },
-											0.45
-										);
-								} else if (minimalist) {
-									opening.to('.edition-cover-card', {
-										y: -16,
-										autoAlpha: 0,
-										duration: 0.5,
-										ease: 'power2.inOut'
-									});
-									const art = root.querySelector('.minimal-cover-art img');
-									if (art) opening.to(art, { scale: 1.035, duration: 1.2, ease: 'sine.inOut' }, 0);
-									if (theme === 'minimalist-5' || theme === 'minimalist-6') {
-										opening.to(
-											'.edition-cover',
-											{ autoAlpha: 0, duration: 1, ease: 'sine.inOut' },
-											0.3
-										);
-									} else {
-										opening.to(
-											'.edition-cover',
-											{
-												clipPath:
-													theme === 'minimalist-3' || theme === 'minimalist-7'
-														? 'inset(0 0 0 100%)'
-														: 'inset(0 0 100% 0)',
-												duration: 1.15,
-												ease: 'power3.inOut'
-											},
-											0.2
-										);
-									}
 								} else if (floral) {
 									opening
 										.to('.edition-cover-card', {
@@ -691,7 +455,7 @@ export function mountEditionAnimations(root: HTMLElement, theme: EditionKey): Ed
 											{ autoAlpha: 0, duration: 0.8, ease: 'sine.inOut' },
 											0.45
 										);
-								} else if (theme === 'cendana' || theme === 'pusaka') {
+								} else if (theme === 'cendana') {
 									opening
 										.to('.edition-cover-card', { autoAlpha: 0, scale: 0.95, duration: 0.4 })
 										.to(
@@ -705,24 +469,6 @@ export function mountEditionAnimations(root: HTMLElement, theme: EditionKey): Ed
 											0.15
 										)
 										.to('.edition-cover', { autoAlpha: 0, duration: 0.35 }, 0.8);
-								} else if (theme === 'amerta' || theme === 'niskala') {
-									opening
-										.to('.edition-cover-card', {
-											y: -16,
-											autoAlpha: 0,
-											duration: 0.45,
-											ease: 'power2.in'
-										})
-										.to(
-											'.edition-cover-backdrop img',
-											{ scale: 1.05, duration: 1.2, ease: 'power2.inOut' },
-											0
-										)
-										.to(
-											'.edition-cover',
-											{ autoAlpha: 0, duration: 0.85, ease: 'power2.inOut' },
-											0.35
-										);
 								} else if (theme === 'lazuardi' || theme === 'sakura') {
 									opening
 										.to('.edition-cover-card', {
@@ -733,36 +479,7 @@ export function mountEditionAnimations(root: HTMLElement, theme: EditionKey): Ed
 											ease: 'power2.inOut'
 										})
 										.to('.edition-cover', { autoAlpha: 0, duration: 0.8, ease: 'sine.inOut' }, 0.3);
-								} else if (theme === 'adikara') {
-									opening
-										.to('.edition-seal', {
-											scale: 0.75,
-											rotation: -18,
-											autoAlpha: 0,
-											duration: 0.35
-										})
-										.to(
-											'.edition-cover-card',
-											{
-												rotationY: -95,
-												transformOrigin: 'left center',
-												transformPerspective: 1400,
-												autoAlpha: 0,
-												duration: 1,
-												ease: 'power3.inOut'
-											},
-											0.2
-										)
-										.to('.edition-cover', { autoAlpha: 0, duration: 0.6 }, 0.8);
-								} else if (theme === 'folio' || theme === 'warta') {
-									opening
-										.to('.edition-cover-card', { y: -20, autoAlpha: 0, duration: 0.4 })
-										.to(
-											'.edition-cover',
-											{ clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'power3.inOut' },
-											0.2
-										);
-								} else if (theme === 'safira' || theme === 'jelajah') {
+								} else if (theme === 'safira') {
 									opening
 										.to('.edition-cover-card', { y: -24, autoAlpha: 0, duration: 0.4 })
 										.to(

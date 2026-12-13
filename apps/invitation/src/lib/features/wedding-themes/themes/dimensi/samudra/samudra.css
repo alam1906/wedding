@@ -1,0 +1,358 @@
+@font-face {
+	font-family: 'Dimensi Cormorant Garamond';
+	src: url('/fonts/dimensi/cormorant-garamond-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 600;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Dimensi Cormorant Garamond';
+	src: url('/fonts/dimensi/cormorant-garamond-latin-italic.woff2') format('woff2');
+	font-style: italic;
+	font-weight: 400 600;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Dimensi Beau Rivage';
+	src: url('/fonts/dimensi/beau-rivage-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Dimensi Plus Jakarta Sans';
+	src: url('/fonts/dimensi/plus-jakarta-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 600;
+	font-display: swap;
+}
+
+/* Aquatic glass: translucent teal panels, refraction gradients, bright rims, pearl + coral. */
+.d3-theme[data-d3='samudra'] {
+	--d3-bg: #041726;
+	--d3-ink: #f5f1ea;
+	--d3-muted: color-mix(in srgb, #f5f1ea 80%, transparent);
+	--d3-faint: color-mix(in srgb, #dff7f2 62%, transparent);
+	--d3-accent: #ff9d94;
+	--d3-accent-2: #5fd3c8;
+	--d3-on-accent: #072a3c;
+	--d3-panel-bg:
+		radial-gradient(130% 70% at 12% -10%, rgb(255 255 255 / 0.14), transparent 55%),
+		linear-gradient(160deg, rgb(95 211 200 / 0.2), rgb(8 62 84 / 0.5) 48%, rgb(4 26 42 / 0.62));
+	--d3-panel-border: rgb(190 245 238 / 0.3);
+	--d3-panel-shadow:
+		0 30px 70px -36px rgb(1 12 22 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.28),
+		inset 0 -18px 40px -30px rgb(95 211 200 / 0.45);
+	--d3-panel-blur: 14px;
+	--d3-radius: 30px;
+	--d3-display: 'Dimensi Cormorant Garamond', 'Cormorant Garamond', Georgia, serif;
+	--d3-sans: 'Dimensi Plus Jakarta Sans', 'Plus Jakarta Sans', system-ui, sans-serif;
+	--d3-script: 'Dimensi Beau Rivage', 'Beau Rivage', cursive;
+	--d3-title-fill: linear-gradient(180deg, #ffffff 0%, #f5f1ea 48%, #b5f1e8 100%);
+	--d3-flash: rgb(236 255 250);
+	--d3-veil:
+		linear-gradient(
+			180deg,
+			rgb(3 20 34 / 0.18),
+			transparent 22%,
+			transparent 70%,
+			rgb(3 18 30 / 0.4)
+		),
+		radial-gradient(ellipse at 50% 45%, transparent 52%, rgb(2 14 26 / 0.45) 100%);
+}
+
+.d3-theme[data-d3='samudra'] .d3-eyebrow {
+	color: var(--d3-accent);
+	font-weight: 600;
+	text-shadow: 0 1px 12px rgb(2 20 34 / 0.75);
+}
+.d3-theme[data-d3='samudra'] .d3-heading h2,
+.d3-theme[data-d3='samudra'] .d3-cover-names,
+.d3-theme[data-d3='samudra'] .d3-footer-names {
+	font-weight: 500;
+	filter: drop-shadow(0 2px 14px rgb(2 22 38 / 0.65));
+}
+.d3-theme[data-d3='samudra'] .d3-heading h2 {
+	font-size: clamp(2.8rem, 6.4vw, 4.4rem);
+}
+.d3-theme[data-d3='samudra'] .d3-cover-names {
+	font-size: clamp(3.4rem, 7.4vw, 6.6rem);
+	line-height: 0.95;
+}
+.d3-theme[data-d3='samudra'] .d3-amp,
+.d3-theme[data-d3='samudra'] .d3-couple-amp {
+	background: linear-gradient(180deg, #ffd3cd, #ff8a80);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	font-family: var(--d3-script);
+	font-weight: 400;
+}
+.d3-theme[data-d3='samudra'] .d3-amp {
+	padding: 0.05em 0.2em;
+	font-size: 0.62em;
+}
+.d3-theme[data-d3='samudra'] .d3-cover-date,
+.d3-theme[data-d3='samudra'] .d3-cover-guest p,
+.d3-theme[data-d3='samudra'] .d3-hint,
+.d3-theme[data-d3='samudra'] .d3-gallery-hint {
+	text-shadow: 0 1px 10px rgb(2 20 34 / 0.85);
+}
+
+/* Glass panels with a refracted rim and a drifting caustic sheen. */
+.d3-theme[data-d3='samudra'] .d3-panel,
+.d3-theme[data-d3='samudra'] .d3-gift-card {
+	isolation: isolate;
+	border-color: transparent;
+}
+.d3-theme[data-d3='samudra'] .d3-panel::before,
+.d3-theme[data-d3='samudra'] .d3-gift-card::before {
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	padding: 1px;
+	border-radius: inherit;
+	background: linear-gradient(
+		140deg,
+		rgb(255 255 255 / 0.85),
+		rgb(170 242 232 / 0.25) 28%,
+		rgb(95 211 200 / 0.08) 55%,
+		rgb(255 138 128 / 0.45)
+	);
+	content: '';
+	pointer-events: none;
+	-webkit-mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+}
+.d3-theme[data-d3='samudra'] .d3-panel::after {
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	border-radius: inherit;
+	background:
+		radial-gradient(60% 40% at 85% 110%, rgb(255 138 128 / 0.12), transparent 70%),
+		radial-gradient(40% 26% at 30% 8%, rgb(255 255 255 / 0.12), transparent 70%);
+	content: '';
+	pointer-events: none;
+}
+
+/* Cover */
+.d3-theme[data-d3='samudra'] .d3-cover-copy {
+	position: relative;
+	gap: 2.2rem;
+}
+/* Deep-water pool behind the cover text so it reads over the coral garden. */
+.d3-theme[data-d3='samudra'] .d3-cover::before {
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(ellipse 44% 80% at 70% 52%, rgb(3 30 46 / 0.78), transparent 72%);
+	content: '';
+	pointer-events: none;
+}
+@media (max-width: 899px) {
+	.d3-theme[data-d3='samudra'] .d3-cover::before {
+		background:
+			radial-gradient(ellipse 90% 26% at 50% 20%, rgb(3 32 48 / 0.5), transparent 75%),
+			radial-gradient(ellipse 90% 30% at 50% 84%, rgb(3 32 48 / 0.5), transparent 75%);
+	}
+}
+.d3-theme[data-d3='samudra'] .d3-countdown > div {
+	border-color: rgb(200 248 240 / 0.35);
+	border-radius: 999px;
+	background:
+		radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.38), transparent 26%),
+		radial-gradient(circle at 70% 80%, rgb(95 211 200 / 0.22), transparent 55%), rgb(6 50 74 / 0.36);
+	box-shadow:
+		inset 0 0 14px rgb(160 240 232 / 0.25),
+		0 12px 30px -20px rgb(0 0 0 / 0.8);
+}
+.d3-theme[data-d3='samudra'] .d3-countdown.is-cover > div {
+	aspect-ratio: 1;
+	align-content: center;
+	padding: 0.3rem;
+}
+.d3-theme[data-d3='samudra'] .d3-countdown span {
+	color: var(--d3-faint);
+}
+.d3-theme[data-d3='samudra'] .d3-open {
+	border-color: rgb(255 214 208 / 0.75);
+	background:
+		radial-gradient(120% 140% at 20% 0%, rgb(255 255 255 / 0.22), transparent 60%),
+		linear-gradient(120deg, rgb(255 138 128 / 0.38), rgb(14 124 134 / 0.42));
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.45),
+		0 18px 40px -22px rgb(255 138 128 / 0.8);
+}
+.d3-theme[data-d3='samudra'] .d3-open:hover {
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.5),
+		0 0 46px -6px rgb(255 160 150 / 0.75);
+}
+.d3-theme[data-d3='samudra'] .d3-open-icon {
+	background:
+		radial-gradient(
+			circle at 36% 32%,
+			#ffffff 0 12%,
+			rgb(255 246 238 / 0.95) 20%,
+			#f3d9d2 52%,
+			#d9b8c4 74%,
+			transparent 76%
+		),
+		radial-gradient(circle, rgb(255 255 255 / 0.18), rgb(95 211 200 / 0.35));
+}
+
+/* Couple */
+.d3-theme[data-d3='samudra'] .d3-portrait::after {
+	position: absolute;
+	inset: -7px;
+	border: 1px solid rgb(210 250 244 / 0.55);
+	border-radius: 50%;
+	background: radial-gradient(circle at 30% 22%, rgb(255 255 255 / 0.45), transparent 22%);
+	box-shadow:
+		inset 0 0 18px rgb(160 240 232 / 0.35),
+		0 0 30px -6px rgb(95 211 200 / 0.55);
+	content: '';
+	pointer-events: none;
+}
+.d3-theme[data-d3='samudra'] .d3-initial {
+	background: radial-gradient(circle at 35% 30%, #fffaf4, #f1dcd4 55%, #c9a9b6);
+	color: #0b4a5a;
+}
+.d3-theme[data-d3='samudra'] .d3-role {
+	color: #9ff0e4;
+}
+
+/* Events */
+.d3-theme[data-d3='samudra'] .d3-calendar {
+	border-radius: 999px 999px 26px 26px;
+	background: linear-gradient(180deg, rgb(255 138 128 / 0.3), rgb(95 211 200 / 0.14));
+	box-shadow: inset 0 0 0 1px rgb(255 200 192 / 0.45);
+}
+.d3-theme[data-d3='samudra'] .d3-event-time {
+	color: #9ff0e4;
+}
+.d3-theme[data-d3='samudra'] .d3-button {
+	border-color: #ffb4ac;
+	background: linear-gradient(120deg, #ffb0a6, #ff8a80);
+	box-shadow: 0 14px 30px -18px rgb(255 138 128 / 0.9);
+	color: #2b0f12;
+}
+.d3-theme[data-d3='samudra'] .d3-button.is-ghost {
+	border-color: rgb(255 180 172 / 0.8);
+	background: rgb(255 138 128 / 0.08);
+	box-shadow: none;
+	color: #ffc2bb;
+}
+
+/* Stories: a rising bubble trail with pearl markers. */
+.d3-theme[data-d3='samudra'] .d3-stories::before {
+	width: 6px;
+	left: 0.25rem;
+	background: radial-gradient(circle, rgb(220 252 246 / 0.7) 0 1.6px, transparent 2.4px) 0 0 / 6px
+		14px repeat-y;
+	mask: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+}
+.d3-theme[data-d3='samudra'] .d3-story-marker {
+	background: radial-gradient(circle at 35% 30%, #fff, #f3dcd5 55%, #c8a7b6);
+	box-shadow:
+		0 0 0 5px rgb(95 211 200 / 0.18),
+		0 0 18px rgb(255 240 230 / 0.6);
+}
+.d3-theme[data-d3='samudra'] .d3-story img {
+	border-radius: 22px;
+}
+
+/* Gallery thumbs as little bubbles. */
+.d3-theme[data-d3='samudra'] .d3-thumbs button {
+	position: relative;
+	width: 3.3rem;
+	border-color: rgb(210 250 244 / 0.5);
+	border-radius: 50%;
+	box-shadow: 0 0 16px -4px rgb(95 211 200 / 0.6);
+}
+.d3-theme[data-d3='samudra'] .d3-thumbs img {
+	aspect-ratio: 1;
+}
+.d3-theme[data-d3='samudra'].is-fallback .d3-thumbs button {
+	border-radius: 50%;
+}
+
+/* RSVP + wishes */
+.d3-theme[data-d3='samudra'] .d3-response :where(label, legend) {
+	color: #ffb8b0;
+}
+.d3-theme[data-d3='samudra'] .d3-response input:not([type='radio']),
+.d3-theme[data-d3='samudra'] .d3-response textarea {
+	border-color: rgb(190 245 238 / 0.28);
+	border-radius: 18px;
+	background: rgb(3 26 42 / 0.45);
+}
+.d3-theme[data-d3='samudra'] .d3-response .d3-attendance label {
+	border-radius: 999px;
+}
+.d3-theme[data-d3='samudra'] .d3-attendance-status {
+	color: #9ff0e4;
+}
+
+/* Gifts: nacre cards ("Mutiara Kasih"). */
+.d3-theme[data-d3='samudra'] .d3-gift-card {
+	background:
+		radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 0.95), transparent 55%),
+		radial-gradient(90% 80% at 100% 100%, rgb(150 230 222 / 0.75), transparent 60%),
+		linear-gradient(130deg, #fbf3ee 0%, #f6d9d6 38%, #e3eef0 70%, #f4e7da 100%);
+	box-shadow:
+		0 30px 60px -32px rgb(0 0 0 / 0.75),
+		inset 0 1px 0 #fff;
+	color: #0a3a4c;
+}
+.d3-theme[data-d3='samudra'] .d3-gift h3 {
+	color: #c4524a;
+}
+.d3-theme[data-d3='samudra'] .d3-gift-bottom p {
+	color: rgb(10 58 76 / 0.75);
+}
+.d3-theme[data-d3='samudra'] .d3-gift-bottom button {
+	border-color: #0e7c86;
+	background: rgb(14 124 134 / 0.08);
+	color: #0a5a66;
+}
+.d3-theme[data-d3='samudra'] .d3-copy-feedback,
+.d3-theme[data-d3='samudra'] .d3-lede {
+	text-shadow: 0 1px 10px rgb(2 20 34 / 0.8);
+}
+
+/* Footer + overlays */
+.d3-theme[data-d3='samudra'] .d3-footer-thanks {
+	text-shadow: 0 1px 12px rgb(1 10 20 / 0.9);
+}
+.d3-theme[data-d3='samudra'] .d3-lightbox {
+	border-color: rgb(190 245 238 / 0.3);
+	background: linear-gradient(170deg, rgb(8 62 84 / 0.96), rgb(4 23 38 / 0.97));
+}
+.d3-theme[data-d3='samudra'] .d3-lightbox::backdrop {
+	background: rgb(2 16 28 / 0.8);
+}
+.d3-theme[data-d3='samudra'] .d3-lightbox button,
+.d3-theme[data-d3='samudra'] .d3-music {
+	border-color: rgb(255 180 172 / 0.8);
+	color: #ffc2bb;
+}
+.d3-theme[data-d3='samudra'] .d3-music {
+	background:
+		radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.4), transparent 28%), rgb(6 50 74 / 0.55);
+}
+.d3-theme[data-d3='samudra'] .d3-music span {
+	border-color: #ffb4ac;
+}
+
+@media (max-width: 899px) {
+	.d3-theme[data-d3='samudra'] .d3-cover-names {
+		font-size: clamp(3rem, 13vw, 4.8rem);
+	}
+	.d3-theme[data-d3='samudra'] .d3-countdown.is-cover {
+		grid-template-columns: repeat(4, minmax(0, 4rem));
+	}
+}

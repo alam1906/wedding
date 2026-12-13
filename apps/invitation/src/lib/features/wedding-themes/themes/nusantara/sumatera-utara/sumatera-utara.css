@@ -1,0 +1,168 @@
+@font-face {
+	font-family: 'Nusantara Fraunces';
+	src: url('/fonts/nusantara/fraunces-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 300 600;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Oswald';
+	src: url('/fonts/nusantara/oswald-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 300 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nusantara Jost';
+	src: url('/fonts/nusantara/jost-latin.woff2') format('woff2');
+	font-weight: 400 600;
+	font-display: swap;
+}
+
+/* Batak Toba: the gorga trinity of red, black and white, with Lake Toba's blue-grey */
+.nus-theme[data-region='sumatera-utara'] {
+	--n-bg: #f2ece2;
+	--n-bg-deep: #141010;
+	--n-surface: #fbf8f2;
+	--n-ink: #141010;
+	--n-muted: color-mix(in srgb, #141010 70%, transparent);
+	--n-accent: #a51f1b;
+	--n-accent-2: #4f6b7a;
+	--n-gold: #a51f1b;
+	--n-on-deep: #f2ece2;
+	--n-line: color-mix(in srgb, #141010 24%, transparent);
+	--n-display: 'Nusantara Fraunces', Georgia, serif;
+	--n-heading: 'Nusantara Oswald', 'Arial Narrow', sans-serif;
+	--n-sans: 'Nusantara Jost', system-ui, sans-serif;
+	--n-script: 'Nusantara Fraunces', Georgia, serif;
+	--n-radius: 0px;
+	--n-band-height: 34px;
+	--n-cover-card: color-mix(in srgb, #141010 70%, transparent);
+}
+.nus-theme[data-region='sumatera-utara'] :is(.nus-cover, .nus-hero, .nus-closing, .nus-countdown) {
+	--n-gold: #e0493b;
+	--n-line: color-mix(in srgb, #f2ece2 32%, transparent);
+}
+.nus-theme[data-region='sumatera-utara']
+	:is(.nus-greeting, .nus-eyebrow, .nus-role, .nus-ceremony) {
+	font-family: var(--n-heading);
+	font-weight: 500;
+	text-transform: uppercase;
+}
+.nus-theme[data-region='sumatera-utara'] .nus-greeting {
+	letter-spacing: 0.22em;
+}
+.nus-theme[data-region='sumatera-utara'] .nus-cover .nus-greeting {
+	font-size: clamp(1.5rem, 4vw, 1.9rem);
+}
+.nus-theme[data-region='sumatera-utara'] .nus-ceremony {
+	letter-spacing: 0.4em;
+}
+.nus-theme[data-region='sumatera-utara']
+	:is(.nus-cover-names, .nus-hero-names, .nus-heading h2, .nus-person h3, .nus-closing-names) {
+	font-weight: 400;
+	letter-spacing: -0.01em;
+}
+.nus-theme[data-region='sumatera-utara'] :is(.nus-amp, .nus-couple-amp) {
+	font-weight: 300;
+	font-style: normal;
+}
+.nus-theme[data-region='sumatera-utara'] .nus-cover-card {
+	border-top: 3px solid #b5241e;
+	border-bottom: 3px solid #b5241e;
+}
+.nus-theme[data-region='sumatera-utara'] :is(.nus-open, .nus-button:not(.is-ghost)) {
+	border-color: #a51f1b;
+	background: #a51f1b;
+	color: #f2ece2;
+	font-family: var(--n-heading);
+	font-weight: 500;
+	letter-spacing: 0.24em;
+}
+.nus-theme[data-region='sumatera-utara'] .nus-button.is-ghost {
+	border-color: #141010;
+	color: #141010;
+	font-family: var(--n-heading);
+	font-weight: 500;
+}
+.nus-theme[data-region='sumatera-utara'] .nus-countdown > div {
+	border-top: 3px solid #b5241e;
+}
+.nus-theme[data-region='sumatera-utara'] .nus-card {
+	box-shadow:
+		0 0 0 5px var(--n-surface),
+		0 0 0 6px var(--n-line),
+		0 28px 60px -36px rgb(20 16 16 / 0.6);
+}
+.nus-theme[data-region='sumatera-utara'] .nus-gate > svg {
+	overflow: hidden;
+}
+/* On portrait screens only the centre of the scene shows: keep the whole Rumah Bolon in view. */
+.nus-theme[data-region='sumatera-utara'] .toba-house {
+	transform-box: view-box;
+	transform-origin: 720px 864px;
+}
+@media (max-aspect-ratio: 3/4) {
+	.nus-theme[data-region='sumatera-utara'] :is(.nus-cover-scene, .nus-hero-scene) .toba-house {
+		transform: scale(0.6);
+	}
+}
+
+/* Frame: the pointed Rumah Bolon gable with an ipon-ipon border and a desa na ualu crest */
+.toba-frame-defs {
+	position: absolute;
+}
+.toba-frame-photo {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background: #2a1f1c;
+}
+.toba-frame-border {
+	position: absolute;
+	top: -15%;
+	left: -20%;
+	width: 140%;
+	height: 125%;
+	pointer-events: none;
+}
+.toba-frame[data-kind='portrait'] {
+	margin-top: 1.6rem;
+}
+
+/* Story: ulos stripes around the photo, rambu fringe top and bottom */
+.toba-frame[data-kind='story'] {
+	margin: 14px 12px;
+	width: calc(100% - 24px);
+}
+.toba-frame-photo.is-panel {
+	box-shadow:
+		0 0 0 2px #f2ece2,
+		0 0 0 5px #141010,
+		0 0 0 7px #f2ece2,
+		0 0 0 13px #6e1712,
+		0 0 0 14px #141010,
+		0 0 0 16px #b5241e,
+		0 22px 44px -18px rgb(20 16 16 / 0.55);
+}
+.toba-frame[data-kind='story']::before,
+.toba-frame[data-kind='story']::after {
+	position: absolute;
+	right: 4px;
+	left: 4px;
+	height: 12px;
+	background: repeating-linear-gradient(
+		90deg,
+		#6e1712 0 2px,
+		transparent 2px 3px,
+		#141010 3px 5px,
+		transparent 5px 7px
+	);
+	content: '';
+}
+.toba-frame[data-kind='story']::before {
+	top: -28px;
+}
+.toba-frame[data-kind='story']::after {
+	bottom: -28px;
+}

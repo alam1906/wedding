@@ -15,10 +15,6 @@
 	import FloralFrame from '../floral/FloralFrame.svelte';
 	import FloralOrnaments from '../floral/FloralOrnaments.svelte';
 	import FloralPortrait from '../floral/FloralPortrait.svelte';
-	import MinimalistCover from '../minimalist/MinimalistCover.svelte';
-	import AdatCover from '../adat/AdatCover.svelte';
-	import AdatPortrait from '../adat/AdatPortrait.svelte';
-	import AdatOrnament from '../adat/AdatOrnament.svelte';
 	import OverlayScene from '../overlay-shadow/OverlayScene.svelte';
 	import OverlayShadows from '../overlay-shadow/OverlayShadows.svelte';
 	import OccasionScene from '../occasions/OccasionScene.svelte';
@@ -248,8 +244,6 @@
 	class:edition-narrow={profile.narrow}
 	class:edition-concept={profile.concept}
 	class:edition-floral={!!profile.floral}
-	class:edition-minimalist={!!profile.minimalist}
-	class:edition-adat={!!profile.adat}
 	class:edition-overlay-shadow={!!profile.overlayShadow}
 	class:edition-occasion={!!profile.occasion}
 	bind:this={root}
@@ -270,9 +264,7 @@
 			</div>
 		</div>
 	{/if}
-	<div class="edition-backdrop" aria-hidden="true">
-		{#if profile.backdropPhoto && cover}<img src={cover} alt="" decoding="async" />{/if}
-	</div>
+	<div class="edition-backdrop" aria-hidden="true"></div>
 	{#if profile.decoration === 'petals'}
 		<div class="edition-petals" aria-hidden="true">
 			{#each Array.from({ length: 12 }, (_, index) => index) as index (index)}<span
@@ -309,30 +301,6 @@
 					date={eventDate.date}
 					{recipient}
 					timer={targetDate ? timer : undefined}
-					{opening}
-					onopen={openInvitation}
-				/>
-			{:else if profile.minimalist}
-				<MinimalistCover
-					variant={profile.minimalist}
-					{cover}
-					{couple}
-					{names}
-					date={eventDate.date}
-					dateValue={wedding.reception || wedding.akad}
-					{recipient}
-					{opening}
-					onopen={openInvitation}
-				/>
-			{:else if profile.adat}
-				<AdatCover
-					{theme}
-					motif={profile.adat.motif}
-					{cover}
-					{couple}
-					{names}
-					date={eventDate.date}
-					{recipient}
 					{opening}
 					onopen={openInvitation}
 				/>
@@ -401,10 +369,7 @@
 						type="button"
 						class="edition-outline edition-open-button"
 						onclick={openInvitation}
-						disabled={opening}
-						>{#if profile.cover === 'seal'}<span class="edition-seal" aria-hidden="true"
-								>{groom.charAt(0)}&amp;{bride.charAt(0)}</span
-							>{/if}<span>Buka Undangan</span></button
+						disabled={opening}><span>Buka Undangan</span></button
 					>
 				</div>
 			{/if}
@@ -437,18 +402,12 @@
 					</section>
 				{:else if profile.hero !== 'none'}
 					<section class={'edition-hero edition-hero-' + profile.hero} aria-label={couple}>
-						{#if profile.adat && profile.adat.portrait !== 'plain'}
-							<div class="edition-hero-media" data-edition-reveal>
-								<AdatPortrait photo={cover} name={couple} frame={profile.adat.portrait} eager />
-							</div>
-						{:else if cover}<div class="edition-hero-media">
+						{#if cover}<div class="edition-hero-media">
 								<img src={cover} alt={couple} decoding="async" width="1200" height="900" />
 							</div>{/if}
 						<div class="edition-hero-copy">
 							<p class="edition-hero-names" aria-label={couple}>{@render names()}</p>
-							{#if profile.narrow || profile.floral || profile.minimalist || profile.adat}<p
-									class="edition-hero-date"
-								>
+							{#if profile.narrow || profile.floral}<p class="edition-hero-date">
 									{eventDate.date}
 								</p>{/if}
 						</div>
@@ -484,15 +443,6 @@
 				>
 					{#if profile.overlayShadow === 3}<OverlayShadows />{/if}
 					{#if profile.occasion}<OccasionOrnaments variant={profile.occasion} />{/if}
-					{#if profile.minimalist === 2}<img
-							class="minimal-botanical-leaf minimal-section-leaf"
-							src="/images/themes/minimalist/monstera.webp"
-							alt=""
-							aria-hidden="true"
-							loading="lazy"
-							width="800"
-							height="800"
-						/>{/if}
 					{#if profile.floral}<FloralOrnaments
 							src={profile.floral.ornament}
 							placement="sides"
@@ -512,12 +462,6 @@
 											photo={person.photo}
 											name={person.name}
 											ornament={profile.floral.ornament}
-										/>
-									{:else if profile.adat && profile.adat.portrait !== 'plain'}
-										<AdatPortrait
-											photo={person.photo}
-											name={person.name}
-											frame={profile.adat.portrait}
 										/>
 									{:else}
 										<div class="edition-portrait">
@@ -555,7 +499,6 @@
 				>
 					{#if profile.overlayShadow === 3}<OverlayShadows />{/if}
 					{#if profile.occasion}<OccasionOrnaments variant={profile.occasion} />{/if}
-					{#if profile.adat}<AdatOrnament motif={profile.adat.motif} />{/if}
 					{#if profile.floral}<FloralOrnaments
 							src={profile.floral.ornament}
 							placement="corners"
@@ -564,7 +507,7 @@
 						<header class="edition-heading" data-edition-reveal>
 							<h2 id="edition-events-title">Waktu &amp; Tempat</h2>
 						</header>
-						{#if (profile.floral?.countdownAtEvents || profile.minimalist || profile.adat || profile.overlayShadow || profile.occasion) && targetDate}{@render timer()}{/if}
+						{#if (profile.floral?.countdownAtEvents || profile.overlayShadow || profile.occasion) && targetDate}{@render timer()}{/if}
 						<div class="edition-events">
 							{#each events as event (event.label)}
 								<article class="edition-event edition-panel" data-edition-reveal>
@@ -589,7 +532,7 @@
 						</div>
 					</div>
 				</section>
-				{#if profile.narrow && theme !== 'swarna' && !profile.adat}{@render countdownSection()}{/if}
+				{#if profile.narrow && theme !== 'swarna'}{@render countdownSection()}{/if}
 				{#if wedding.stories.length}
 					<section
 						class="edition-section edition-stories-section"
@@ -599,13 +542,7 @@
 							<header class="edition-heading" data-edition-reveal>
 								<h2 id="edition-stories-title">Cerita Kami</h2>
 							</header>
-							<!-- svelte-ignore a11y_no_noninteractive_tabindex (The horizontal story scroller needs keyboard focus for native arrow-key scrolling.) -->
-							<div
-								class={'edition-stories edition-stories-' + profile.story}
-								role={profile.story === 'filmstrip' ? 'region' : undefined}
-								tabindex={profile.story === 'filmstrip' ? 0 : undefined}
-								aria-label={profile.story === 'filmstrip' ? 'Cerita Kami' : undefined}
-							>
+							<div class={'edition-stories edition-stories-' + profile.story}>
 								{#if profile.story === 'timeline' || profile.story === 'timeline-cards'}<div
 										class="edition-story-line"
 										aria-hidden="true"
@@ -708,7 +645,6 @@
 				{/if}
 
 				<footer class="edition-footer">
-					{#if profile.adat}<AdatOrnament motif={profile.adat.motif} />{/if}
 					<div class="edition-footer-card" data-edition-reveal>
 						<p class="edition-footer-names">{couple}</p>
 						<p class="edition-footer-date">{eventDate.date}</p>
