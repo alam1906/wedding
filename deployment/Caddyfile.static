@@ -19,6 +19,15 @@
 		header /_wedez_revision Cache-Control "no-store"
 
 		route {
+			# Every invitation is served from the lean SPA shell. A prerendered
+			# index.html would link the CSS of every theme and block first paint.
+			@invitation path /
+			handle @invitation {
+				rewrite * /200.html
+				file_server {
+					precompressed br gzip
+				}
+			}
 			@static file {path} {path}.html {path}/index.html
 			handle @static {
 				rewrite * {file_match.relative}
@@ -26,15 +35,12 @@
 					precompressed br gzip
 				}
 			}
-			@invitation path /
-			handle @invitation {
-				rewrite * /200.html
-				file_server
-			}
 			@demo path_regexp ^/preview/[a-z0-9-]+/?$
 			handle @demo {
 				rewrite * /200.html
-				file_server
+				file_server {
+					precompressed br gzip
+				}
 			}
 			error 404
 		}

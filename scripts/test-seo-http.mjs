@@ -121,6 +121,12 @@ try {
 		null,
 		'Ordinary invitation indexing policy is unchanged'
 	);
+	// Guests on slow phones must not download every theme's CSS before the invitation paints.
+	for (const route of ['/', '/?rsvp=synthetic-token', '/preview/minimalist-1']) {
+		const html = await (await fetch(invitation + route)).text();
+		const stylesheets = html.match(/rel="stylesheet"/g)?.length ?? 0;
+		assert.ok(stylesheets <= 2, `Invitation ${route} links ${stylesheets} stylesheets up front`);
+	}
 	for (const route of [
 		'/missing/nested',
 		'/not-a-route',
@@ -247,7 +253,7 @@ try {
 				.getByRole('button', { name: /Buka Undangan/i })
 				.first()
 				.click();
-			await themePage.locator('.open-book[aria-hidden=false]').waitFor();
+			await themePage.locator('.kinetika-theme.is-open .kn-book').waitFor();
 			assert.ok(requests.includes(kinetikaChunk));
 			await themes.close();
 			console.log(
