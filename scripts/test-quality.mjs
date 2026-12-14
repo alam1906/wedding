@@ -725,6 +725,106 @@ try {
 		// Another visitor behind the same proxy keeps working.
 		assert.equal((await send('203.0.113.11')).status, 200);
 	});
+	await check(
+		'owner writes require a verified email; weddings come only from provision',
+		async () => {
+			const owner = await user();
+			const id = await provision(owner.client);
+			const story = await owner.client.collection('wedding_stories').create({
+				wedding: id,
+				title: 'Before',
+				content: 'Verified',
+				date: '2027-01-01',
+				sort_order: 1
+			});
+			const ownGuest = await owner.client.collection('guests').create(guest(id));
+			await denied(() =>
+				owner.client
+					.collection('weddings')
+					.create({ owner: owner.record.id, plan_tier: 'free', slug: 'qa-direct-create' })
+			);
+			// The same owner after losing verification (e.g. an email change) cannot write.
+			await pb.collection('users').update(owner.record.id, { verified: false });
+			const attempts = [
+				() => owner.client.collection('weddings').update(id, { slug: 'qa-unverified-live' }),
+				() =>
+					owner.client
+						.collection('weddings')
+						.update(id, { gallery: [new File([png], 'g.png', { type: 'image/png' })] }),
+				() =>
+					owner.client.collection('wedding_stories').create({
+						wedding: id,
+						title: 'Spam',
+						content: 'Spam',
+						date: '2027-01-01',
+						sort_order: 2
+					}),
+				() => owner.client.collection('wedding_stories').update(story.id, { title: 'Changed' }),
+				() => owner.client.collection('wedding_stories').delete(story.id),
+				() => owner.client.collection('guests').create(guest(id)),
+				() => owner.client.collection('guests').update(ownGuest.id, { name: 'Changed' }),
+				() => owner.client.collection('guests').delete(ownGuest.id),
+				() => owner.client.collection('weddings').delete(id)
+			];
+			for (const attempt of attempts) await denied(attempt);
+			const wedding = await pb.collection('weddings').getOne(id);
+			assert.equal(wedding.slug, '');
+			assert.equal(wedding.gallery.length, 0);
+			assert.equal((await pb.collection('wedding_stories').getOne(story.id)).title, 'Before');
+			assert.equal((await pb.collection('guests').getOne(ownGuest.id)).name, ownGuest.name);
+			// Reading their own data keeps working so the app can show the verify prompt.
+			await owner.client.collection('weddings').getOne(id);
+			await pb.collection('users').update(owner.record.id, { verified: true });
+			await owner.client.collection('wedding_stories').update(story.id, { title: 'After' });
+		}
+	);
+	await check('stories are capped per invitation, also for batches; uploads max 5 MB', async () => {
+		const owner = await user();
+		const id = await provision(owner.client);
+		const story = (index) => ({
+			wedding: id,
+			title: `Kisah ${index}`,
+			content: 'QA',
+			date: '2027-01-01',
+			sort_order: index + 1
+		});
+		for (let index = 0; index < 15; index++)
+			await owner.client.collection('wedding_stories').create(story(index));
+		const batch = owner.client.createBatch();
+		for (let index = 15; index < 21; index++)
+			batch.collection('wedding_stories').create(story(index));
+		// One batch crossing the cap is rejected as a whole.
+		await denied(() => batch.send());
+		assert.equal(
+			(
+				await owner.client
+					.collection('wedding_stories')
+					.getFullList({ filter: `wedding = "${id}"` })
+			).length,
+			15
+		);
+		for (let index = 15; index < 20; index++)
+			await owner.client.collection('wedding_stories').create(story(index));
+		const limited = await owner.client
+			.collection('wedding_stories')
+			.create(story(20))
+			.then(
+				() => null,
+				(error) => error
+			);
+		assert.equal(limited?.status, 400);
+		assert.equal(limited.response.data.wedding.code, 'story_limit_reached');
+		const large = new File([png, new Uint8Array(5 * 1024 * 1024)], 'large.png', {
+			type: 'image/png'
+		});
+		// Upgrade mode re-applies the older hardening migration last, restoring its
+		// 10 MB cap; production applies migrations in order.
+		if (!upgrade)
+			await denied(() => owner.client.collection('weddings').update(id, { cover: large }));
+		await owner.client.collection('weddings').update(id, {
+			cover: new File([png], 'cover.png', { type: 'image/png' })
+		});
+	});
 	await check('on-demand summaries are owner-only, fresh, and omit private records', async () => {
 		const owner = await user();
 		const id = await provision(owner.client);

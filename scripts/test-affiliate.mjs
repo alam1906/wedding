@@ -1452,8 +1452,8 @@ try {
 			}
 			assert.equal(limited, true);
 		});
-		// Destructive maintenance scenarios use only this disposable fixture. Keep
-		// browser fixtures intact so their affiliate/payment flows can still run.
+		// Maintenance scenarios use only this disposable fixture. Keep browser
+		// fixtures intact so their affiliate/payment flows can still run.
 		const deletionTargets = [
 			['affiliates', affiliate.id],
 			['affiliate_commissions', (await records('affiliate_commissions'))[0].id],
@@ -1461,7 +1461,7 @@ try {
 			['payments', firstPayment.id]
 		];
 		await check(
-			'financial deletion is superuser-only even if a delete rule is opened',
+			'financial records cannot be deleted by anyone, superusers and opened rules included',
 			async () => {
 				for (const [collection, id] of deletionTargets) {
 					const schema = (await request(`/api/collections/${collection}`, { token: admin })).data;
@@ -1472,16 +1472,14 @@ try {
 						body: { deleteRule: '' }
 					});
 					try {
-						for (const token of ['', affiliateUser.token, firstBuyer.token]) {
+						for (const token of ['', affiliateUser.token, firstBuyer.token, admin]) {
 							const response = await request(`/api/collections/${collection}/records/${id}`, {
 								token,
 								method: 'DELETE',
-								body: { isSuperuser: true, force: true },
-								status: 403
+								status: 400
 							});
-							assert.match(response.data.message, /Hanya superuser/);
+							assert.match(response.data.message, /Data keuangan tidak dapat dihapus/);
 						}
-						await request(`/api/collections/${collection}/records/${id}`, { token: admin });
 					} finally {
 						await request(`/api/collections/${collection}`, {
 							token: admin,
@@ -1489,117 +1487,145 @@ try {
 							body: { deleteRule: schema.deleteRule }
 						});
 					}
-				}
-			}
-		);
-		await check(
-			'superuser deletes paid payouts, proof files, commissions and payments',
-			async () => {
-				const proofPath = path.join(
-					temp,
-					'data/storage',
-					paidPayout.collectionId,
-					paidPayout.id,
-					paidPayout.transfer_proof
-				);
-				assert.deepEqual(await readFile(proofPath), proofImage);
-				const linkedPayment = await request(
-					`/api/collections/payments/records/${firstPayment.id}`,
-					{
+					const batch = await request('/api/batch', {
+						token: admin,
+						method: 'POST',
+						body: {
+							requests: [{ method: 'DELETE', url: `/api/collections/${collection}/records/${id}` }]
+						},
+						status: 400
+					});
+					assert.ok(batch.data);
+					await request(`/api/collections/${collection}/truncate`, {
 						token: admin,
 						method: 'DELETE',
 						status: 400
-					}
-				);
-				assert.match(linkedPayment.data.message, /required relation reference/);
-				for (const collection of ['affiliate_payouts', 'affiliate_commissions', 'payments']) {
-					const id = deletionTargets.find(([name]) => name === collection)[1];
-					await request(`/api/collections/${collection}/records/${id}`, {
+					});
+					await request(`/api/collections/${collection}`, {
 						token: admin,
 						method: 'DELETE',
-						status: 204
+						status: 400
 					});
-					await request(`/api/collections/${collection}/records/${id}`, {
-						token: admin,
-						status: 404
-					});
+					await request(`/api/collections/${collection}/records/${id}`, { token: admin });
 				}
-				await assert.rejects(readFile(proofPath), { code: 'ENOENT' });
 			}
 		);
 		await check(
-			'bulk financial deletion accepts superusers and rejects ordinary users',
+			'superuser user deletion archives payments; invitations with payments need the owner deleted',
 			async () => {
-				const referenced = new Set(
-					(await records('affiliate_commissions')).map((record) => record.payment)
-				);
-				const targets = (await records('payments'))
-					.filter((record) => !referenced.has(record.id))
-					.slice(0, 2);
-				assert.equal(targets.length, 2);
-				const body = {
-					requests: targets.map((record) => ({
-						method: 'DELETE',
-						url: `/api/collections/payments/records/${record.id}`
-					}))
-				};
-				await request('/api/batch', { token: firstBuyer.token, method: 'POST', body, status: 400 });
-				for (const record of targets)
-					await request(`/api/collections/payments/records/${record.id}`, { token: admin });
-				const response = await request('/api/batch', { token: admin, method: 'POST', body });
-				assert.deepEqual(
-					response.data.map((item) => item.status),
-					[204, 204]
-				);
-				for (const record of targets)
-					await request(`/api/collections/payments/records/${record.id}`, {
-						token: admin,
-						status: 404
-					});
-			}
-		);
-		await check('superuser deletes users and weddings with payment history', async () => {
-			const linked = (await records('payments')).filter((record) => record.wedding);
-			const wedding = (
-				await request(`/api/collections/weddings/records/${linked[0].wedding}`, { token: admin })
-			).data;
-			const otherWedding = linked.find((record) => record.wedding !== wedding.id).wedding;
-			for (const [collection, id] of [
-				['users', wedding.owner],
-				['weddings', otherWedding]
-			]) {
-				await request(`/api/collections/${collection}/records/${id}`, {
+				const linked = (await records('payments')).filter((record) => record.wedding);
+				const payment = linked[0];
+				const wedding = (
+					await request(`/api/collections/weddings/records/${payment.wedding}`, { token: admin })
+				).data;
+				const otherWedding = linked.find((record) => record.wedding !== wedding.id).wedding;
+				const blocked = await request(`/api/collections/weddings/records/${otherWedding}`, {
+					token: admin,
+					method: 'DELETE',
+					status: 400
+				});
+				assert.match(blocked.data.message, /Hapus user pemiliknya/);
+				// The affiliate still has unsettled commissions, so the shared flow refuses.
+				const unsettled = await request(`/api/collections/users/records/${affiliateUser.id}`, {
+					token: admin,
+					method: 'DELETE',
+					status: 409
+				});
+				assert.match(unsettled.data.message, /affiliate/);
+				await request(`/api/collections/users/records/${wedding.owner}`, {
 					token: admin,
 					method: 'DELETE',
 					status: 204
 				});
-				await request(`/api/collections/${collection}/records/${id}`, {
+				await request(`/api/collections/users/records/${wedding.owner}`, {
 					token: admin,
 					status: 404
 				});
+				await request(`/api/collections/weddings/records/${wedding.id}`, {
+					token: admin,
+					status: 404
+				});
+				const archived = (
+					await request(`/api/collections/payments/records/${payment.id}`, { token: admin })
+				).data;
+				assert.equal(archived.wedding, '');
+				assert.equal(archived.archived_wedding_id, wedding.id);
+				const entry = (
+					await records(
+						'audit_logs',
+						`target_collection = 'users' && record_id = '${wedding.owner}' && action = 'delete'`
+					)
+				)[0];
+				assert.equal(entry.actor_email, 'affiliate-admin@example.test');
+				assert.equal(entry.before.id, wedding.owner);
+				assert.equal(entry.after, null);
 			}
-		});
-	}
-	if (process.env.WEDEZ_KEEP_TEST_SERVER !== '1') {
+		);
 		await check(
-			'superuser deletes affiliates after explicitly deleting required references',
+			'superuser changes land in an append-only audit log, including early-returning hooks',
 			async () => {
-				const route = `/api/collections/affiliates/records/${affiliate.id}`;
-				const blocked = await request(route, { token: admin, method: 'DELETE', status: 400 });
-				assert.match(blocked.data.message, /required relation reference/);
-				await request(route, { token: admin });
-				for (const collection of ['affiliate_payouts', 'affiliate_commissions']) {
-					const references = await records(collection, `affiliate = '${affiliate.id}'`);
-					for (const record of references) {
-						await request(`/api/collections/${collection}/records/${record.id}`, {
-							token: admin,
-							method: 'DELETE',
-							status: 204
-						});
-					}
+				const payoutUpdates = await records(
+					'audit_logs',
+					`target_collection = 'affiliate_payouts' && record_id = '${paidPayout.id}' && action = 'update'`
+				);
+				assert.ok(
+					payoutUpdates.some(
+						(entry) => entry.before.status === 'processing' && entry.after.status === 'paid'
+					)
+				);
+				// Failed superuser actions are not logged as changes.
+				assert.equal(
+					(
+						await records(
+							'audit_logs',
+							`target_collection = 'payments' && record_id = '${firstPayment.id}' && action = 'delete'`
+						)
+					).length,
+					0
+				);
+				// Ordinary users' own changes are not superuser activity.
+				assert.equal((await records('audit_logs', `actor_id = '${firstBuyer.id}'`)).length, 0);
+				const [entry] = await records('audit_logs');
+				for (const token of ['', affiliateUser.token]) {
+					await request('/api/collections/audit_logs/records', { token, status: 403 });
 				}
-				await request(route, { token: admin, method: 'DELETE', status: 204 });
-				await request(route, { token: admin, status: 404 });
+				await request('/api/collections/audit_logs/records', {
+					token: admin,
+					method: 'POST',
+					body: { action: 'create', target_collection: 'forged' },
+					status: 403
+				});
+				await request(`/api/collections/audit_logs/records/${entry.id}`, {
+					token: admin,
+					method: 'PATCH',
+					body: { actor_email: 'someone-else@example.test' },
+					status: 400
+				});
+				await request(`/api/collections/audit_logs/records/${entry.id}`, {
+					token: admin,
+					method: 'DELETE',
+					status: 400
+				});
+				await request('/api/collections/audit_logs/truncate', {
+					token: admin,
+					method: 'DELETE',
+					status: 400
+				});
+				await request('/api/collections/audit_logs', {
+					token: admin,
+					method: 'PATCH',
+					body: { deleteRule: '' },
+					status: 400
+				});
+				await request('/api/collections/audit_logs', {
+					token: admin,
+					method: 'DELETE',
+					status: 400
+				});
+				const kept = (
+					await request(`/api/collections/audit_logs/records/${entry.id}`, { token: admin })
+				).data;
+				assert.equal(kept.actor_email, entry.actor_email);
 			}
 		);
 	}

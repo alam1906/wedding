@@ -77,6 +77,8 @@
 	function isListedPaymentProvider(provider: string): boolean {
 		return [...bankOptions, ...eWalletOptions].includes(provider);
 	}
+	// Enforced by the server too (pocketbase/pb_hooks/story_limits.pb.js).
+	const MAX_STORIES = 20;
 	const singleImageFields = [
 		'groom_photo',
 		'bride_photo',
@@ -1911,12 +1913,18 @@
 										>
 									</section>
 								{/each}
-								<button
-									type="button"
-									onclick={addStory}
-									class="ws-button w-full border-2 border-dashed px-5 py-4 text-sm shadow-none! lg:col-span-2"
-									>Tambah kisah cinta</button
-								>
+								{#if stories.length < MAX_STORIES}
+									<button
+										type="button"
+										onclick={addStory}
+										class="ws-button w-full border-2 border-dashed px-5 py-4 text-sm shadow-none! lg:col-span-2"
+										>Tambah kisah cinta</button
+									>
+								{:else}
+									<p class="text-center text-sm text-gray-500 lg:col-span-2">
+										Maksimal {MAX_STORIES} kisah cinta per undangan.
+									</p>
+								{/if}
 							</div>
 						{:else if activeSection === 'Quote'}
 							<fieldset>

@@ -97,13 +97,15 @@ onRecordUpdateRequest(function (e) {
 			throw new BadRequestError('Data pengajuan pencairan tidak dapat diubah.');
 	});
 	var helpers = require(__hooks + '/affiliate_helpers.js');
-	// publicExport contains file names, not the uploaded file objects needed for storage.
-	var payout = helpers.updatePayout(
-		e.app,
-		e.record.id,
-		e.record.publicExport(),
-		e.record.getUnsavedFiles('transfer_proof')
-	);
+	var payout = require(__hooks + '/audit_log.js').audited(e, 'update', function (txApp) {
+		// publicExport contains file names, not the uploaded file objects needed for storage.
+		return helpers.updatePayout(
+			txApp,
+			e.record.id,
+			e.record.publicExport(),
+			e.record.getUnsavedFiles('transfer_proof')
+		);
+	});
 	return e.json(200, payout);
 }, 'affiliate_payouts');
 
@@ -130,7 +132,7 @@ onRecordUpdateRequest(function (e) {
 	if (!e.hasSuperuserAuth()) throw new ForbiddenError('Hanya admin dapat membatalkan komisi.');
 	var requested = e.record.publicExport();
 	var result;
-	e.app.runInTransaction(function (txApp) {
+	require(__hooks + '/audit_log.js').audited(e, 'update', function (txApp) {
 		result = txApp.findRecordById('affiliate_commissions', e.record.id);
 		if (
 			requested.affiliate !== result.getString('affiliate') ||
@@ -163,14 +165,15 @@ onRecordCreateRequest(
 	'affiliate_payouts'
 );
 
-// Request hooks expose the authenticated identity; model hooks do not.
-// Keep collection delete rules locked and allow explicit superuser maintenance.
-onRecordDeleteRequest(
-	function (e) {
-		if (!e.hasSuperuserAuth()) {
-			throw new ForbiddenError('Hanya superuser dapat menghapus data affiliate dan pembayaran.');
-		}
-		return e.next();
+// Financial records are never deleted, not even by superusers: deleting a
+// requested payout would strand its reserved commissions, and deleting payments
+// or commissions erases the money trail. Every case has a status transition
+// instead. A model hook also covers collection truncation and hook code.
+onRecordDelete(
+	function () {
+		throw new BadRequestError(
+			'Data keuangan tidak dapat dihapus. Tolak pencairan (rejected), batalkan komisi (void), atau ubah status affiliate menjadi suspended.'
+		);
 	},
 	'affiliates',
 	'affiliate_commissions',
